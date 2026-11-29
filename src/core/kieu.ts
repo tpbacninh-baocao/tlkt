@@ -35,6 +35,8 @@ export interface CaiDat {
   mauViecDaBat: string[];
   coDaOnboarding?: boolean;
   coChuLon?: boolean;
+  /** true = hiện đủ màn hình/tính năng nâng cao; mặc định (undefined/false) = giao diện gọn */
+  cheDoDayDu?: boolean;
   tuNgaySaoLuuCuoi?: NgayISO;
 }
 
@@ -142,6 +144,8 @@ export interface CuocKiemTra {
   kiemTraLai: boolean;
   /** Số ngày (làm việc) dự kiến kiểm tra tại đơn vị, ngày công bố là ngày thứ nhất */
   soNgayTaiDN?: number;
+  /** Cuộc tạo theo luồng gọn: chỉ theo dõi các mốc chính (kết thúc, biên bản, báo cáo, KL/QĐ, nộp tiền) */
+  gon?: boolean;
   ngayKLBiKiemTraLai?: NgayISO;
   hanNgoai?: NgayISO;
   hanNgoaiGhiChu?: string;

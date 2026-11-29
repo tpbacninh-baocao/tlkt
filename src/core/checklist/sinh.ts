@@ -96,6 +96,8 @@ export function sinhChecklist(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich, 
 
   const laKetLuan = xetLaKetLuan(cuoc);
   for (const muc of DANH_MUC_CHECKLIST) {
+    // Luồng gọn: không theo dõi việc nhập quyết định/phân công (trước công bố)
+    if (cuoc.gon && (muc.khi === 'D0' || muc.khi === 'Q3')) continue;
     if (muc.khi.startsWith('SK:')) {
       const loai = muc.khi.slice(3);
       for (const sk of cuoc.suKien.filter((s) => s.loai === loai)) {

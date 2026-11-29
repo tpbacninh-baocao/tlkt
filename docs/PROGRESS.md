@@ -3,9 +3,9 @@
 > Claude Code đọc tệp này đầu mỗi phiên và cập nhật sau mỗi nhiệm vụ. Người dùng đọc tệp này để biết đã làm đến đâu.
 
 ## Trạng thái hiện tại
-- Nhiệm vụ đang làm: T42
-- Nhiệm vụ xong gần nhất: T41
-- `npm run check`: sạch (542 đạt / 542 tổng; thêm 17 test luồng mới; cập nhật test nhật ký và snapshot theo quy tắc mới (tests/kich-ban-han.json không đổi, vẫn đạt 100%))
+- Nhiệm vụ đang làm: T44
+- Nhiệm vụ xong gần nhất: T42
+- `npm run check`: sạch (549 đạt / 549 tổng; 549 test + E2E luồng gọn đạt (kế hoạch → công bố → kết thúc → biên bản → báo cáo → ban hành → việc nhập hệ thống))
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
 ## Tổng kết bàn giao (phiên bản 1.0.0)
@@ -206,6 +206,11 @@
 - Đã làm: Số ngày kiểm tra tại đơn vị (soNgayTaiDN) → ngày kết thúc dự kiến, hạn lập biên bản/báo cáo tính từ đó (trần là hạn luật định); nhật ký iTNK nhắc 16:00, hạn chót 12:00 ngày làm việc hôm sau (08:00 nhắc, 11:00 báo thức, 12:05 quá hạn); nhắc gộp nhập TMS/TTR/iTNK trong ngày công bố/kết thúc/ban hành (15:30); nhắc ngày dự kiến kết thúc; TMS nhập QĐ chỉ khi là QĐ xử phạt (Kết luận thì không); thêm 2 việc theo dõi điều chỉnh số khấu trừ/lỗ (yêu cầu → xác nhận); chuyển giờ nhắc mặc định cũ
 - Test: 542 đạt / 542 tổng; thêm 17 test luồng mới; cập nhật test nhật ký và snapshot theo quy tắc mới (tests/kich-ban-han.json không đổi, vẫn đạt 100%)
 - Giả định đã chọn: Số ngày kiểm tra tại đơn vị đếm ngày làm việc, ngày công bố là ngày thứ nhất; vượt hạn luật định thì lấy hạn luật định làm trần
+
+### 2026-11-23 – T42 Chế độ gọn: điều hướng, Hôm nay, Kế hoạch, Công bố; chi tiết cuộc gọn (T43)
+- Đã làm: Giao diện gọn mặc định: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt); màn Kế hoạch (thêm tay, nhập Excel, nút Công bố); form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị, xem trước mốc dự kiến); Hôm nay gọn (mốc, nhật ký iTNK chưa nhập kèm hạn 12:00, việc nhập TMS/TTR/iTNK, theo dõi); chi tiết cuộc gọn (tiến độ theo luồng, nhật ký, nhập hệ thống, kết quả/nộp tiền/điều chỉnh khấu trừ); cuộc gọn chỉ theo dõi các mốc chính; bật/tắt tính năng nâng cao ở Cài đặt → Giao diện; E2E luồng gọn
+- Test: 549 đạt / 549 tổng; 549 test + E2E luồng gọn đạt (kế hoạch → công bố → kết thúc → biên bản → báo cáo → ban hành → việc nhập hệ thống)
+- Giả định đã chọn: Cuộc tạo từ form Công bố chỉ theo dõi các bước kết thúc, biên bản, báo cáo, ban hành, giao QĐ, nộp tiền; bỏ việc nhập quyết định/phân công trước công bố. Vẫn xem được bản đầy đủ ở menu ⋯ của cuộc
 
 ## Giả định đã chọn khi chưa có xác nhận (để người dùng xem lại)
 - T1 (20 ngày tại trụ sở) tính theo **ngày lịch**, đổi được trong Cài đặt.

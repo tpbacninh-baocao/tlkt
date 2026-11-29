@@ -452,3 +452,8 @@ tr.da-sua td { background: var(--nen-canh-bao); }
 /* Che nội dung khi app ra nền (màn hình đa nhiệm) */
 :root[data-che] #app { filter: blur(18px); }
 .cham-lich[data-so]::after { content: attr(data-so); font-size: 10px; margin-left: 2px; }
+.hang-ke-hoach { display: flex; align-items: center; gap: var(--k3); padding: var(--k3) 0; border-top: 1px solid var(--vien); }
+.hang-ke-hoach:first-of-type { border-top: 0; }
+.tien-do-gon .buoc-gon { display: flex; gap: var(--k3); align-items: flex-start; padding: var(--k3) 0; border-top: 1px solid var(--vien); }
+.tien-do-gon .buoc-gon:first-child { border-top: 0; }
+.tien-do-gon .bieu-tuong { width: 24px; text-align: center; font-weight: 700; }

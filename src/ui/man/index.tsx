@@ -8,6 +8,7 @@ import { ManLich } from './lich';
 import { ManViec } from './viec';
 import { ManKeHoachNgay } from './keHoachNgay';
 import { ManKeHoachNam } from './keHoachNam';
+import { ManKeHoachGon } from './keHoachGon';
 import { ManBaoCao } from './baoCao';
 import { ManCaiDat } from './caiDat';
 import { ManCanCu } from './canCu';
@@ -30,6 +31,8 @@ export function ManHienTai() {
       return <ManLich />;
     case 'viec':
       return <ManViec />;
+    case 'ke-hoach':
+      return <ManKeHoachGon />;
     case 'ke-hoach-ngay':
       return <ManKeHoachNgay />;
     case 'ke-hoach-nam':

@@ -141,3 +141,71 @@ describe('Nhập liệu sau khi ban hành và điều chỉnh khấu trừ', () 
     expect(ds.find((v) => v.ma === 'DN_DC_YC')!.heThong).toBe('DN');
   });
 });
+
+import { dungCuocCongBo, nhapCongBoRong, xemTruocCongBo, laBuocNoiBoDaQua, BUOC_THEO_DOI_GON } from '../src/core/vuViec';
+import { cacMucViecDangMo, phanTichCuoc } from '../src/core/tomTat';
+
+describe('Form Công bố', () => {
+  const nhap = { ...nhapCongBoRong('Nguyễn A'), mst: '0100000001', tenNNT: 'Công ty A', ngayQD: '2026-10-05', ngayCongBo: '2026-10-12', soNgayTaiDN: 10 as number | '' };
+  it('thiếu thông tin → báo lỗi từng mục', () => {
+    const r = xemTruocCongBo(nhapCongBoRong(), lich, '2026-10-12');
+    expect(r.loi.length).toBeGreaterThanOrEqual(5);
+    expect(xemTruocCongBo({ ...nhap, soNgayTaiDN: 0 }, lich, '2026-10-12').loi.join()).toContain('số ngày');
+    expect(xemTruocCongBo({ ...nhap, ngayCongBo: '2026-10-01' }, lich, '2026-10-12').loi.join()).toContain('trước ngày ban hành');
+    expect(xemTruocCongBo({ ...nhap, mst: '123' }, lich, '2026-10-12').loi.length).toBe(1);
+  });
+  it('đủ thông tin → xem trước mốc chính theo quy trình', () => {
+    const r = xemTruocCongBo(nhap, lich, '2026-10-12');
+    expect(r.loi).toEqual([]);
+    expect(r.ketThucDuKien).toBe('2026-10-23'); // ngày thứ 10 (công bố 12/10 là ngày 1)
+    expect(r.hanLuatDinh).toBe('2026-11-02');
+    expect(r.hanBienBan).toBe('2026-10-30'); // K + 5 NLV
+    expect(r.hanBaoCao).toBeDefined();
+  });
+  it('công bố trễ hơn 10 NLV sau QĐ → cảnh báo, vẫn lưu được', () => {
+    const r = xemTruocCongBo({ ...nhap, ngayCongBo: '2026-10-26' }, lich, '2026-10-26');
+    expect(r.loi).toEqual([]);
+    expect(r.canhBao.join()).toContain('iTNK');
+  });
+  it('số ngày vượt hạn luật định → cảnh báo', () => {
+    expect(xemTruocCongBo({ ...nhap, soNgayTaiDN: 60 }, lich, '2026-10-12').canhBao.join()).toContain('hạn luật định');
+  });
+  it('dựng cuộc: P5/Q5 đã xong, cờ gọn, MST chuẩn; cập nhật cuộc có sẵn trong kế hoạch', () => {
+    const c = dungCuocCongBo(nhap, undefined, { id: 'x', ma: 'KT-2026-001', taoLuc: '2026-10-12T09:00' });
+    expect(c).toMatchObject({ gon: true, soNgayTaiDN: 10, mst: '0100000001', tenNNT: 'Công ty A', loai: 'KH', truongDoan: 'Nguyễn A' });
+    expect(c.buoc.P5).toMatchObject({ xong: true, ngay: '2026-10-05' });
+    expect(c.buoc.Q5).toMatchObject({ xong: true, ngay: '2026-10-12' });
+    const trongKH = taoCuocRong({ id: 'kh1', ma: 'KT-2026-007', taoLuc: '2026-01-02T08:00', tenNNT: 'Cty A (KH)', thangDuKien: '2026-10' });
+    const c2 = dungCuocCongBo({ ...nhap, loai: 'DOT_XUAT' }, trongKH, { id: 'bo-qua', ma: 'bo-qua', taoLuc: '2026-10-12T09:00' });
+    expect(c2.id).toBe('kh1');
+    expect(c2.ma).toBe('KT-2026-007');
+    expect(c2.loai).toBe('CĐ');
+    expect(c2.thangDuKien).toBe('2026-10');
+  });
+});
+
+describe('Cuộc theo luồng gọn chỉ theo dõi các mốc chính', () => {
+  const nhap = { ...nhapCongBoRong('A'), mst: '0100000001', tenNNT: 'Công ty A', ngayQD: '2026-10-05', ngayCongBo: '2026-10-12', soNgayTaiDN: 5 as number | '' };
+  it('ẩn bước trước công bố; việc nhập hệ thống chỉ từ công bố trở đi', () => {
+    const c = dungCuocCongBo(nhap, undefined, { id: 'g', ma: 'KT-2026-001', taoLuc: '2026-10-12T09:00' });
+    const caiDat = caiDatMacDinh();
+    const d = { homNay: '2026-10-13', lich, caiDat, cuoc: [c], viec: [], keHoach: [] };
+    const pt = phanTichCuoc(c, d);
+    const mucs = cacMucViecDangMo(d, [pt]);
+    const maBuoc = mucs.filter((m) => m.loai === 'BUOC').map((m) => m.maBuoc);
+    expect(maBuoc.every((ma) => BUOC_THEO_DOI_GON.has(ma!))).toBe(true);
+    expect(maBuoc).toContain('T7');
+    const ht = pt.checklist.filter((v) => !v.hangNgay).map((v) => v.ma);
+    expect(ht).toEqual(expect.arrayContaining(['TMS_CB', 'TTR_CB', 'ITNK_CB']));
+    expect(ht).not.toContain('TTR_QD');
+    expect(ht).not.toContain('ITNK_PC');
+    const kq = pt.kq;
+    expect(laBuocNoiBoDaQua(c, kq.danhSach.find((m) => m.ma === 'Q1')!)).toBe(true);
+    expect(laBuocNoiBoDaQua(c, kq.danhSach.find((m) => m.ma === 'B1')!)).toBe(false);
+  });
+  it('cuộc thường (không gọn) không bị ảnh hưởng', () => {
+    const c = cuoc({ P5: '2026-10-05', Q5: '2026-10-12' });
+    const kq = tinhMoc(c, { lich, homNay: '2026-10-13' });
+    expect(laBuocNoiBoDaQua(c, kq.danhSach.find((m) => m.ma === 'Q1')!)).toBe(false);
+  });
+});

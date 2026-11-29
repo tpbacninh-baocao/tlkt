@@ -8,11 +8,13 @@ import { locCuocDS, sapXepCuocDS, taoDongCuoc, type BoLocCuoc, type DongCuoc, ty
 import { namCuaCuoc } from '../../core/keHoach';
 import { TEN_GIAI_DOAN, THU_TU_GIAI_DOAN, tienDoGiaiDoan, type MucSLA } from '../../core/vuViec';
 import { TEN_LOAI_CUOC } from '../chuoi';
-import { caiDat, cuocConHieuLuc, dsKeHoach, duLieuTomTat, moBang, phanTichMap } from '../store';
+import { gon, caiDat, cuocConHieuLuc, dsKeHoach, duLieuTomTat, moBang, phanTichMap } from '../store';
 import { NhanGiaiDoan, NhanLoai, NhanSLA, TrangThaiRong, conLaiNLVChu } from '../thanhPhan';
 import { Gantt } from './gantt';
 import { Kanban } from './kanban';
 import { moFormCuoc } from './themCuoc';
+import { moFormCongBo } from './formCongBo';
+import { laChoCongBo } from './keHoachGon';
 import { moNhapKeHoach } from './nhapExcel';
 
 type CheDo = 'DANH_SACH' | 'KANBAN' | 'GANTT';
@@ -167,7 +169,8 @@ export function ManCuoc() {
   const tatCa = cuocConHieuLuc.value;
   const d = duLieuTomTat.value;
   const pt = phanTichMap.value;
-  const rows = useMemo(() => tatCa.map((c) => taoDongCuoc(c, d, pt.get(c.id))), [tatCa, d, pt]);
+  const g = gon.value;
+  const rows = useMemo(() => tatCa.filter((c) => !g || !laChoCongBo(c)).map((c) => taoDongCuoc(c, d, pt.get(c.id))), [tatCa, d, pt, g]);
   const l = loc.value;
   const ketQua = sapXepCuocDS(locCuocDS(rows, l, dsKeHoach.value), sapXep.value);
   const nLoc = demLoc(l);
@@ -193,24 +196,24 @@ export function ManCuoc() {
         </select>
       </div>
       <div class="thanh-loc">
-        <div class="doi-che-do" role="group" aria-label="Chế độ xem">
+        {!g && <div class="doi-che-do" role="group" aria-label="Chế độ xem">
           {([['DANH_SACH', 'Danh sách'], ['KANBAN', 'Kanban'], ['GANTT', 'Dòng thời gian']] as const).map(([ma, ten]) => (
             <button key={ma} type="button" aria-pressed={cheDo.value === ma} onClick={() => datCheDo(ma)}>
               {ten}
             </button>
           ))}
-        </div>
+        </div>}
         <span style={{ flex: 1 }} />
-        <button type="button" class="nut nut-chinh" onClick={() => moFormCuoc()}>＋ Thêm cuộc</button>
-        <button type="button" class="nut" onClick={moNhapKeHoach}>Nhập Excel</button>
+        <button type="button" class="nut nut-chinh" onClick={() => (g ? moFormCongBo() : moFormCuoc())}>{g ? '＋ Công bố cuộc mới' : '＋ Thêm cuộc'}</button>
+        {!g && <button type="button" class="nut" onClick={moNhapKeHoach}>Nhập Excel</button>}
       </div>
 
       <p class="phu" aria-live="polite">{ketQua.length}/{rows.length} cuộc</p>
 
       {rows.length === 0 ? (
-        <TrangThaiRong tieuDe="Chưa có cuộc kiểm tra nào" moTa="Thêm cuộc đầu tiên hoặc nhập kế hoạch từ Excel.">
-          <button type="button" class="nut nut-chinh" onClick={() => moFormCuoc()}>＋ Thêm cuộc</button>
-          <button type="button" class="nut" onClick={moNhapKeHoach}>Nhập kế hoạch từ Excel</button>
+        <TrangThaiRong tieuDe={g ? 'Chưa có cuộc nào đã công bố' : 'Chưa có cuộc kiểm tra nào'} moTa={g ? 'Khi công bố quyết định kiểm tra, nhập thông tin ở đây để app bắt đầu nhắc việc. Doanh nghiệp chưa công bố nằm ở mục Kế hoạch.' : 'Thêm cuộc đầu tiên hoặc nhập kế hoạch từ Excel.'}>
+          <button type="button" class="nut nut-chinh" onClick={() => (g ? moFormCongBo() : moFormCuoc())}>{g ? '＋ Công bố cuộc mới' : '＋ Thêm cuộc'}</button>
+          {g ? <a class="nut" href="#ke-hoach">Xem kế hoạch</a> : <button type="button" class="nut" onClick={moNhapKeHoach}>Nhập kế hoạch từ Excel</button>}
         </TrangThaiRong>
       ) : ketQua.length === 0 ? (
         <TrangThaiRong tieuDe="Không có cuộc nào khớp bộ lọc">

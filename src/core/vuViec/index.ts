@@ -9,3 +9,4 @@ export * from './dongHo';
 export * from './capNhat';
 export * from './nhapCuoc';
 export * from './taiDN';
+export * from './congBo';

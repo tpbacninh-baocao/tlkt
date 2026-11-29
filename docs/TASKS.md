@@ -79,8 +79,8 @@ B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng
 
 ## Phase 6 – Điều chỉnh theo yêu cầu 29/11/2026 (app gọn, bám đúng luồng thực tế)
 - [x] **T41 Lõi luồng mới**: số ngày kiểm tra tại đơn vị (N) → ngày kết thúc dự kiến; nhật ký iTNK nhắc 16:00, hạn 12:00 trưa ngày làm việc hôm sau; nhắc nhập hệ thống ngay trong ngày công bố/kết thúc; TMS nhập QĐ xử lý chỉ khi là QĐ (không phải Kết luận); theo dõi điều chỉnh số khấu trừ/lỗ.
-- [ ] **T42 Chế độ gọn**: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt), Hôm nay gọn, màn Kế hoạch (nhập tay/Excel, nút Công bố), form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị).
-- [ ] **T43 Chi tiết cuộc gọn**: các nút theo luồng (Ghi nhật ký · Kết thúc kiểm tra tại đơn vị · Lập biên bản · Báo cáo/tờ trình · Ban hành KL/QĐ · Nộp tiền · Điều chỉnh khấu trừ) và danh sách việc nhập TTR/TMS/iTNK.
+- [x] **T42 Chế độ gọn**: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt), Hôm nay gọn, màn Kế hoạch (nhập tay/Excel, nút Công bố), form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị).
+- [x] **T43 Chi tiết cuộc gọn**: các nút theo luồng (Ghi nhật ký · Kết thúc kiểm tra tại đơn vị · Lập biên bản · Báo cáo/tờ trình · Ban hành KL/QĐ · Nộp tiền · Điều chỉnh khấu trừ) và danh sách việc nhập TTR/TMS/iTNK.
 - [ ] **T44 Báo cáo & kết xuất gọn**: báo cáo theo dõi, danh sách xuất Excel đúng các trường mới.
 - [ ] **T45 Nhắc ngoài app**: đồng bộ lịch nhắc lên Google Lịch của người dùng (thông báo điện thoại + email) bằng đăng nhập Google; hướng dẫn thiết lập; vẫn có .ics.
 - [ ] **T46 iOS/Android**: rà soát PWA cho iPhone (Safari) và Android (Chrome), hướng dẫn cài.

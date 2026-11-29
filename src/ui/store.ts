@@ -38,6 +38,8 @@ export function capNhatDongHo(d: Date = new Date()): void {
 
 // ---------- Dẫn xuất ----------
 export const lich = computed<Lich>(() => lichTuCaiDat(caiDat.value));
+/** Giao diện gọn (mặc định): chỉ các màn Hôm nay, Cuộc, Kế hoạch, Báo cáo, Cài đặt. */
+export const gon = computed(() => !caiDat.value.cheDoDayDu);
 
 export const cuocConHieuLuc = computed(() => dsCuoc.value.filter((c) => !c.xoaLuc));
 export const viecConHieuLuc = computed(() => dsViec.value.filter((v) => !v.xoaLuc));
@@ -132,6 +134,7 @@ export type Route =
   | { man: 'cuoc-chi-tiet'; id: string; tab?: string }
   | { man: 'lich' }
   | { man: 'viec' }
+  | { man: 'ke-hoach' }
   | { man: 'ke-hoach-ngay' }
   | { man: 'ke-hoach-nam' }
   | { man: 'nhap-lieu' }
@@ -150,6 +153,7 @@ export function docRoute(hash: string): Route {
     case 'cuoc':
     case 'lich':
     case 'viec':
+    case 'ke-hoach':
     case 'ke-hoach-ngay':
     case 'ke-hoach-nam':
     case 'nhap-lieu':

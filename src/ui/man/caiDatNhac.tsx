@@ -86,6 +86,14 @@ export function CaiDatGiaoDien() {
           <span>Cỡ chữ lớn</span>
         </label>
       </section>
+      <section class="the">
+        <h3>Tính năng nâng cao</h3>
+        <label class="o-tich" style={{ display: 'flex', gap: 8 }}>
+          <input type="checkbox" checked={!!cd.cheDoDayDu} onChange={(e) => void suaCaiDat((c) => ({ ...c, cheDoDayDu: (e.target as HTMLInputElement).checked }))} />
+          <span>Hiện đầy đủ màn hình và tính năng (Lịch, Việc, Kế hoạch ngày/năm, Nhập liệu, Căn cứ, quy tắc thời hạn, các tab chi tiết…)</span>
+        </label>
+        <p class="phu">Mặc định tắt để app gọn: chỉ Hôm nay, Cuộc, Kế hoạch, Báo cáo, Cài đặt. Dữ liệu không bị ảnh hưởng khi bật hoặc tắt.</p>
+      </section>
     </div>
   );
 }

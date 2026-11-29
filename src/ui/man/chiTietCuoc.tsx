@@ -18,6 +18,7 @@ import { bayGio, caiDat, diDen, dsCuoc, homNay, phanTichMap, toast, xacNhan } fr
 import { xuatIcs } from '../xuat';
 import { MenuNoi, NhanGiaiDoan, NhanLoai, NhanSLA, TrangThaiRong, chuNgay, conLaiNLVChu } from '../thanhPhan';
 import { moFormCuoc } from './themCuoc';
+import { ChiTietGon } from './chiTietGon';
 
 const TABS = [
   { ma: '', ten: 'Dòng thời gian' },
@@ -48,6 +49,8 @@ export function ManChiTietCuoc({ id, tab }: { id: string; tab?: string }) {
       </TrangThaiRong>
     );
   }
+
+  if (c.gon && !caiDat.value.cheDoDayDu && tab !== 'day-du') return <ChiTietGon c={c} pt={pt} />;
 
   const an = caiDat.value.anDanh;
   const tt = pt.tiepTheo;
