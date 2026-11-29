@@ -19,7 +19,8 @@ import { hanCuaKeHoach } from '../keHoach';
 import { chonBoQuyTac, type VaQuyTac } from '../quyTac';
 import { changDangChay, dongHoVuongMac, dongHoYeuCau, hanYeuCauTaiLieu } from '../vuViec/dongHo';
 import { laBuocNoiBoDaQua, tinhMoc } from '../vuViec/tinhMoc';
-import { laNgayTaiDN } from '../vuViec/viecTiepTheo';
+import { laNgayTaiDN, ngayCuoiTaiDN } from '../vuViec/viecTiepTheo';
+import { GIO_HAN_NHAT_KY, hanNhatKy } from '../vuViec/taiDN';
 import { nhanCuoc } from './anDanh';
 import { canNhacSaoLuu } from './saoLuu';
 
@@ -218,7 +219,18 @@ function nguonCuaCuoc(c: CuocKiemTra, d: DuLieuNhac, anDanh: boolean, tuNgay: Ng
   }
 
   // Checklist nhập liệu
-  for (const v of sinhChecklist(c, kq, lich, homNay, { tenChucNang: d.caiDat.tenChucNangHeThong })) {
+  const dsCl = sinhChecklist(c, kq, lich, homNay, { tenChucNang: d.caiDat.tenChucNangHeThong });
+  // Nhắc ngay trong ngày phát sinh (công bố, kết thúc, ban hành…): gom các việc nhập hệ thống chưa làm của ngày đó thành một nhắc 15:30
+  const theoNgay = new Map<NgayISO, string[]>();
+  for (const v of dsCl) {
+    if (v.xong || v.trangThai === 'KHONG_AP_DUNG' || v.hangNgay || v.heThong === 'DN') continue;
+    theoNgay.set(v.phatSinh, [...(theoNgay.get(v.phatSinh) ?? []), `${v.heThong === 'ITNK' ? 'iTNK' : v.heThong}: ${v.chucNang}`]);
+  }
+  for (const [ngay, ds] of theoNgay) {
+    if (ngay < tuNgay || ngay > denNgay || !laNgayLamViec(lich, ngay)) continue;
+    ra.push({ khoa: `cuoc:${c.id}:HT|${ngay}`, luc: ghepNgayGio(ngay, GIO('15:30')), mucDo: 'KHAN', tieuDe: `${ten} – Hôm nay nhập ${ds.length} việc trên hệ thống`, noiDung: catNgan(ds.join('; '), 220), lienKet: '#nhap-lieu' });
+  }
+  for (const v of dsCl) {
     if (v.xong || v.trangThai === 'KHONG_AP_DUNG' || v.hangNgay) continue;
     gop({
       tienTo: `cuoc:${c.id}:CL:${v.khoa}`,
@@ -230,19 +242,24 @@ function nguonCuaCuoc(c: CuocKiemTra, d: DuLieuNhac, anDanh: boolean, tuNgay: Ng
     });
   }
 
-  // Nhật ký iTNK: 16:30 · 17:15 báo thức · 07:45 hôm sau
-  const gNk = d.caiDat.nhac.nhatKy || '16:30';
-  const gNkBt = d.caiDat.nhac.nhatKyBaoThuc || '17:15';
-  const cuoi = c.buoc.T7?.ngay ?? kq.moc.E?.ngay;
+  // Nhật ký iTNK: nhắc 16:00 ngày làm việc tại DN; hạn chót 12:00 ngày làm việc hôm sau (08:00 nhắc, 11:00 báo thức, 12:05 quá hạn)
+  const gNk = d.caiDat.nhac.nhatKy || '16:00';
+  const cuoi = ngayCuoiTaiDN(c, kq, lich);
   const dauC = kq.moc.C && !kq.moc.C.duKien ? kq.moc.C.ngay : undefined;
   if (dauC && cuoi && !kq.baiBo) {
-    for (let ngay = dauC > tuNgay ? dauC : tuNgay; ngay <= cuoi && ngay <= denNgay; ngay = congNgayThuan(ngay, 1)) {
+    const lui = congNgayThuan(tuNgay, -7);
+    for (let ngay = dauC > lui ? dauC : lui; ngay <= cuoi && congNgayThuan(ngay, 4) >= tuNgay && ngay <= denNgay; ngay = congNgayThuan(ngay, 1)) {
       if (!laNgayTaiDN(c, kq, lich, ngay) || c.nhatKy[ngay]?.daGhiITNK) continue;
-      const cau = 'Ghi nhật ký iTNK hôm nay';
-      ra.push({ khoa: `cuoc:${c.id}:NK|16|${ngay}`, luc: ghepNgayGio(ngay, GIO(gNk)), mucDo: 'CANH_BAO', tieuDe: `${ten} – ${cau}`, noiDung: 'Cập nhật nhật ký đoàn / tiến độ công việc trên iTNK.', lienKet });
-      ra.push({ khoa: `cuoc:${c.id}:NK|17|${ngay}`, luc: ghepNgayGio(ngay, GIO(gNkBt)), mucDo: 'BAO_THUC', tieuDe: `${ten} – Chưa ghi nhật ký iTNK hôm nay`, noiDung: 'Hôm nay chưa tích “đã ghi iTNK”.', lienKet });
-      const hom = congNLV(lich, ngay, 1);
-      ra.push({ khoa: `cuoc:${c.id}:NK|07|${ngay}`, luc: ghepNgayGio(hom, GIO('07:45')), mucDo: 'KHAN', tieuDe: `${ten} – Còn thiếu nhật ký iTNK ${dinhDangNgayNgan(ngay)}`, noiDung: 'Nhật ký ngày hôm trước vẫn chưa được ghi.', lienKet });
+      const hom = hanNhatKy(lich, ngay);
+      const nhan = dinhDangNgayNgan(ngay);
+      ra.push({ khoa: `cuoc:${c.id}:NK|16|${ngay}`, luc: ghepNgayGio(ngay, GIO(gNk)), mucDo: 'CANH_BAO', tieuDe: `${ten} – Nhập nhật ký iTNK ngày ${nhan}`, noiDung: `Hạn chót ${GIO_HAN_NHAT_KY} ${dinhDangNgayNgan(hom.ngay)}.`, lienKet });
+      ra.push({ khoa: `cuoc:${c.id}:NK|08|${ngay}`, luc: ghepNgayGio(hom.ngay, GIO('08:00')), mucDo: 'KHAN', tieuDe: `${ten} – Hôm nay hạn nhập nhật ký iTNK ngày ${nhan}`, noiDung: `Phải nhập trước ${GIO_HAN_NHAT_KY} hôm nay.`, lienKet });
+      ra.push({ khoa: `cuoc:${c.id}:NK|11|${ngay}`, luc: ghepNgayGio(hom.ngay, GIO('11:00')), mucDo: 'BAO_THUC', tieuDe: `${ten} – Còn 1 giờ nhập nhật ký iTNK ngày ${nhan}`, noiDung: `Hạn chót ${GIO_HAN_NHAT_KY}.`, lienKet });
+      ra.push({ khoa: `cuoc:${c.id}:NK|QH|${ngay}`, luc: ghepNgayGio(hom.ngay, GIO('12:05')), mucDo: 'QUA_HAN', tieuDe: `${ten} – Quá hạn nhật ký iTNK ngày ${nhan}`, noiDung: 'Nhập ngay và ghi lý do trễ nếu hệ thống yêu cầu.', lienKet });
+    }
+    // Ngày dự kiến kết thúc: nhắc bấm “Kết thúc kiểm tra tại đơn vị”
+    if (!c.buoc.T7?.xong && c.soNgayTaiDN && cuoi >= tuNgay && cuoi <= denNgay) {
+      ra.push({ khoa: `cuoc:${c.id}:KT|${cuoi}`, luc: ghepNgayGio(cuoi, GIO('15:00')), mucDo: 'CANH_BAO', tieuDe: `${ten} – Hôm nay là ngày dự kiến kết thúc kiểm tra`, noiDung: 'Nếu đã kết thúc, vào app bấm “Kết thúc kiểm tra tại đơn vị”; nếu chưa, điều chỉnh số ngày.', lienKet });
     }
   }
 
@@ -271,6 +288,8 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
   const nh = d.caiDat.nhac;
   if (!nh.bat) return [];
   const { lich, homNay } = d;
+  // cheDoDayDu === false (giao diện gọn): chỉ nhắc việc của cuộc (mốc, nhật ký, nhập hệ thống) và sao lưu; bỏ việc ngoài cuộc, kế hoạch, nhịp tuần/ngày
+  const gonHan = d.caiDat.cheDoDayDu === false;
   const ra: Nhac[] = [];
 
   for (const c of d.cuoc) {
@@ -279,7 +298,7 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
   }
 
   // Việc ngoài cuộc
-  for (const v of d.viec) {
+  for (const v of gonHan ? [] : d.viec) {
     if (v.xong || v.xoaLuc || !v.han) continue;
     ra.push(
       ...lichChoMotHan(
@@ -294,7 +313,7 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
 
   // Kế hoạch: hạn công khai, báo cáo chuyên đề
   const boMd = chonBoQuyTac(undefined, homNay, undefined, d.va);
-  for (const kh of d.keHoach) {
+  for (const kh of gonHan ? [] : d.keHoach) {
     if (kh.xoaLuc) continue;
     for (const h of hanCuaKeHoach(lich, boMd, kh, homNay)) {
       if (!h.han || h.ngayXong) continue;
@@ -305,13 +324,16 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
   // Nhịp cố định theo ngày
   for (let ngay = tuNgay; ngay <= denNgay; ngay = congNgayThuan(ngay, 1)) {
     const lv = laNgayLamViec(lich, ngay);
-    if (lv && nh.banTinSang) {
+    if (!gonHan && lv && nh.banTinSang) {
       ra.push({ khoa: `nhip:BANTIN|${ngay}`, luc: ghepNgayGio(ngay, GIO(nh.banTinSang)), mucDo: 'THONG_TIN', tieuDe: 'Bản tin sáng', noiDung: `Bản tin ${dinhDangNgay(ngay)}: việc quá hạn, đến hạn, nhập liệu còn thiếu.`, lienKet: '#hom-nay' });
     }
-    if (thuTrongTuan(ngay) === 5 && lv) {
+    if (!gonHan && lv) {
+      ra.push({ khoa: `nhip:TKNGAY|${ngay}`, luc: ghepNgayGio(ngay, GIO('16:50')), mucDo: 'THONG_TIN', tieuDe: 'Tổng kết ngày', noiDung: 'Tổng kết ngày: chuyển việc chưa xong sang ngày mai, ghi cảm nhận cuối ngày.', lienKet: '#ke-hoach-ngay' });
+    }
+    if (!gonHan && thuTrongTuan(ngay) === 5 && lv) {
       ra.push({ khoa: `nhip:RSTUAN|${ngay}`, luc: ghepNgayGio(ngay, GIO('15:30')), mucDo: 'THONG_TIN', tieuDe: 'Rà soát tuần', noiDung: 'Rà soát việc trong tuần, chuyển việc chưa xong sang tuần sau.', lienKet: '#bao-cao' });
     }
-    if (thuTrongTuan(ngay) === 1 && lv) {
+    if (!gonHan && thuTrongTuan(ngay) === 1 && lv) {
       ra.push({ khoa: `nhip:KHTUAN|${ngay}`, luc: ghepNgayGio(ngay, GIO('07:30')), mucDo: 'THONG_TIN', tieuDe: 'Kế hoạch tuần', noiDung: 'Lên kế hoạch cho tuần mới.', lienKet: '#ke-hoach-ngay' });
     }
     if (d.saoLuuCuoi !== undefined && lv && canNhacSaoLuu(ngay, d.saoLuuCuoi)) {
@@ -319,7 +341,7 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
     }
     // Kế hoạch năm: từ 01/10, thứ Hai đầu tháng – cuộc kế hoạch chưa có QĐ
     const [nam, thang, ngayTrongThang] = ngay.split('-').map(Number);
-    if (thang >= 10 && ngayTrongThang <= 7 && thuTrongTuan(ngay) === 1) {
+    if (!gonHan && thang >= 10 && ngayTrongThang <= 7 && thuTrongTuan(ngay) === 1) {
       const chua = d.cuoc.filter((c) => !c.xoaLuc && c.keHoachId && !c.buoc.P5?.xong && !c.suKien.some((s) => s.loai === 'BAI_BO') && c.taoLuc.slice(0, 4) <= String(nam));
       if (chua.length) {
         ra.push({ khoa: `nhip:KHNAM|${ngay}`, luc: ghepNgayGio(ngay, GIO('08:00')), mucDo: 'CANH_BAO', tieuDe: `Kế hoạch năm: ${chua.length} cuộc chưa ban hành QĐ`, noiDung: 'Cân nhắc đẩy nhanh hoặc chuyển sang đầu năm sau (Đ15.5.e).', lienKet: '#ke-hoach-nam' });

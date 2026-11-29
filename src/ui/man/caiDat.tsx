@@ -1,6 +1,6 @@
 // Màn Cài đặt (UI §4.13): hồ sơ, quy tắc, nhắc việc, bảo mật, giao diện, sao lưu.
 import { Tabs } from '../thanhPhan';
-import { diDen, route } from '../store';
+import { diDen, gon, route } from '../store';
 import { CaiDatQuyTac } from './caiDatQuyTac';
 import { CaiDatHoSo } from './caiDatHoSo';
 import { CaiDatNhacViec, CaiDatGiaoDien } from './caiDatNhac';
@@ -19,10 +19,11 @@ type MaMuc = (typeof MUC)[number]['ma'];
 
 export function ManCaiDat() {
   const r = route.value;
-  const muc = (MUC.find((m) => m.ma === (r.man === 'cai-dat' ? r.muc : undefined))?.ma ?? 'ho-so') as MaMuc;
+  const dsMuc = gon.value ? MUC.filter((m) => m.ma !== 'quy-tac') : MUC;
+  const muc = (dsMuc.find((m) => m.ma === (r.man === 'cai-dat' ? r.muc : undefined))?.ma ?? 'ho-so') as MaMuc;
   return (
     <div class="trang-cai-dat">
-      <Tabs nhan="Nhóm cài đặt" cac={MUC.map((m) => ({ ma: m.ma, ten: m.ten }))} dang={muc} doi={(m) => diDen(`#cai-dat/${m}`)} />
+      <Tabs nhan="Nhóm cài đặt" cac={dsMuc.map((m) => ({ ma: m.ma, ten: m.ten }))} dang={muc} doi={(m) => diDen(`#cai-dat/${m}`)} />
       {muc === 'ho-so' && <CaiDatHoSo />}
       {muc === 'quy-tac' && <CaiDatQuyTac />}
       {muc === 'nhac-viec' && <CaiDatNhacViec />}

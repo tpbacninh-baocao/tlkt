@@ -94,13 +94,19 @@ describe('Hạn nội bộ / việc khác', () => {
 describe('Nhật ký iTNK', () => {
   const c = cuoc({ P5: '2026-10-05', Q5: '2026-10-12' });
   const ds = (cc: CuocKiemTra) => sinhLichNhac(dl([cc], '2026-10-12'), '2026-10-12', '2026-10-13');
-  it('16:30 nhắc; 17:15 báo thức; 07:45 hôm sau', () => {
-    const nk = theoTienTo(ds(c), 'cuoc:c1:NK|07|2026-10-12').concat(theoTienTo(ds(c), 'cuoc:c1:NK|16|2026-10-12'), theoTienTo(ds(c), 'cuoc:c1:NK|17|2026-10-12'));
+  it('16:00 nhắc; hôm sau 08:00 nhắc hạn, 11:00 báo thức, 12:05 quá hạn (hạn chót 12:00)', () => {
+    const nk = ['16', '08', '11', 'QH'].flatMap((k) => theoTienTo(ds(c), `cuoc:c1:NK|${k}|2026-10-12`));
     expect(nk.map((n) => [n.luc, n.mucDo]).sort()).toEqual([
-      ['2026-10-12T16:30', 'CANH_BAO'],
-      ['2026-10-12T17:15', 'BAO_THUC'],
-      ['2026-10-13T07:45', 'KHAN'],
+      ['2026-10-12T16:00', 'CANH_BAO'],
+      ['2026-10-13T08:00', 'KHAN'],
+      ['2026-10-13T11:00', 'BAO_THUC'],
+      ['2026-10-13T12:05', 'QUA_HAN'],
     ]);
+  });
+  it('nhật ký thứ Sáu: hạn chót 12:00 thứ Hai', () => {
+    const c4 = cuoc({ P5: '2026-10-05', Q5: '2026-10-12' });
+    const t6 = sinhLichNhac(dl([c4], '2026-10-16'), '2026-10-16', '2026-10-19');
+    expect(t6.find((n) => n.khoa === 'cuoc:c1:NK|11|2026-10-16')!.luc).toBe('2026-10-19T11:00');
   });
   it('đã tích thì không nhắc; ngày không xuống DN không nhắc', () => {
     c.nhatKy['2026-10-12'] = { daGhiITNK: true };
@@ -276,5 +282,12 @@ describe('Link Google Lịch', () => {
     const url = new URL(u);
     expect(url.searchParams.get('text')).toBe('Hạn ký biên bản & gửi');
     expect(url.searchParams.get('details')).toBe('Đ17.3.c');
+  });
+});
+
+describe('Tổng kết ngày', () => {
+  it('16:50 mỗi ngày làm việc, không có vào cuối tuần', () => {
+    const ds = sinhLichNhac(dl([]), '2026-10-09', '2026-10-13').filter((n) => n.khoa.startsWith('nhip:TKNGAY'));
+    expect(ds.map((n) => n.luc)).toEqual(['2026-10-09T16:50', '2026-10-12T16:50', '2026-10-13T16:50']);
   });
 });

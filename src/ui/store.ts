@@ -22,6 +22,8 @@ export const dsKhoiThoiGian = signal<KhoiThoiGian[]>([]);
 export const dsKeHoachNgay = signal<KeHoachNgay[]>([]);
 export const daPhat = signal<Set<string>>(new Set());
 export const saoLuuCuoi = signal<NgayISO | null>(null);
+/** Nhắc đã hoãn: khóa → giờ nhắc lại (lưu ở meta 'nhacHoan'). */
+export const nhacHoan = signal<Record<string, NgayGio>>({});
 
 // ---------- Thời gian ----------
 export const homNay = signal<NgayISO>(homNayTuDate());
@@ -36,6 +38,8 @@ export function capNhatDongHo(d: Date = new Date()): void {
 
 // ---------- Dẫn xuất ----------
 export const lich = computed<Lich>(() => lichTuCaiDat(caiDat.value));
+/** Giao diện gọn (mặc định): chỉ các màn Hôm nay, Cuộc, Kế hoạch, Báo cáo, Cài đặt. */
+export const gon = computed(() => !caiDat.value.cheDoDayDu);
 
 export const cuocConHieuLuc = computed(() => dsCuoc.value.filter((c) => !c.xoaLuc));
 export const viecConHieuLuc = computed(() => dsViec.value.filter((v) => !v.xoaLuc));
@@ -74,6 +78,7 @@ export async function napDuLieu(): Promise<void> {
   if (!k) return;
   ganDuLieu(await k.docTatCa());
   saoLuuCuoi.value = (await k.docMeta<NgayISO>('saoLuuCuoi')) ?? null;
+  nhacHoan.value = (await k.docMeta<Record<string, NgayGio>>('nhacHoan')) ?? {};
 }
 
 export function kho_(): Kho {
@@ -129,6 +134,7 @@ export type Route =
   | { man: 'cuoc-chi-tiet'; id: string; tab?: string }
   | { man: 'lich' }
   | { man: 'viec' }
+  | { man: 'ke-hoach' }
   | { man: 'ke-hoach-ngay' }
   | { man: 'ke-hoach-nam' }
   | { man: 'nhap-lieu' }
@@ -147,6 +153,7 @@ export function docRoute(hash: string): Route {
     case 'cuoc':
     case 'lich':
     case 'viec':
+    case 'ke-hoach':
     case 'ke-hoach-ngay':
     case 'ke-hoach-nam':
     case 'nhap-lieu':

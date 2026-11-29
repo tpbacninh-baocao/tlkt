@@ -11,7 +11,7 @@ import { chonBoQuyTac, layBuoc, suKienGiaHan, tongNgayTamDung, type VaQuyTac } f
 import { dongHoYeuCau } from '../vuViec/dongHo';
 import { tinhGiaiDoan } from '../vuViec/giaiDoan';
 import { laBuocNoiBoDaQua, tinhMoc, type KetQuaTinhMoc } from '../vuViec/tinhMoc';
-import { laNgayTaiDN, viecTiepTheo } from '../vuViec/viecTiepTheo';
+import { laNgayTaiDN, ngayThuMayTaiDN, viecTiepTheo } from '../vuViec/viecTiepTheo';
 import type { BoQuyTac } from '../kieu';
 
 export interface DuLieuTomTat {
@@ -74,6 +74,8 @@ export function phanTichCuoc(c: CuocKiemTra, d: DuLieuTomTat): PhanTichCuoc {
     const tong = so + giaHan + (donVi === 'N' ? tongNgayTamDung(c.suKien) : 0);
     const n = donVi === 'N' ? soNgayGiua(C.ngay, homNay) + 1 : demNLV(lich, C.ngay, homNay) + (laNgayLamViec(lich, C.ngay) ? 1 : 0);
     ngayThu = { n: Math.max(1, n), tong, donVi };
+    // Có số ngày người dùng nhập: ngày thứ n/N tính theo ngày làm việc tại đơn vị
+    if (c.soNgayTaiDN) ngayThu = { n: Math.max(1, ngayThuMayTaiDN(c, kq, lich, homNay)), tong: c.soNgayTaiDN, donVi: 'NLV' };
   }
 
   let nhatKyThieu = 0;

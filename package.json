@@ -1,7 +1,7 @@
 {
   "name": "tlkt",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "Trợ lý Đoàn kiểm tra – ứng dụng PWA hỗ trợ cán bộ kiểm tra thuế",
   "type": "module",
   "scripts": {
@@ -10,9 +10,14 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "tsc --noEmit && vitest run && vite build"
+    "check": "tsc --noEmit && vitest run && vite build",
+    "e2e": "node e2e/luong-chinh.cjs",
+    "chup-anh": "node e2e/chup-anh.cjs",
+    "truy-cap": "node e2e/truy-cap.cjs",
+    "e2e-gon": "node e2e/luong-gon.cjs"
   },
   "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.0",
     "@preact/signals": "^2.11.4",
     "idb": "^8.0.4",
     "preact": "^10.29.8",
@@ -21,6 +26,7 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.20.5",
+    "axe-core": "^4.14.1",
     "fake-indexeddb": "^6.2.8",
     "typescript": "~5.9",
     "vite": "^7.3.8",

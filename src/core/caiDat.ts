@@ -18,13 +18,14 @@ export function caiDatMacDinh(): CaiDat {
       gioYenLangTu: '21:00',
       gioYenLangDen: '06:30',
       banTinSang: '07:15',
-      nhatKy: '16:30',
-      nhatKyBaoThuc: '17:15',
+      nhatKy: '16:00',
+      nhatKyBaoThuc: '11:00',
       amThanh: true,
     },
     anDanh: false,
     giaoDien: 'heThong',
     khoaTuDongPhut: 5,
-    mauViecDaBat: mauBatMacDinh(),
+    // Giao diện gọn không dùng việc thường xuyên; bật lại ở Cài đặt khi chọn hiện đầy đủ tính năng
+    mauViecDaBat: [],
   };
 }

@@ -2,7 +2,7 @@
 import { MAU_VIEC } from '../../core/viec';
 import { dinhDangNgay } from '../../core/lich';
 import { dongBoViecMauUI, suaCaiDat } from '../hanhDong';
-import { caiDat, homNay, moBang, toast } from '../store';
+import { caiDat, gon, homNay, moBang, toast } from '../store';
 import { Truong } from '../thanhPhan';
 import { FormNgayNghiNam } from '../ngayNghiForm';
 
@@ -59,7 +59,7 @@ export function CaiDatHoSo() {
         })}
       </section>
 
-      <section class="the">
+      {!gon.value && <section class="the">
         <h3>Việc thường xuyên</h3>
         <p class="phu">Bật loại việc nào thì app tự tạo việc lặp lại đúng chu kỳ.</p>
         {MAU_VIEC.map((m) => (
@@ -79,7 +79,7 @@ export function CaiDatHoSo() {
             <span>{m.tieuDe} <span class="phu">({m.lap})</span></span>
           </label>
         ))}
-      </section>
+      </section>}
     </div>
   );
 }

@@ -2,12 +2,15 @@ import { useEffect } from 'preact/hooks';
 import { KhoaTuDong } from '../data/mat';
 import { apDungGiaoDien } from './giaoDien';
 import { KhungUngDung } from './khung';
+import { VungNhacNoi } from './chuongNhac';
+import { ThanhBanMoi } from './pwa';
+import { chayBoPhat } from './boPhatNhac';
 import { BangTruotHost, HopXacNhanHost, VungToast } from './lopPhu';
 import { ManHienTai } from './man';
 import { ManKhoa } from './man/manKhoa';
 import { Onboarding } from './man/onboarding';
 import { TrangThaiRong } from './thanhPhan';
-import { capNhatDongHo, caiDat, diaChi, khoaApp, kho, loiKhoiDong, trangThaiApp } from './store';
+import { capNhatDongHo, caiDat, diaChi, dsCuoc, dsViec, khoaApp, kho, loiKhoiDong, trangThaiApp } from './store';
 
 function hookHeThong() {
   useEffect(() => {
@@ -17,7 +20,13 @@ function hookHeThong() {
     };
     window.addEventListener('hashchange', doiHash);
     const tick = window.setInterval(() => capNhatDongHo(), 15_000);
-    const khiHienLai = () => document.visibilityState === 'visible' && capNhatDongHo();
+    const khiHienLai = () => {
+      // Che nội dung khi app chuyển ra nền (hình xem trước ở màn hình đa nhiệm) nếu đã đặt mật mã hoặc bật ẩn danh
+      const can = (kho.value?.daMaHoa() ?? false) || caiDat.value.anDanh;
+      if (document.visibilityState === 'hidden' && can) document.documentElement.dataset.che = '1';
+      else delete document.documentElement.dataset.che;
+      if (document.visibilityState === 'visible') capNhatDongHo();
+    };
     document.addEventListener('visibilitychange', khiHienLai);
     return () => {
       window.removeEventListener('hashchange', doiHash);
@@ -37,6 +46,27 @@ function hookGiaoDien() {
     mq.addEventListener('change', doi);
     return () => mq.removeEventListener('change', doi);
   }, [cd.giaoDien, cd.coChuLon]);
+}
+
+/** Bộ phát nhắc: chạy khi app sẵn sàng, mỗi 30 giây, khi tab hiện lại và khi dữ liệu/cài đặt đổi. */
+function hookBoPhatNhac() {
+  const san = trangThaiApp.value === 'SAN_SANG';
+  const cd = caiDat.value;
+  const nhiVu = dsCuoc.value.length + dsViec.value.length;
+  useEffect(() => {
+    if (!san) return;
+    void chayBoPhat();
+    const t = window.setInterval(() => void chayBoPhat(), 30_000);
+    const hien = () => document.visibilityState === 'visible' && void chayBoPhat();
+    document.addEventListener('visibilitychange', hien);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', hien);
+    };
+  }, [san]);
+  useEffect(() => {
+    if (san) void chayBoPhat();
+  }, [san, cd.nhac, cd.anDanh, nhiVu]);
 }
 
 /** Khóa tự động sau N phút không thao tác hoặc khi ẩn tab quá N phút (chỉ khi đã đặt mật mã). */
@@ -66,6 +96,7 @@ export function UngDung() {
   hookHeThong();
   hookGiaoDien();
   hookKhoaTuDong();
+  hookBoPhatNhac();
   const t = trangThaiApp.value;
   let noiDung;
   if (t === 'DANG_TAI') noiDung = <div class="rong" role="status">Đang mở dữ liệu…</div>;
@@ -90,9 +121,11 @@ export function UngDung() {
       <a class="bo-qua" href="#noi-dung" onClick={(e) => { e.preventDefault(); document.getElementById('noi-dung')?.focus(); }}>
         Bỏ qua tới nội dung
       </a>
+      <ThanhBanMoi />
       {noiDung}
       <BangTruotHost />
       <HopXacNhanHost />
+      <VungNhacNoi />
       <VungToast />
     </>
   );

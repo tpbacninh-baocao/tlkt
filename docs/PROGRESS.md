@@ -3,10 +3,23 @@
 > Claude Code đọc tệp này đầu mỗi phiên và cập nhật sau mỗi nhiệm vụ. Người dùng đọc tệp này để biết đã làm đến đâu.
 
 ## Trạng thái hiện tại
-- Nhiệm vụ đang làm: T33
-- Nhiệm vụ xong gần nhất: T32
-- `npm run check`: sạch (444 đạt / 444 tổng; Chromium: Kiểm thử 39/39 đạt, thùng rác xóa→khôi phục OK)
-- Link app (GitHub Pages): — (cập nhật sau T40)
+- Nhiệm vụ đang làm: T46
+- Nhiệm vụ xong gần nhất: T45
+- `npm run check`: sạch (560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật)
+- Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
+
+## Tổng kết bản 1.1.0 (điều chỉnh 29/11/2026)
+- Giao diện gọn mặc định (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt); luồng Kế hoạch → Công bố → Nhật ký → Kết thúc → Biên bản → Báo cáo → Ban hành → Nhập hệ thống → Nộp tiền/Điều chỉnh khấu trừ.
+- Nhắc: nhật ký 16:00 (hạn 12:00 hôm sau), nhập công bố TMS/TTR/iTNK trong ngày, ngày dự kiến kết thúc; đồng bộ Google Lịch (điện thoại + email) bằng tài khoản Google của người dùng.
+- 566 test đạt; E2E luồng gọn và luồng đầy đủ; axe-core 0 lỗi; kiểm tra bố cục iPhone SE/14, Pixel 7.
+- **Chưa kiểm chứng được trong môi trường phát triển:** đồng bộ với tài khoản Google thật; chạy trên iPhone/Android thật (iOS Safari). Người dùng cần thử lần đầu và báo kết quả.
+
+## Tổng kết bàn giao (phiên bản 1.0.0)
+- **40/40 nhiệm vụ đã làm.** App chạy hoàn toàn trên thiết bị (IndexedDB, mã hóa tùy chọn), cài được lên màn hình chính, dùng được khi không có mạng.
+- **Kiểm thử:** 524 test tự động đạt (gồm toàn bộ `tests/kich-ban-han.json`); E2E đi hết một cuộc P1→S6; axe-core (WCAG 2.1 AA) 0 lỗi trên 18 màn × 2 khổ × 2 giao diện; gói chính 127 KB gzip.
+- **Tài liệu:** `docs/HUONG-DAN-SU-DUNG.md` (cho cán bộ), `docs/DO-PHU-YEU-CAU.md` (độ phủ), `docs/anh-chup/` (66 ảnh màn hình).
+- **Chưa làm / một phần:** xem mục “Cần người dùng xác nhận” bên dưới và `docs/DO-PHU-YEU-CAU.md`.
+- **Để đăng lên mạng:** merge Pull Request #1 vào `main` (phiên cloud không được đẩy trực tiếp lên `main`).
 
 ## Nhật ký
 ### 2026-11-23 – T01–T02 Khởi tạo (Phase 0)
@@ -156,6 +169,64 @@
 - Đã làm: Màn Căn cứ (văn bản, bảng quy trình theo giai đoạn có trích dẫn, chuyển tiếp, biểu mẫu, điểm chưa xác nhận, hướng dẫn 5 bước + cài màn hình chính + thêm lịch); màn Kiểm thử chạy lại 39 ca kich-ban-han.json ngay trong trình duyệt (tách bộ chạy dùng chung src/core/kiemThu); Giới thiệu (phiên bản, ngày build); Thùng rác khôi phục/xóa vĩnh viễn
 - Test: 444 đạt / 444 tổng; Chromium: Kiểm thử 39/39 đạt, thùng rác xóa→khôi phục OK
 
+### 2026-11-23 – T33 Bộ phát nhắc trong app
+- Đã làm: Lõi chọn nhắc cần phát/hoãn/bỏ không trùng (core/nhacViec/phat.ts); vòng 30 giây: thẻ nhắc nổi + Notification (xin quyền có giải thích ở chuông) + âm báo; chuông 🔔 liệt kê nhắc 36 giờ gần nhất với Mở / Hoãn 15 phút, 1 giờ, sáng mai / Đã làm; lưu trạng thái qua tải lại
+- Test: 455 đạt / 455 tổng; Chromium: nhắc hiện, hoãn, đã làm, tải lại không phát trùng
+- Giả định đã chọn: Cửa sổ nhắc 36 giờ gần nhất để mở app sau thời gian vắng không bị dồn quá nhiều; “Sáng mai” = ngày làm việc kế tiếp 07:30; “Đã làm” chỉ ẩn nhắc, việc thật vẫn đánh dấu xong ở cuộc/việc
+
+### 2026-11-23 – T34 Xuất lịch
+- Đã làm: Tải .ics (30 ngày tới / tất cả hạn trong Cài đặt → Nhắc việc và menu Lịch; một cuộc ở menu cuộc); nút Thêm Google Lịch ở mọi ThẻViệc, mốc trong dòng thời gian, mục Việc, cột Việc tiếp theo; hướng dẫn iPhone/Android ở Cài đặt và Căn cứ; thẻ nhắc nổi tự ẩn sau 20–60 giây
+- Test: 455 đạt / 455 tổng; Chromium: tải .ics hợp lệ (CRLF, VALARM, UID không trùng), link Google Lịch xuất hiện
+
+### 2026-11-23 – T35 Excel
+- Đã làm: Nhập kế hoạch từ .xlsx/.csv (tự nhận cột, ghép cột, chọn dòng tiêu đề/trang tính, xem trước lỗi–trùng MST, tạo kế hoạch + cuộc); tải tệp mẫu .xlsx/.csv; xuất 5 loại Excel (danh sách cuộc+mốc+SLA, nhập liệu thiếu, thu nộp, tiến độ kế hoạch, việc khác); nhập ngày nghỉ từ tệp; SheetJS tải khi dùng (gói riêng)
+- Test: 487 đạt / 487 tổng; Chromium: tải mẫu → nhập 3 cuộc, nhập lại báo trùng, tải đủ 5 tệp, nhập ngày nghỉ từ CSV
+- Giả định đã chọn: SheetJS bản miễn phí không ghi được in đậm/cố định dòng đầu → dùng độ rộng cột, ô số 1.234.567 và bộ lọc ở dòng tiêu đề; CSV đọc dạng chữ (tránh Excel đoán 03/2027 là ngày); MST thiếu số 0 đầu (Excel làm mất) tự thêm 0 và cảnh báo; trưởng đoàn trùng họ tên trong Cài đặt → tự đánh dấu đã nhận phân công (P1); dòng trùng MST mặc định không nhập
+
+### 2026-11-23 – T36 PWA
+- Đã làm: vite-plugin-pwa (manifest, icon 192/512/maskable/apple-touch sinh từ icon.svg, service worker lưu sẵn toàn bộ gói kể cả SheetJS); phông Be Vietnam Pro cài sẵn (không tải từ mạng); thanh “Có phiên bản mới – Cập nhật ngay”; báo “sẵn sàng dùng offline”; nút Cài app ngay + hướng dẫn thêm vào màn hình chính
+- Test: 487 đạt / 487 tổng; Chromium: service worker kiểm soát trang, tải lại khi ngắt mạng vẫn mở được, xuất Excel offline OK, 0 yêu cầu ra ngoài
+- Giả định đã chọn: Cập nhật phiên bản theo kiểu hỏi người dùng (registerType prompt) để không đổi app giữa lúc đang nhập; kiểm tra bản mới mỗi giờ
+
+### 2026-11-23 – T37 E2E + ảnh chụp
+- Đã làm: Kịch bản Playwright (e2e/luong-chinh.cjs): mở lần đầu → onboarding → dữ liệu mẫu → tạo cuộc mới → đánh dấu xong 22 bước đến giai đoạn Hoàn thành → mở 14 màn, Kiểm thử trong app đạt, không lỗi console; chụp 66 ảnh 390×844 và 1440×900 vào docs/anh-chup (e2e/chup-anh.cjs); thêm npm run e2e và npm run chup-anh
+- Test: 487 đạt / 487 tổng; Chromium: E2E đạt toàn bộ, 0 lỗi console ở cả hai khổ màn hình
+- Giả định đã chọn: Playwright không nằm trong package.json của dự án (cần cài sẵn trong máy chạy) để việc cài đặt và triển khai không nặng thêm
+
+### 2026-11-23 – T38 Rà soát độ phủ yêu cầu
+- Đã làm: Lập docs/DO-PHU-YEU-CAU.md (SPEC §2–§17, UI §4) kèm vị trí mã/test; làm nốt các mục làm được: soạn tin báo lãnh đạo khi quá hạn > 1 ngày LV, nhắc Tổng kết ngày 16:50, che nội dung khi app ra nền, ô “Chỉ cuộc của tôi” ở Kế hoạch năm. Còn Chưa: mẫu quy trình cho bộ phận khác, khóa vân tay/Face ID; Một phần: ẩn danh chỉ che hiển thị, bản đơn vị
+- Test: 490 đạt / 490 tổng; thêm test tin báo lãnh đạo và nhắc tổng kết ngày
+- Giả định đã chọn: Mẫu quy trình bộ phận khác và sinh trắc để giai đoạn sau (SPEC nêu rõ là hướng mở rộng/bản app sau này)
+
+### 2026-11-23 – T39 Hiệu năng & truy cập
+- Đã làm: Gói chính 126 KB gzip (<300 KB; SheetJS tải riêng khi dùng; có cache offline); test tương phản WCAG AA cho toàn bộ cặp màu ở giao diện Sáng và Tối (tests/tuongphan.test.ts); kiểm tra axe-core (WCAG 2.1 A/AA) trên 18 màn × 2 khổ × 2 giao diện → 0 lỗi (e2e/truy-cap.cjs, npm run truy-cap); kiểm tra bàn phím (Tab, bẫy focus, Esc, vòng focus ≥ 2px, phóng chữ 200%); sửa các lỗi tìm thấy: màu chữ xanh/đỏ/nhãn hệ thống ở giao diện tối, huy hiệu đỏ, ô lịch (nhãn, bỏ vai trò sai), bảng cuộn ngang cuộn được bằng bàn phím
+- Test: 524 đạt / 524 tổng; axe 0 lỗi; 524 test đạt
+- Giả định đã chọn: Không đo Lighthouse (không có trong môi trường này); thay bằng axe-core + kiểm tra bàn phím + kiểm tra tương phản; axe-core là thư viện chỉ dùng khi kiểm tra (devDependency)
+
+### 2026-11-23 – T40 Bàn giao
+- Đã làm: Hướng dẫn sử dụng cho cán bộ (docs/HUONG-DAN-SU-DUNG.md, ~2 trang); README cập nhật trạng thái hoàn thành và link app; phiên bản 1.0.0; tổng kết trong PROGRESS
+- Test: 524 đạt / 524 tổng; npm run check sạch
+- Giả định đã chọn: Link app dự kiến https://tpbacninh-baocao.github.io/tlkt/ – chỉ hoạt động sau khi merge Pull Request vào main và bật GitHub Pages (Source: GitHub Actions)
+
+### 2026-11-23 – T41 Lõi luồng mới
+- Đã làm: Số ngày kiểm tra tại đơn vị (soNgayTaiDN) → ngày kết thúc dự kiến, hạn lập biên bản/báo cáo tính từ đó (trần là hạn luật định); nhật ký iTNK nhắc 16:00, hạn chót 12:00 ngày làm việc hôm sau (08:00 nhắc, 11:00 báo thức, 12:05 quá hạn); nhắc gộp nhập TMS/TTR/iTNK trong ngày công bố/kết thúc/ban hành (15:30); nhắc ngày dự kiến kết thúc; TMS nhập QĐ chỉ khi là QĐ xử phạt (Kết luận thì không); thêm 2 việc theo dõi điều chỉnh số khấu trừ/lỗ (yêu cầu → xác nhận); chuyển giờ nhắc mặc định cũ
+- Test: 542 đạt / 542 tổng; thêm 17 test luồng mới; cập nhật test nhật ký và snapshot theo quy tắc mới (tests/kich-ban-han.json không đổi, vẫn đạt 100%)
+- Giả định đã chọn: Số ngày kiểm tra tại đơn vị đếm ngày làm việc, ngày công bố là ngày thứ nhất; vượt hạn luật định thì lấy hạn luật định làm trần
+
+### 2026-11-23 – T42 Chế độ gọn: điều hướng, Hôm nay, Kế hoạch, Công bố; chi tiết cuộc gọn (T43)
+- Đã làm: Giao diện gọn mặc định: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt); màn Kế hoạch (thêm tay, nhập Excel, nút Công bố); form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị, xem trước mốc dự kiến); Hôm nay gọn (mốc, nhật ký iTNK chưa nhập kèm hạn 12:00, việc nhập TMS/TTR/iTNK, theo dõi); chi tiết cuộc gọn (tiến độ theo luồng, nhật ký, nhập hệ thống, kết quả/nộp tiền/điều chỉnh khấu trừ); cuộc gọn chỉ theo dõi các mốc chính; bật/tắt tính năng nâng cao ở Cài đặt → Giao diện; E2E luồng gọn
+- Test: 549 đạt / 549 tổng; 549 test + E2E luồng gọn đạt (kế hoạch → công bố → kết thúc → biên bản → báo cáo → ban hành → việc nhập hệ thống)
+- Giả định đã chọn: Cuộc tạo từ form Công bố chỉ theo dõi các bước kết thúc, biên bản, báo cáo, ban hành, giao QĐ, nộp tiền; bỏ việc nhập quyết định/phân công trước công bố. Vẫn xem được bản đầy đủ ở menu ⋯ của cuộc
+
+### 2026-11-23 – T44 Báo cáo & kết xuất gọn
+- Đã làm: Báo cáo mặc định là bảng theo dõi các cuộc (giai đoạn, ngày công bố, kết thúc dự kiến/thực tế, hạn lập biên bản/báo cáo/ban hành, nhật ký chưa nhập, còn phải nộp, mức SLA) có lọc theo giai đoạn; kết xuất Excel danh sách cuộc có thêm các cột mới; giao diện gọn chỉ còn Theo dõi, Bản tin sáng, Báo cáo tiến độ đoàn và 3 kết xuất Excel (danh sách cuộc, nhập liệu thiếu, thu nộp)
+- Test: 550 đạt / 550 tổng; xuatbang test cho cột mới; kiểm tra tải Excel trên Chromium
+
+### 2026-11-23 – T45 Nhắc ngoài app: đồng bộ Google Lịch
+- Đã làm: Đồng bộ nhắc quan trọng 14 ngày tới lên Google Lịch của chính người dùng (lịch riêng “TLKT – Nhắc việc”, mỗi nhắc một sự kiện đúng giờ có thông báo điện thoại + email, mã sự kiện ổn định nên không nhân đôi, nhắc đã xong tự biến mất); đăng nhập Google bằng mã khách của người dùng; dải nhắc đồng bộ hằng ngày ở Hôm nay; hướng dẫn thiết lập trong app và docs/HUONG-DAN-GOOGLE-LICH.md; vẫn có .ics
+- Test: 560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật
+- Giả định đã chọn: Dùng phạm vi calendar.app.created (chỉ quản lý lịch do app tạo); chỉ gửi nhắc mức Cảnh báo trở lên; thư viện đăng nhập Google chỉ tải khi người dùng đã nhập mã khách
+
 ## Giả định đã chọn khi chưa có xác nhận (để người dùng xem lại)
 - T1 (20 ngày tại trụ sở) tính theo **ngày lịch**, đổi được trong Cài đặt.
 - Cách đếm “kể từ”: ngày sự kiện không tính; hạn ngày lịch/tháng rơi ngày nghỉ → ngày làm việc kế tiếp.
@@ -167,6 +238,16 @@
 - [ ] Lịch nghỉ Tết, Giỗ Tổ, nghỉ bù năm 2026–2027.
 - [ ] Tham số bộ chuyển tiếp QTKT-970.
 - [ ] Hạn nộp tiền theo QĐ xử phạt (mặc định nhận QĐ + 10 ngày).
+- [ ] Thử đồng bộ Google Lịch bằng tài khoản thật (cần tạo mã khách Google theo `docs/HUONG-DAN-GOOGLE-LICH.md`) và thử trên iPhone, Android thật.
+- [ ] Mẫu quy trình tự tạo cho bộ phận khác (SPEC §11) – chưa làm, chờ đơn vị chốt nhu cầu (xem `docs/DO-PHU-YEU-CAU.md`).
+- [ ] Khóa bằng vân tay/Face ID – chưa làm (cần app di động); hiện dùng mật mã.
+- [ ] Chế độ ẩn danh chỉ che hiển thị, dữ liệu vẫn lưu đầy đủ trên thiết bị (để tính hạn); nếu cần lưu rút gọn thật sự, báo để đổi.
+- [ ] Kế hoạch năm “bản đơn vị” (nhiều cán bộ): hiện gộp bằng nhập Excel/sao lưu, chưa gộp tự động.
+
+## Yêu cầu điều chỉnh 29/11/2026 (sau khi dùng thử bản 1.0.0)
+Người dùng thấy app có quá nhiều thông tin không dùng tới; mô tả lại mục đích: kế hoạch (năm/đột xuất, nhập tay hoặc danh sách) → khi công bố nhập MST, tên DN, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị → nhắc nhập công bố trên TMS/TTR/iTNK ngay trong ngày → 16h hằng ngày nhắc nhật ký iTNK (chậm nhất 12h trưa hôm sau) → ngày kết thúc thực tế nhập vào app (nhắc nhật ký + kết thúc trên iTNK) → các mốc lập biên bản, báo cáo, tờ trình, kết luận/QĐ xử lý theo quy trình → nhập TTR/TMS/iTNK → theo dõi nộp tiền, điều chỉnh số khấu trừ; có báo cáo/kết xuất; nhắc trên điện thoại và qua email; chạy được iOS và Android; thời hạn đúng quy trình.
+Quyết định của người dùng: nhắc khi đóng app và email thực hiện qua **Gmail/Google Lịch của chính người dùng** (không dùng máy chủ riêng).
+Giả định đã chọn: (1) “số ngày kiểm tra tại đơn vị” đếm **ngày làm việc**, ngày công bố là ngày thứ nhất, bỏ ngày nghỉ/ngày đoàn không xuống DN; (2) nếu số ngày nhập vượt hạn luật định (20/40 ngày) thì cảnh báo và lấy hạn luật định làm trần; (3) “12h trưa hôm sau” = 12:00 ngày làm việc kế tiếp; (4) hạn lập biên bản, báo cáo, QĐ/KL giữ đúng các quy tắc trong `rules/` (không đổi).
 
 ## Góp ý của người dùng sau khi dùng thử
 <!-- Người dùng ghi vào đây; chạy /sua-loi hoặc /tiep-tuc để Claude xử lý -->

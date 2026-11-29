@@ -28,12 +28,22 @@ export const DIEU_HUONG: MucDieuHuong[] = [
   { hash: '#gioi-thieu', ten: 'Giới thiệu', bieuTuong: 'ℹ️' },
 ];
 
+/** Điều hướng của giao diện gọn. */
+export const DIEU_HUONG_GON: MucDieuHuong[] = [
+  { hash: '#hom-nay', ten: 'Hôm nay', bieuTuong: '🏠', chinh: true },
+  { hash: '#cuoc', ten: 'Cuộc', bieuTuong: '📁', chinh: true },
+  { hash: '#ke-hoach', ten: 'Kế hoạch', bieuTuong: '🗓️', chinh: true },
+  { hash: '#bao-cao', ten: 'Báo cáo', bieuTuong: '📄', chinh: true },
+  { hash: '#cai-dat', ten: 'Cài đặt', bieuTuong: '⚙️', chinh: true },
+];
+
 export const TIEU_DE_MAN: Record<string, string> = {
   'hom-nay': 'Hôm nay',
   cuoc: 'Các cuộc kiểm tra',
   'cuoc-chi-tiet': 'Chi tiết cuộc',
   lich: 'Lịch',
   viec: 'Việc',
+  'ke-hoach': 'Kế hoạch',
   'ke-hoach-ngay': 'Kế hoạch ngày',
   'ke-hoach-nam': 'Kế hoạch năm',
   'nhap-lieu': 'Nhập liệu còn thiếu',
@@ -134,8 +144,8 @@ export const TEN_LOAI_CUOC: Record<string, string> = {
   KL: 'Kiểm tra lại',
 };
 
-export const MAU_HE_THONG: Record<string, string> = { TTR: 'var(--ht-ttr)', ITNK: 'var(--ht-itnk)', TMS: 'var(--ht-tms)' };
-export const TEN_HE_THONG_NGAN: Record<string, string> = { TTR: 'TTR', ITNK: 'iTNK', TMS: 'TMS' };
+export const MAU_HE_THONG: Record<string, string> = { TTR: 'var(--ht-ttr)', ITNK: 'var(--ht-itnk)', TMS: 'var(--ht-tms)', DN: 'var(--ht-dn)' };
+export const TEN_HE_THONG_NGAN: Record<string, string> = { TTR: 'TTR', ITNK: 'iTNK', TMS: 'TMS', DN: 'Theo dõi DN' };
 
 export const VAN_BAN = {
   rongHomNay: 'Không có việc gấp – xem kế hoạch tuần.',

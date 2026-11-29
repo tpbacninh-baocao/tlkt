@@ -1,9 +1,13 @@
 // Cài đặt → Nhắc việc và Giao diện.
 import { useState } from 'preact/hooks';
 import { suaCaiDat } from '../hanhDong';
-import { caiDat, toast } from '../store';
+import { thuNhac, xinQuyenThongBao } from '../boPhatNhac';
+import { caiDat } from '../store';
 import { Truong } from '../thanhPhan';
 import { apDungGiaoDien } from '../giaoDien';
+import { xuatIcs } from '../xuat';
+import { HuongDanLich } from './huongDan';
+import { PhanGoogleLich } from './googleLich';
 
 function Gio({ nhan, khoa, id }: { nhan: string; khoa: 'gioYenLangTu' | 'gioYenLangDen' | 'banTinSang' | 'nhatKy' | 'nhatKyBaoThuc'; id: string }) {
   return (
@@ -16,10 +20,7 @@ function Gio({ nhan, khoa, id }: { nhan: string; khoa: 'gioYenLangTu' | 'gioYenL
 export function CaiDatNhacViec() {
   const n = caiDat.value.nhac;
   const [quyen, setQuyen] = useState<string>(typeof Notification === 'undefined' ? 'khong-ho-tro' : Notification.permission);
-  const xin = async () => {
-    if (typeof Notification === 'undefined') return;
-    setQuyen(await Notification.requestPermission());
-  };
+  const xin = async () => setQuyen(await xinQuyenThongBao());
   return (
     <div>
       <section class="the">
@@ -45,8 +46,19 @@ export function CaiDatNhacViec() {
         <Gio nhan="Bản tin buổi sáng" khoa="banTinSang" id="nh-sang" />
         <Gio nhan="Nhắc ghi nhật ký iTNK" khoa="nhatKy" id="nh-nk" />
         <Gio nhan="Nhắc lần 2 nếu chưa ghi nhật ký" khoa="nhatKyBaoThuc" id="nh-nk2" />
-        <button type="button" class="nut" onClick={() => toast('Đây là thông báo thử. Nhắc việc sẽ hiện như thế này.', 'thongTin')}>Thử một thông báo</button>
+        <button type="button" class="nut" onClick={thuNhac}>Thử một nhắc</button>
       </section>
+      <PhanGoogleLich />
+      <section class="the">
+        <h3>Tải lịch .ics (cách khác, không cần Google)</h3>
+        <p class="phu">Mỗi hạn chưa xong là một sự kiện lúc 07:30 ngày hạn, kèm báo thức trước 2 ngày và 1 ngày.</p>
+        <div class="hang-nut">
+          <button type="button" class="nut nut-chinh" onClick={() => void xuatIcs({ loai: '30_NGAY' })}>Tải lịch 30 ngày tới</button>
+          <button type="button" class="nut" onClick={() => void xuatIcs({ loai: 'TAT_CA' })}>Tải tất cả hạn</button>
+        </div>
+        <p class="phu">Muốn xuất riêng một cuộc: mở cuộc → ⋯ → Xuất lịch .ics.</p>
+      </section>
+      <HuongDanLich />
     </div>
   );
 }
@@ -75,6 +87,14 @@ export function CaiDatGiaoDien() {
           />
           <span>Cỡ chữ lớn</span>
         </label>
+      </section>
+      <section class="the">
+        <h3>Tính năng nâng cao</h3>
+        <label class="o-tich" style={{ display: 'flex', gap: 8 }}>
+          <input type="checkbox" checked={!!cd.cheDoDayDu} onChange={(e) => void suaCaiDat((c) => ({ ...c, cheDoDayDu: (e.target as HTMLInputElement).checked }))} />
+          <span>Hiện đầy đủ màn hình và tính năng (Lịch, Việc, Kế hoạch ngày/năm, Nhập liệu, Căn cứ, quy tắc thời hạn, các tab chi tiết…)</span>
+        </label>
+        <p class="phu">Mặc định tắt để app gọn: chỉ Hôm nay, Cuộc, Kế hoạch, Báo cáo, Cài đặt. Dữ liệu không bị ảnh hưởng khi bật hoặc tắt.</p>
       </section>
     </div>
   );

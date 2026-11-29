@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { dinhDangNgay } from '../../core/lich';
 import { coDuLieuMau, themDuLieuMau, xoaDuLieuMau } from '../../data/mau';
 import { docTepSaoLuu, nhapSaoLuu, tepCanMatMa, xuatSaoLuu, LoiSaoLuu, type CheDoNhap } from '../../data/saoLuu';
-import { bayGio, caiDat, homNay, kho_, lich, napDuLieu, saoLuuCuoi, toast, xacNhan, hoanTatMoKhoa } from '../store';
+import { gon, bayGio, caiDat, homNay, kho_, lich, napDuLieu, saoLuuCuoi, toast, xacNhan, hoanTatMoKhoa } from '../store';
 import { Truong } from '../thanhPhan';
 import { taiXuong } from '../xuat';
 
@@ -105,7 +105,7 @@ export function CaiDatSaoLuu() {
         <p class="phu">Một số cuộc kiểm tra và việc mẫu (MST giả 0100000xxx) để làm quen với app. Có thể xóa riêng mà không ảnh hưởng dữ liệu thật.</p>
         <div class="hang-nut">
           <button type="button" class="nut" disabled={ban} onClick={async () => {
-            const r = await themDuLieuMau(kho_(), homNay.value, lich.value, bayGio.value, caiDat.value);
+            const r = await themDuLieuMau(kho_(), homNay.value, lich.value, bayGio.value, caiDat.value, gon.value ? 'GON' : 'DAY_DU');
             await napDuLieu();
             lamMoiMau();
             toast(`Đã thêm ${r.soCuoc} cuộc và ${r.soViec} việc mẫu`);
@@ -124,6 +124,14 @@ export function CaiDatSaoLuu() {
         <h3>Thùng rác</h3>
         <p class="phu">Cuộc và việc đã xóa được giữ 30 ngày trước khi xóa hẳn.</p>
         <a class="nut" href="#thung-rac">Mở thùng rác</a>
+      </section>
+
+      <section class="the">
+        <h3>Hướng dẫn và thông tin</h3>
+        <div class="hang-nut">
+          <a class="nut" href="#can-cu">Căn cứ & hướng dẫn</a>
+          <a class="nut" href="#gioi-thieu">Giới thiệu & kiểm thử thời hạn</a>
+        </div>
       </section>
 
       <section class="the nguy-hiem">

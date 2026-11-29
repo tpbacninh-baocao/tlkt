@@ -1,6 +1,7 @@
 // Tính toàn bộ mốc của MỘT cuộc kiểm tra (ARCHITECTURE §4.5–4.7). Hàm thuần: chỉ lưu đầu vào, kết quả tính lại mỗi lần.
 import type { BoQuyTac, BuocQuyTac, CuocKiemTra, MocTinh, NgayISO, TrangThaiMoc } from '../kieu';
 import { demNLV, laNgayISO, type Lich } from '../lich';
+import { ngayKetThucDuKien } from './taiDN';
 import {
   chonBoQuyTac,
   chonCheDoX,
@@ -99,6 +100,16 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
     }
   }
 
+  // Ngày kết thúc dự kiến theo số ngày kiểm tra tại đơn vị người dùng nhập (không vượt hạn luật định E).
+  let kDuKien: NgayISO | undefined;
+  if (!ngayThucTe(cuoc, 'T7') && moc.C && !moc.C.duKien) {
+    const n = ngayKetThucDuKien(cuoc, lich, moc.C.ngay);
+    if (n) {
+      kDuKien = moc.E && n > moc.E.ngay ? moc.E.ngay : n;
+      moc.K = { ngay: kDuKien, duKien: true };
+    }
+  }
+
   // Lượt 2: tính lại hạn từng bước với bảng mốc đầy đủ (B5 cần X, Q2 cần C…).
   const danhSach: MocTinh[] = [];
   const kPhapLy = (b: BuocQuyTac): KetQuaHan => tinhHan(b.han, moc, ctx);
@@ -109,7 +120,8 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
     const noiBo = !!b.han?.noiBo;
     const dem = b.dem ?? 0;
     const hanPhapLy = noiBo ? undefined : kq.han;
-    const hanMucTieu = kq.han ? (noiBo ? kq.han : tinhHanMucTieu(lich, kq.han, dem)) : undefined;
+    let hanMucTieu = kq.han ? (noiBo ? kq.han : tinhHanMucTieu(lich, kq.han, dem)) : undefined;
+    if (b.ma === 'T7' && kDuKien && !bt?.xong) hanMucTieu = kDuKien;
     const hanSoSanh = noiBo ? kq.han : hanPhapLy;
 
     let xong = !!bt?.xong;
@@ -233,6 +245,9 @@ export function timMoc(kq: KetQuaTinhMoc, ma: string): MocTinh | undefined {
   return kq.danhSach.find((m) => m.ma === ma);
 }
 
+/** Cuộc theo luồng gọn chỉ theo dõi các bước này: kết thúc tại đơn vị, biên bản (+ không ký), báo cáo/tờ trình, ban hành KL/QĐ, giao QĐ, nộp tiền. */
+export const BUOC_THEO_DOI_GON: ReadonlySet<string> = new Set(['T7', 'B1', 'B2', 'B4', 'X', 'S1', 'S4']);
+
 const THU_TU_GD_BUOC = ['CHUAN_BI', 'CHO_CONG_BO', 'DANG_KIEM_TRA', 'BIEN_BAN', 'CHO_QD_XU_LY', 'SAU_QD', 'BAT_KY'];
 
 /** Chỉ số giai đoạn hiện tại theo mốc thực tế đã có (0 = chuẩn bị … 5 = sau QĐ). */
@@ -251,5 +266,6 @@ export function chiSoGiaiDoanTienDo(cuoc: CuocKiemTra): number {
  * Không nên nhắc/hiện “quá hạn” cho các bước này ở màn Hôm nay, nhắc việc, bản tin (vẫn hiện trong dòng thời gian của cuộc).
  */
 export function laBuocNoiBoDaQua(cuoc: CuocKiemTra, m: MocTinh): boolean {
+  if (cuoc.gon && !BUOC_THEO_DOI_GON.has(m.ma)) return true;
   return (m.noiBo || !m.hanPhapLy) && THU_TU_GD_BUOC.indexOf(m.giaiDoan) < chiSoGiaiDoanTienDo(cuoc);
 }

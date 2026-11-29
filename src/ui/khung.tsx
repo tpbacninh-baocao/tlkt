@@ -1,10 +1,11 @@
 // Khung ứng dụng (UI §2): thanh trên, thanh dưới (điện thoại), cột trái (máy tính), cột phải “Việc tiếp theo”, nút nổi Thu nhanh.
 import { useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import { DIEU_HUONG, TEN_APP, TIEU_DE_MAN } from './chuoi';
+import { DIEU_HUONG, DIEU_HUONG_GON, TEN_APP, TIEU_DE_MAN } from './chuoi';
 import { MenuNoi, TheViec, TrangThaiRong } from './thanhPhan';
-import { caiDat, kho, khoaApp, route, soNhacChuaXem, tongHop, diDen, phienMatMa } from './store';
+import { gon, caiDat, kho, khoaApp, route, soNhacChuaXem, tongHop, diDen, phienMatMa } from './store';
 import { moThuNhanh } from './thuNhanh';
+import { menuMuc } from './muc';
 import { moChuongNhac } from './chuongNhac';
 import { CotPhaiChiTiet } from './chiTiet/cotPhai';
 
@@ -27,7 +28,7 @@ export function CotTrai() {
         <span>TLKT</span>
       </div>
       <nav aria-label="Điều hướng">
-        {DIEU_HUONG.map((m) => (
+        {(gon.value ? DIEU_HUONG_GON : DIEU_HUONG).map((m) => (
           <a key={m.hash} href={m.hash} aria-current={hienTai === m.hash ? 'page' : undefined} title={m.ten}>
             <span aria-hidden="true">{m.bieuTuong}</span>
             <span class="ten">{m.ten}</span>
@@ -49,7 +50,7 @@ export function CotPhai() {
       {ds.length === 0 ? (
         <TrangThaiRong tieuDe="Không có việc gấp" moTa="Các hạn trong vài ngày tới sẽ hiện ở đây." xanh />
       ) : (
-        ds.map((m) => <TheViec key={m.khoa} m={m} />)
+        ds.map((m) => <TheViec key={m.khoa} m={m} menu={menuMuc(m)} />)
       )}
     </aside>
   );
@@ -58,7 +59,7 @@ export function CotPhai() {
 function MenuThem({ dong }: { dong: () => void }) {
   const r = route.value;
   const hienTai = '#' + (r.man === 'cuoc-chi-tiet' ? 'cuoc' : r.man);
-  const phu = DIEU_HUONG.filter((m) => !m.chinh);
+  const phu = (gon.value ? DIEU_HUONG_GON : DIEU_HUONG).filter((m) => !m.chinh);
   return (
     <div class="menu-them" onClick={(e) => e.target === e.currentTarget && dong()} role="dialog" aria-modal="true" aria-label="Thêm">
       <div>
@@ -81,7 +82,7 @@ export function KhungUngDung({ children }: { children: ComponentChildren }) {
   const tieuDe = r.man === 'cai-dat' && r.muc ? TIEU_DE_MAN['cai-dat'] : TIEU_DE_MAN[r.man] ?? TEN_APP;
   void phienMatMa.value;
   const daMaHoa = kho.value?.daMaHoa() ?? false;
-  const chinh = DIEU_HUONG.filter((m) => m.chinh);
+  const chinh = (gon.value ? DIEU_HUONG_GON : DIEU_HUONG).filter((m) => m.chinh);
   return (
     <div class="khung">
       <CotTrai />
@@ -116,10 +117,12 @@ export function KhungUngDung({ children }: { children: ComponentChildren }) {
               {m.hash === '#hom-nay' && <HuyHieu so={quaHan} />}
             </a>
           ))}
+          {(gon.value ? DIEU_HUONG_GON : DIEU_HUONG).some((m) => !m.chinh) && (
           <button type="button" class={chinh.every((m) => m.hash !== hienTai) ? 'dang-chon' : ''} onClick={() => setMoThem(true)} aria-haspopup="dialog">
-            <span class="bt" aria-hidden="true">⋯</span>
-            Thêm
-          </button>
+              <span class="bt" aria-hidden="true">⋯</span>
+              Thêm
+            </button>
+          )}
         </nav>
       </div>
       <CotPhai />

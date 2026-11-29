@@ -4,7 +4,9 @@ import type { CongViec, NgayISO } from '../core/kieu';
 import { nhanDienHan } from '../core/viec';
 import { coHoTroGiongNoi, nghe, thongBaoLoiGiongNoi, type PhienGiongNoi } from './giongNoi';
 import { luuViec } from './hanhDong';
-import { bayGio, homNay, lich, moBang, dongBang, toast } from './store';
+import { bayGio, gon, homNay, lich, moBang, dongBang, toast } from './store';
+import { moFormCongBo } from './man/formCongBo';
+import { moFormKeHoachGon } from './man/keHoachGon';
 import { chuNgay } from './thanhPhan';
 import { moFormCuoc } from './man/themCuoc';
 
@@ -104,6 +106,19 @@ export function OThuNhanh({ khiThem, tuNhan = false }: { khiThem?: (v: CongViec)
 }
 
 export function moThuNhanh(): void {
+  if (gon.value) {
+    moBang({
+      id: 'thu-nhanh',
+      tieuDe: 'Thêm nhanh',
+      noiDung: () => (
+        <div class="hang-nut" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <button type="button" class="nut nut-chinh" onClick={() => { dongBang('thu-nhanh'); moFormCongBo(); }}>📣 Công bố cuộc mới</button>
+          <button type="button" class="nut" onClick={() => { dongBang('thu-nhanh'); moFormKeHoachGon(); }}>🗓️ Thêm vào kế hoạch</button>
+        </div>
+      ),
+    });
+    return;
+  }
   moBang({
     id: 'thu-nhanh',
     tieuDe: 'Thu nhanh',

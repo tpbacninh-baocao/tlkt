@@ -61,18 +61,28 @@ Tài liệu tham chiếu: SPEC = `docs/SPEC.md` · ARCH = `docs/ARCHITECTURE.md`
 - [x] **T32 Căn cứ & hướng dẫn** + màn Kiểm thử trong app (UI §4.14, §4.15) + Giới thiệu (phiên bản, ngày build).
 
 ## Phase 4 – Nhắc việc, nhập/xuất, PWA
-- [ ] **T33 ⭐ Bộ phát nhắc trong app**: vòng 30 giây, toast + Notification (xin quyền có giải thích), âm báo, “Hoãn 15 phút / 1 giờ / sáng mai”, danh sách nhắc ở chuông 🔔, không phát trùng.
-- [ ] **T34 Xuất lịch**: tải `.ics` (một cuộc / tất cả / 30 ngày tới), nút “Thêm vào Google Lịch” ở mọi ThẻViệc và mốc, trang hướng dẫn iPhone/Android.
-- [ ] **T35 Excel**: nhập kế hoạch (ghép cột, xem trước, trùng MST), tải tệp mẫu, xuất 5 loại (ARCH §10); nhập ngày nghỉ.
-- [ ] **T36 PWA**: `vite-plugin-pwa`, manifest, icon, chạy offline, thanh “Có phiên bản mới”, hướng dẫn “Thêm vào màn hình chính”.
+- [x] **T33 ⭐ Bộ phát nhắc trong app**: vòng 30 giây, toast + Notification (xin quyền có giải thích), âm báo, “Hoãn 15 phút / 1 giờ / sáng mai”, danh sách nhắc ở chuông 🔔, không phát trùng.
+- [x] **T34 Xuất lịch**: tải `.ics` (một cuộc / tất cả / 30 ngày tới), nút “Thêm vào Google Lịch” ở mọi ThẻViệc và mốc, trang hướng dẫn iPhone/Android.
+- [x] **T35 Excel**: nhập kế hoạch (ghép cột, xem trước, trùng MST), tải tệp mẫu, xuất 5 loại (ARCH §10); nhập ngày nghỉ.
+- [x] **T36 PWA**: `vite-plugin-pwa`, manifest, icon, chạy offline, thanh “Có phiên bản mới”, hướng dẫn “Thêm vào màn hình chính”.
 
 ## Phase 5 – Hoàn thiện và bàn giao
-- [ ] **T37 E2E + ảnh chụp**: Playwright (nếu cài được Chromium; nếu không, ghi lý do vào PROGRESS và kiểm thử thủ công bằng `vite preview` + mô tả). Luồng ARCH §11; ảnh 390×844 & 1440×900 của mọi màn vào `docs/anh-chup/`.
-- [ ] **T38 Rà soát độ phủ yêu cầu**: tạo `docs/DO-PHU-YEU-CAU.md` – bảng mỗi yêu cầu trong SPEC §2–§17 và UI §4 → Đã làm / Một phần / Chưa → vị trí code/test. Làm nốt mọi mục “Chưa”/“Một phần” làm được.
-- [ ] **T39 Hiệu năng & truy cập**: bundle chính < 300 KB gzip (SheetJS tải động), Lighthouse PWA/Accessibility ≥ 90 nếu đo được, tương phản AA, bàn phím.
-- [ ] **T40 Bàn giao**: `docs/HUONG-DAN-SU-DUNG.md` (≤ 2 trang, tiếng Việt, cho cán bộ), cập nhật `README.md` (link app), tăng version 1.0.0, ghi PROGRESS tổng kết, push `main` để GitHub Pages triển khai.
+- [x] **T37 E2E + ảnh chụp**: Playwright (nếu cài được Chromium; nếu không, ghi lý do vào PROGRESS và kiểm thử thủ công bằng `vite preview` + mô tả). Luồng ARCH §11; ảnh 390×844 & 1440×900 của mọi màn vào `docs/anh-chup/`.
+- [x] **T38 Rà soát độ phủ yêu cầu**: tạo `docs/DO-PHU-YEU-CAU.md` – bảng mỗi yêu cầu trong SPEC §2–§17 và UI §4 → Đã làm / Một phần / Chưa → vị trí code/test. Làm nốt mọi mục “Chưa”/“Một phần” làm được.
+- [x] **T39 Hiệu năng & truy cập**: bundle chính < 300 KB gzip (SheetJS tải động), Lighthouse PWA/Accessibility ≥ 90 nếu đo được, tương phản AA, bàn phím.
+- [x] **T40 Bàn giao**: `docs/HUONG-DAN-SU-DUNG.md` (≤ 2 trang, tiếng Việt, cho cán bộ), cập nhật `README.md` (link app), tăng version 1.0.0, ghi PROGRESS tổng kết, push `main` để GitHub Pages triển khai.
 
 ---
 
 ## Phase B – App di động (KHÔNG làm trong đợt này; chỉ thực hiện khi người dùng yêu cầu)
 B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng lại màn hình · B04 thông báo cục bộ/báo thức thật · B05 build APK · B06 TestFlight.
+
+## Phase 6 – Điều chỉnh theo yêu cầu 29/11/2026 (app gọn, bám đúng luồng thực tế)
+- [x] **T41 Lõi luồng mới**: số ngày kiểm tra tại đơn vị (N) → ngày kết thúc dự kiến; nhật ký iTNK nhắc 16:00, hạn 12:00 trưa ngày làm việc hôm sau; nhắc nhập hệ thống ngay trong ngày công bố/kết thúc; TMS nhập QĐ xử lý chỉ khi là QĐ (không phải Kết luận); theo dõi điều chỉnh số khấu trừ/lỗ.
+- [x] **T42 Chế độ gọn**: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt), Hôm nay gọn, màn Kế hoạch (nhập tay/Excel, nút Công bố), form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị).
+- [x] **T43 Chi tiết cuộc gọn**: các nút theo luồng (Ghi nhật ký · Kết thúc kiểm tra tại đơn vị · Lập biên bản · Báo cáo/tờ trình · Ban hành KL/QĐ · Nộp tiền · Điều chỉnh khấu trừ) và danh sách việc nhập TTR/TMS/iTNK.
+- [x] **T44 Báo cáo & kết xuất gọn**: báo cáo theo dõi, danh sách xuất Excel đúng các trường mới.
+- [x] **T45 Nhắc ngoài app**: đồng bộ lịch nhắc lên Google Lịch của người dùng (thông báo điện thoại + email) bằng đăng nhập Google; hướng dẫn thiết lập; vẫn có .ics.
+- [x] **T46 iOS/Android**: rà soát PWA cho iPhone (Safari) và Android (Chrome), hướng dẫn cài.
+- [x] **T47 Kiểm thử, ảnh, tài liệu**: cập nhật test, E2E, ảnh chụp, hướng dẫn sử dụng, bảng độ phủ.
+

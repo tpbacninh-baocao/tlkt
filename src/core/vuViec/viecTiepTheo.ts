@@ -3,6 +3,7 @@ import type { CuocKiemTra, MocTinh, NgayISO } from '../kieu';
 import { congNgayThuan, demNLV, laNgayLamViec, type Lich } from '../lich';
 import { tongNgayTamDung } from '../quyTac';
 import { laBuocNoiBoDaQua, type KetQuaTinhMoc } from './tinhMoc';
+import { laNgayLamTaiDN, ngayKetThucDuKien } from './taiDN';
 
 // ---------- Mức SLA hiển thị ----------
 export type MucSLA =
@@ -56,21 +57,26 @@ export interface VietSongSong {
   id?: string;
 }
 
-/** Ngày làm việc tại DN: từ C đến K (hoặc E nếu chưa có K), trừ ngày nghỉ, ngày tạm dừng, ngày đoàn không xuống DN. */
+/** Ngày cuối cùng của giai đoạn kiểm tra tại DN: K thực tế; chưa có thì ngày kết thúc dự kiến (theo số ngày người dùng nhập), chưa có nữa thì E. */
+export function ngayCuoiTaiDN(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich): NgayISO | undefined {
+  if (cuoc.buoc.T7?.xong) return cuoc.buoc.T7.ngay;
+  const c = kq.moc.C;
+  const e = kq.moc.E?.ngay;
+  if (c && !c.duKien) {
+    const n = ngayKetThucDuKien(cuoc, lich, c.ngay);
+    if (n) return e && n > e ? e : n;
+  }
+  return e;
+}
+
+/** Ngày làm việc tại DN: từ C đến K (hoặc ngày kết thúc dự kiến/E nếu chưa có K), trừ ngày nghỉ, ngày tạm dừng, ngày đoàn không xuống DN. */
 export function laNgayTaiDN(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich, ngay: NgayISO): boolean {
   const c = kq.moc.C;
   if (!c || c.duKien) return false;
-  const k = cuoc.buoc.T7?.xong ? cuoc.buoc.T7.ngay : undefined;
-  const cuoi = k ?? kq.moc.E?.ngay;
+  const cuoi = ngayCuoiTaiDN(cuoc, kq, lich);
   if (!cuoi || ngay < c.ngay || ngay > cuoi) return false;
-  if (kq.baiBo || !laNgayLamViec(lich, ngay)) return false;
-  if (cuoc.ngayKhongLamTaiDN.includes(ngay)) return false;
-  if (tongNgayTamDung(cuoc.suKien) > 0) {
-    for (const s of cuoc.suKien) {
-      if (s.loai === 'TAM_DUNG' && ngay >= (s.tuNgay as string) && ngay <= (s.denNgay as string)) return false;
-    }
-  }
-  return true;
+  if (kq.baiBo) return false;
+  return laNgayLamTaiDN(cuoc, lich, ngay);
 }
 
 /** Ngày thứ mấy tại DN (đếm các ngày làm việc tại DN từ C đến `ngay`). */
