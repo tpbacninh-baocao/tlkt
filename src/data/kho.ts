@@ -281,7 +281,11 @@ export class Kho {
     if (!r) return mac;
     const { id: _id, ...con } = r;
     void _id;
-    return { ...mac, ...con, nhac: { ...mac.nhac, ...(con.nhac ?? {}) } };
+    const nhac = { ...mac.nhac, ...(con.nhac ?? {}) };
+    // Giờ nhắc nhật ký đổi theo quy tắc mới (16:00; hạn chót 12:00 hôm sau): chuyển giá trị mặc định cũ sang mới
+    if (nhac.nhatKy === '16:30') nhac.nhatKy = '16:00';
+    if (nhac.nhatKyBaoThuc === '17:15') nhac.nhatKyBaoThuc = '11:00';
+    return { ...mac, ...con, nhac };
   }
 
   async luuCaiDat(cd: CaiDat): Promise<void> {

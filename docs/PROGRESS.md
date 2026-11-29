@@ -3,9 +3,9 @@
 > Claude Code đọc tệp này đầu mỗi phiên và cập nhật sau mỗi nhiệm vụ. Người dùng đọc tệp này để biết đã làm đến đâu.
 
 ## Trạng thái hiện tại
-- Nhiệm vụ đang làm: Rà soát cuối (/kiem-tra)
-- Nhiệm vụ xong gần nhất: T40
-- `npm run check`: sạch (524 đạt / 524 tổng; npm run check sạch)
+- Nhiệm vụ đang làm: T42
+- Nhiệm vụ xong gần nhất: T41
+- `npm run check`: sạch (542 đạt / 542 tổng; thêm 17 test luồng mới; cập nhật test nhật ký và snapshot theo quy tắc mới (tests/kich-ban-han.json không đổi, vẫn đạt 100%))
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
 ## Tổng kết bàn giao (phiên bản 1.0.0)
@@ -201,6 +201,11 @@
 - Đã làm: Hướng dẫn sử dụng cho cán bộ (docs/HUONG-DAN-SU-DUNG.md, ~2 trang); README cập nhật trạng thái hoàn thành và link app; phiên bản 1.0.0; tổng kết trong PROGRESS
 - Test: 524 đạt / 524 tổng; npm run check sạch
 - Giả định đã chọn: Link app dự kiến https://tpbacninh-baocao.github.io/tlkt/ – chỉ hoạt động sau khi merge Pull Request vào main và bật GitHub Pages (Source: GitHub Actions)
+
+### 2026-11-23 – T41 Lõi luồng mới
+- Đã làm: Số ngày kiểm tra tại đơn vị (soNgayTaiDN) → ngày kết thúc dự kiến, hạn lập biên bản/báo cáo tính từ đó (trần là hạn luật định); nhật ký iTNK nhắc 16:00, hạn chót 12:00 ngày làm việc hôm sau (08:00 nhắc, 11:00 báo thức, 12:05 quá hạn); nhắc gộp nhập TMS/TTR/iTNK trong ngày công bố/kết thúc/ban hành (15:30); nhắc ngày dự kiến kết thúc; TMS nhập QĐ chỉ khi là QĐ xử phạt (Kết luận thì không); thêm 2 việc theo dõi điều chỉnh số khấu trừ/lỗ (yêu cầu → xác nhận); chuyển giờ nhắc mặc định cũ
+- Test: 542 đạt / 542 tổng; thêm 17 test luồng mới; cập nhật test nhật ký và snapshot theo quy tắc mới (tests/kich-ban-han.json không đổi, vẫn đạt 100%)
+- Giả định đã chọn: Số ngày kiểm tra tại đơn vị đếm ngày làm việc, ngày công bố là ngày thứ nhất; vượt hạn luật định thì lấy hạn luật định làm trần
 
 ## Giả định đã chọn khi chưa có xác nhận (để người dùng xem lại)
 - T1 (20 ngày tại trụ sở) tính theo **ngày lịch**, đổi được trong Cài đặt.

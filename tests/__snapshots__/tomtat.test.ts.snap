@@ -69,7 +69,7 @@ exports[`Tóm tắt một cuộc > các giai đoạn khác (snapshot) 1`] = `
   "choQDXuLy": "Đến 23/11/2026, đoàn kiểm tra Công ty A (MST …0001) đã ký biên bản ngày 03/11/2026; hạn ban hành QĐ xử phạt 12/11/2026 (X1); việc tiếp theo: Gửi QĐ kiểm tra cho NNT (hạn 08/10/2026, quá 32 ngày LV); đang có 8 bước quá hạn; còn 11 mục nhập liệu hệ thống chưa làm.",
   "chuanBi": "Đến 23/11/2026, đoàn kiểm tra Công ty A (MST …0001) đang chuẩn bị hồ sơ trình ban hành QĐ kiểm tra; việc tiếp theo: Thu thập dữ liệu, phân tích rủi ro, lập Phiếu phân tích, đánh giá rủi ro (hạn 15/09/2026, quá 49 ngày LV); đang có 4 bước quá hạn.",
   "nopTien": "Đến 23/11/2026, đoàn kiểm tra Công ty A (MST …0001) đã hoàn thành các bước, đang theo dõi nộp tiền: phải nộp 12.500.000 đồng, đã nộp 5.000.000 đồng, còn 7.500.000 đồng; việc tiếp theo: Gửi QĐ kiểm tra cho NNT (hạn 08/10/2026, quá 32 ngày LV); đang có 8 bước quá hạn; còn 16 mục nhập liệu hệ thống chưa làm.",
-  "sauQD": "Đến 23/11/2026, đoàn kiểm tra Công ty A (MST …0001) đã ban hành Kết luận kiểm tra ngày 10/11/2026; việc tiếp theo: Gửi QĐ kiểm tra cho NNT (hạn 08/10/2026, quá 32 ngày LV); đang có 10 bước quá hạn; còn 16 mục nhập liệu hệ thống chưa làm.",
+  "sauQD": "Đến 23/11/2026, đoàn kiểm tra Công ty A (MST …0001) đã ban hành Kết luận kiểm tra ngày 10/11/2026; việc tiếp theo: Gửi QĐ kiểm tra cho NNT (hạn 08/10/2026, quá 32 ngày LV); đang có 10 bước quá hạn; còn 15 mục nhập liệu hệ thống chưa làm.",
 }
 `;
 

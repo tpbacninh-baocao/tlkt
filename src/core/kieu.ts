@@ -140,6 +140,8 @@ export interface CuocKiemTra {
   coGDLK: boolean;
   kiemTraDienTu: boolean;
   kiemTraLai: boolean;
+  /** Số ngày (làm việc) dự kiến kiểm tra tại đơn vị, ngày công bố là ngày thứ nhất */
+  soNgayTaiDN?: number;
   ngayKLBiKiemTraLai?: NgayISO;
   hanNgoai?: NgayISO;
   hanNgoaiGhiChu?: string;

@@ -2,7 +2,8 @@
 import type { CuocKiemTra, NgayISO, SuKien, TrangThaiMoc } from '../kieu';
 import { congNLV, congNgayThuan, demNLV, dinhDangNgay, type Lich } from '../lich';
 import { trangThaiTheoHan, type KetQuaTinhMoc } from '../vuViec/tinhMoc';
-import { laNgayTaiDN } from '../vuViec/viecTiepTheo';
+import { laNgayTaiDN, ngayCuoiTaiDN } from '../vuViec/viecTiepTheo';
+import { hanNhatKy } from '../vuViec/taiDN';
 import { DANH_MUC_CHECKLIST, DANH_MUC_HANG_NGAY, TEN_HE_THONG, type MaHeThong, type MucChecklist } from './danhMuc';
 import { noiDungSaoChep, type DauVaoSaoChep } from './saoChep';
 
@@ -62,7 +63,7 @@ export function sinhChecklist(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich, 
   const them = (muc: MucChecklist, phatSinh: NgayISO, hau?: { suKien?: SuKien; lanNop?: { id: string; ngay: NgayISO } }) => {
     const hauTo = hau?.suKien ? `#${hau.suKien.id}` : hau?.lanNop ? `#${hau.lanNop.id}` : '';
     const khoa = muc.ma + hauTo;
-    const han = congNLV(lich, phatSinh, demHan);
+    const han = congNLV(lich, phatSinh, muc.hanNLV ?? demHan);
     let ngayTick: NgayISO | undefined = cuoc.checklist[khoa];
     if (!ngayTick && hau?.lanNop) {
       const ln = cuoc.nopTien.find((l) => l.id === hau.lanNop!.id);
@@ -109,6 +110,7 @@ export function sinhChecklist(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich, 
       if (!ngay) continue;
       if (muc.dieuKien === 'X_LA_KET_LUAN' && !laKetLuan) continue;
       if (muc.dieuKien === 'X_LA_QD_XU_PHAT' && laKetLuan) continue;
+      if (muc.dieuKien === 'CO_DIEU_CHINH' && !(cuoc.ketQua.giamKhauTru > 0 || cuoc.ketQua.giamLo > 0)) continue;
       them(muc, ngay);
     }
   }
@@ -125,16 +127,16 @@ export function sinhChecklist(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich, 
     }
   }
 
-  // Nhật ký iTNK hằng ngày: mỗi ngày làm việc tại DN từ C đến hôm nay
+  // Nhật ký iTNK hằng ngày: mỗi ngày làm việc tại DN từ C đến hôm nay; hạn ghi = 12:00 ngày làm việc kế tiếp
   const nk = DANH_MUC_HANG_NGAY[0];
   const c = kq.moc.C;
   if (nk && c && !c.duKien && !kq.baiBo) {
-    const cuoi = cuoc.buoc.T7?.ngay ?? kq.moc.E?.ngay;
+    const cuoi = ngayCuoiTaiDN(cuoc, kq, lich);
     for (let d = c.ngay; cuoi && d <= cuoi && d <= homNay; d = congNgayThuan(d, 1)) {
       if (!laNgayTaiDN(cuoc, kq, lich, d)) continue;
       const xong = !!cuoc.nhatKy[d]?.daGhiITNK;
-      let trangThai: TrangThaiMoc = 'XONG_DUNG_HAN';
-      if (!xong) trangThai = d < homNay ? 'QUA_HAN' : 'HOM_NAY';
+      const han = hanNhatKy(lich, d).ngay;
+      const trangThai: TrangThaiMoc = xong ? 'XONG_DUNG_HAN' : trangThaiTheoHan(lich, homNay, han, false);
       ds.push({
         khoa: `${nk.ma}#${d}`,
         ma: nk.ma,
@@ -142,11 +144,11 @@ export function sinhChecklist(cuoc: CuocKiemTra, kq: KetQuaTinhMoc, lich: Lich, 
         tenHeThong: TEN_HE_THONG[nk.heThong],
         chucNang: tc.tenChucNang?.[nk.ma] ?? nk.chucNang,
         phatSinh: d,
-        han: d,
+        han,
         xong,
         ngayTick: xong ? d : undefined,
         trangThai,
-        nlvConLai: xong ? undefined : demNLV(lich, homNay, d),
+        nlvConLai: xong ? undefined : demNLV(lich, homNay, han),
         saoChep: [],
         hangNgay: true,
       });

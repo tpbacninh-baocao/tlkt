@@ -78,7 +78,7 @@ Tài liệu tham chiếu: SPEC = `docs/SPEC.md` · ARCH = `docs/ARCHITECTURE.md`
 B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng lại màn hình · B04 thông báo cục bộ/báo thức thật · B05 build APK · B06 TestFlight.
 
 ## Phase 6 – Điều chỉnh theo yêu cầu 29/11/2026 (app gọn, bám đúng luồng thực tế)
-- [ ] **T41 Lõi luồng mới**: số ngày kiểm tra tại đơn vị (N) → ngày kết thúc dự kiến; nhật ký iTNK nhắc 16:00, hạn 12:00 trưa ngày làm việc hôm sau; nhắc nhập hệ thống ngay trong ngày công bố/kết thúc; TMS nhập QĐ xử lý chỉ khi là QĐ (không phải Kết luận); theo dõi điều chỉnh số khấu trừ/lỗ.
+- [x] **T41 Lõi luồng mới**: số ngày kiểm tra tại đơn vị (N) → ngày kết thúc dự kiến; nhật ký iTNK nhắc 16:00, hạn 12:00 trưa ngày làm việc hôm sau; nhắc nhập hệ thống ngay trong ngày công bố/kết thúc; TMS nhập QĐ xử lý chỉ khi là QĐ (không phải Kết luận); theo dõi điều chỉnh số khấu trừ/lỗ.
 - [ ] **T42 Chế độ gọn**: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt), Hôm nay gọn, màn Kế hoạch (nhập tay/Excel, nút Công bố), form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị).
 - [ ] **T43 Chi tiết cuộc gọn**: các nút theo luồng (Ghi nhật ký · Kết thúc kiểm tra tại đơn vị · Lập biên bản · Báo cáo/tờ trình · Ban hành KL/QĐ · Nộp tiền · Điều chỉnh khấu trừ) và danh sách việc nhập TTR/TMS/iTNK.
 - [ ] **T44 Báo cáo & kết xuất gọn**: báo cáo theo dõi, danh sách xuất Excel đúng các trường mới.

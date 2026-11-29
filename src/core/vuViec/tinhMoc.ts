@@ -1,6 +1,7 @@
 // Tính toàn bộ mốc của MỘT cuộc kiểm tra (ARCHITECTURE §4.5–4.7). Hàm thuần: chỉ lưu đầu vào, kết quả tính lại mỗi lần.
 import type { BoQuyTac, BuocQuyTac, CuocKiemTra, MocTinh, NgayISO, TrangThaiMoc } from '../kieu';
 import { demNLV, laNgayISO, type Lich } from '../lich';
+import { ngayKetThucDuKien } from './taiDN';
 import {
   chonBoQuyTac,
   chonCheDoX,
@@ -99,6 +100,16 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
     }
   }
 
+  // Ngày kết thúc dự kiến theo số ngày kiểm tra tại đơn vị người dùng nhập (không vượt hạn luật định E).
+  let kDuKien: NgayISO | undefined;
+  if (!ngayThucTe(cuoc, 'T7') && moc.C && !moc.C.duKien) {
+    const n = ngayKetThucDuKien(cuoc, lich, moc.C.ngay);
+    if (n) {
+      kDuKien = moc.E && n > moc.E.ngay ? moc.E.ngay : n;
+      moc.K = { ngay: kDuKien, duKien: true };
+    }
+  }
+
   // Lượt 2: tính lại hạn từng bước với bảng mốc đầy đủ (B5 cần X, Q2 cần C…).
   const danhSach: MocTinh[] = [];
   const kPhapLy = (b: BuocQuyTac): KetQuaHan => tinhHan(b.han, moc, ctx);
@@ -109,7 +120,8 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
     const noiBo = !!b.han?.noiBo;
     const dem = b.dem ?? 0;
     const hanPhapLy = noiBo ? undefined : kq.han;
-    const hanMucTieu = kq.han ? (noiBo ? kq.han : tinhHanMucTieu(lich, kq.han, dem)) : undefined;
+    let hanMucTieu = kq.han ? (noiBo ? kq.han : tinhHanMucTieu(lich, kq.han, dem)) : undefined;
+    if (b.ma === 'T7' && kDuKien && !bt?.xong) hanMucTieu = kDuKien;
     const hanSoSanh = noiBo ? kq.han : hanPhapLy;
 
     let xong = !!bt?.xong;

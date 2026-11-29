@@ -143,7 +143,9 @@ describe('Nhật ký iTNK hằng ngày', () => {
     c.ngayKhongLamTaiDN = ['2026-10-14'];
     const nk = sinh(c, '2026-10-16').filter((d) => d.hangNgay);
     expect(nk.map((d) => d.phatSinh)).toEqual(['2026-10-12', '2026-10-13', '2026-10-15', '2026-10-16']);
-    expect(nk.map((d) => d.trangThai)).toEqual(['XONG_DUNG_HAN', 'QUA_HAN', 'QUA_HAN', 'HOM_NAY']);
+    // hạn ghi nhật ký ngày D = 12:00 ngày làm việc kế tiếp: 13/10 → 14/10 (đã qua); 15/10 → 16/10 (hôm nay); 16/10 → 19/10 (còn 1 NLV)
+    expect(nk.map((d) => d.trangThai)).toEqual(['XONG_DUNG_HAN', 'QUA_HAN', 'HOM_NAY', 'SAP_DEN']);
+    expect(nk.map((d) => d.han)).toEqual(['2026-10-13', '2026-10-14', '2026-10-16', '2026-10-19']);
     expect(tienDoChecklist(nk.concat())).toEqual({ xong: 0, tong: 0 }); // không tính vào tiến độ nhập liệu
   });
   it('ngừng sau K', () => {
