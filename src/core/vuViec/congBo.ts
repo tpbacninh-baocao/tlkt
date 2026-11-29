@@ -36,6 +36,8 @@ export interface XemTruocCongBo {
   hanBienBan?: NgayISO;
   hanBaoCao?: NgayISO;
   hanBanHanh?: NgayISO;
+  /** Căn cứ và công thức của từng hạn, hiển thị cạnh ngày để người dùng đối chiếu */
+  canCu?: { ketThuc: string; bienBan: string; baoCao: string; banHanh: string; luatDinh: string };
 }
 
 /** Dựng cuộc từ form (tạo mới hoặc cập nhật cuộc đang nằm trong kế hoạch). */
@@ -85,5 +87,21 @@ export function xemTruocCongBo(n: NhapCongBo, lich: Lich, homNay: NgayISO, va?: 
     const n2 = tam.soNgayTaiDN ?? 0;
     canhBao.push(`Số ngày dự kiến (${n2}) đã chạm hạn luật định kết thúc tại đơn vị (${dinhDangNgay(luat)}) – app lấy hạn luật định làm ngày kết thúc dự kiến. Cần gia hạn nếu kiểm tra lâu hơn.`);
   }
-  return { loi, canhBao, ketThucDuKien: ketThuc, hanLuatDinh: luat, hanBienBan: h('B1'), hanBaoCao: h('B4'), hanBanHanh: h('X') };
+  const cc = (ma: string) => kq.danhSach.find((m) => m.ma === ma)?.canCu ?? '';
+  return {
+    loi,
+    canhBao,
+    ketThucDuKien: ketThuc,
+    hanLuatDinh: luat,
+    hanBienBan: h('B1'),
+    hanBaoCao: h('B4'),
+    hanBanHanh: h('X'),
+    canCu: {
+      ketThuc: `ngày làm việc thứ ${tam.soNgayTaiDN} kể từ ngày công bố (số ngày bạn nhập)`,
+      bienBan: `ngày kết thúc + 5 ngày làm việc – ${cc('B1')}`,
+      baoCao: `ngày ký biên bản + 3 ngày làm việc – ${cc('B4')}`,
+      banHanh: `ngày ký biên bản + 7 ngày làm việc nếu không giải trình/kết luận; + 1 tháng nếu có giải trình; + 2 tháng nếu tình tiết phức tạp – ${cc('X')}`,
+      luatDinh: `ngày công bố + 20 ngày (40 ngày nếu có giao dịch liên kết) – ${cc('T1')}`,
+    },
+  };
 }

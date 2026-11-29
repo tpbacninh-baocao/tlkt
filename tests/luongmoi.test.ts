@@ -224,3 +224,24 @@ describe('Nhắc ở giao diện gọn', () => {
     expect(tao(true).some((n) => n.khoa.startsWith('nhip:TKNGAY'))).toBe(true);
   });
 });
+
+describe('Chuỗi hạn tính từ ngày kết thúc dự kiến (công bố 26/11/2026, kiểm tra 5 ngày)', () => {
+  const c = cuoc({ P5: '2026-11-23', Q5: '2026-11-26' }, { soNgayTaiDN: 5 });
+  const kq = tinhMoc(c, { lich, homNay: '2026-11-29' });
+  it('K = ngày thứ 5 (02/12) → biên bản K+5 NLV (09/12) → báo cáo B+3 NLV (14/12) → ban hành B+7 NLV (18/12)', () => {
+    expect(kq.moc.K).toEqual({ ngay: '2026-12-02', duKien: true });
+    expect(timMoc(kq, 'B1')!.hanPhapLy).toBe('2026-12-09');
+    expect(kq.moc.B).toEqual({ ngay: '2026-12-09', duKien: true });
+    expect(timMoc(kq, 'B4')!.hanPhapLy).toBe('2026-12-14');
+    expect(timMoc(kq, 'X')!.hanPhapLy).toBe('2026-12-18');
+  });
+  it('xem trước ở form Công bố khớp', () => {
+    const r = xemTruocCongBo({ ...nhapCongBoRong('A'), mst: '0100000001', tenNNT: 'A', ngayQD: '2026-11-23', ngayCongBo: '2026-11-26', soNgayTaiDN: 5 }, lich, '2026-11-29');
+    expect([r.ketThucDuKien, r.hanBienBan, r.hanBaoCao, r.hanBanHanh]).toEqual(['2026-12-02', '2026-12-09', '2026-12-14', '2026-12-18']);
+  });
+  it('kết thúc thực tế sớm hơn dự kiến: mọi hạn sau dịch theo ngày kết thúc thực tế', () => {
+    const c2 = cuoc({ P5: '2026-11-23', Q5: '2026-11-26', T7: '2026-11-30' }, { soNgayTaiDN: 5 });
+    const k2 = tinhMoc(c2, { lich, homNay: '2026-11-30' });
+    expect([timMoc(k2, 'B1')!.hanPhapLy, timMoc(k2, 'B4')!.hanPhapLy, timMoc(k2, 'X')!.hanPhapLy]).toEqual(['2026-12-07', '2026-12-10', '2026-12-16']);
+  });
+});

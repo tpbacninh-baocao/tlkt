@@ -93,11 +93,11 @@ function FormCongBo({ cuocId }: { cuocId?: string }) {
         <section class="the" aria-label="Các mốc dự kiến">
           <b>Các mốc dự kiến</b>
           <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-            {xt.ketThucDuKien && <li>Kết thúc kiểm tra tại đơn vị: <b>{dinhDangNgayThu(xt.ketThucDuKien)}</b></li>}
-            {xt.hanBienBan && <li>Hạn lập biên bản kiểm tra: {dinhDangNgay(xt.hanBienBan)}</li>}
-            {xt.hanBaoCao && <li>Hạn báo cáo kết quả kiểm tra: {dinhDangNgay(xt.hanBaoCao)}</li>}
-            {xt.hanBanHanh && <li>Hạn ban hành kết luận/quyết định xử lý: {dinhDangNgay(xt.hanBanHanh)}</li>}
-            {xt.hanLuatDinh && <li class="phu">Hạn tối đa theo luật kiểm tra tại đơn vị: {dinhDangNgay(xt.hanLuatDinh)}</li>}
+            {xt.ketThucDuKien && <li>Kết thúc kiểm tra tại đơn vị: <b>{dinhDangNgayThu(xt.ketThucDuKien)}</b><div class="phu">{xt.canCu?.ketThuc}</div></li>}
+            {xt.hanBienBan && <li>Hạn lập biên bản kiểm tra: <b>{dinhDangNgay(xt.hanBienBan)}</b><div class="phu">{xt.canCu?.bienBan}</div></li>}
+            {xt.hanBaoCao && <li>Hạn báo cáo kết quả kiểm tra: <b>{dinhDangNgay(xt.hanBaoCao)}</b><div class="phu">{xt.canCu?.baoCao}</div></li>}
+            {xt.hanBanHanh && <li>Hạn ban hành kết luận/quyết định xử lý: <b>{dinhDangNgay(xt.hanBanHanh)}</b><div class="phu">{xt.canCu?.banHanh}</div></li>}
+            {xt.hanLuatDinh && <li class="phu">Hạn tối đa theo luật kiểm tra tại đơn vị: {dinhDangNgay(xt.hanLuatDinh)} – {xt.canCu?.luatDinh}</li>}
           </ul>
           <p class="phu" style={{ margin: '4px 0 0' }}>Hôm nay app nhắc nhập công bố trên TMS, TTR, iTNK; mỗi ngày 16:00 nhắc nhật ký iTNK (hạn chót 12:00 hôm sau).</p>
         </section>

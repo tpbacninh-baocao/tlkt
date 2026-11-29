@@ -3,9 +3,9 @@
 > Claude Code đọc tệp này đầu mỗi phiên và cập nhật sau mỗi nhiệm vụ. Người dùng đọc tệp này để biết đã làm đến đâu.
 
 ## Trạng thái hiện tại
-- Nhiệm vụ đang làm: T46
-- Nhiệm vụ xong gần nhất: T45
-- `npm run check`: sạch (560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật)
+- Nhiệm vụ đang làm: -
+- Nhiệm vụ xong gần nhất: T47
+- `npm run check`: sạch (569 đạt / 569 tổng; 569 test đạt, tests/kich-ban-han.json không đổi; kiểm tra lại trên Chromium kịch bản công bố 26/11, 5 ngày)
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
 ## Tổng kết bản 1.1.0 (điều chỉnh 29/11/2026)
@@ -226,6 +226,10 @@
 - Đã làm: Đồng bộ nhắc quan trọng 14 ngày tới lên Google Lịch của chính người dùng (lịch riêng “TLKT – Nhắc việc”, mỗi nhắc một sự kiện đúng giờ có thông báo điện thoại + email, mã sự kiện ổn định nên không nhân đôi, nhắc đã xong tự biến mất); đăng nhập Google bằng mã khách của người dùng; dải nhắc đồng bộ hằng ngày ở Hôm nay; hướng dẫn thiết lập trong app và docs/HUONG-DAN-GOOGLE-LICH.md; vẫn có .ics
 - Test: 560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật
 - Giả định đã chọn: Dùng phạm vi calendar.app.created (chỉ quản lý lịch do app tạo); chỉ gửi nhắc mức Cảnh báo trở lên; thư viện đăng nhập Google chỉ tải khi người dùng đã nhập mã khách
+
+### 2026-11-23 – T47 Sửa lỗi chuỗi hạn tính từ ngày kết thúc dự kiến; hiện căn cứ từng hạn ở form Công bố
+- Đã làm: Lỗi: khi nhập số ngày kiểm tra tại đơn vị, hạn lập biên bản đúng nhưng hạn báo cáo và hạn ban hành vẫn tính từ ngày kết thúc cũ (hạn luật định) nên muộn hơn nhiều (ví dụ 28/12 và 04/01 thay vì 14/12 và 18/12). Đã sửa thứ tự tính mốc K trong lõi; thêm 3 test chuỗi hạn; form Công bố hiện công thức và điều khoản căn cứ cạnh từng hạn
+- Test: 569 đạt / 569 tổng; 569 test đạt, tests/kich-ban-han.json không đổi; kiểm tra lại trên Chromium kịch bản công bố 26/11, 5 ngày
 
 ## Giả định đã chọn khi chưa có xác nhận (để người dùng xem lại)
 - T1 (20 ngày tại trụ sở) tính theo **ngày lịch**, đổi được trong Cài đặt.
