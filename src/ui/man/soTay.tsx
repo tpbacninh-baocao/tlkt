@@ -146,7 +146,7 @@ function TabGhiChu() {
           {hien.map((g) => {
             const td = tienDoViecCon(g);
             return (
-              <button key={g.id} type="button" class={`ghi-chu mau-${g.mau}`} onClick={() => moGhiChu(g)} aria-label={`Mở ghi chú: ${g.tieuDe || g.noiDung.slice(0, 30)}`}>
+              <button key={g.id} type="button" class={`ghi-chu mau-${g.mau}`} onClick={() => moGhiChu(g)}>
                 {g.ghim && <span class="ghim" aria-label="Đã ghim"><BieuTuong ten="ghim" co={16} /></span>}
                 {g.tieuDe && <b>{g.tieuDe}</b>}
                 {g.noiDung && <span class="nd">{g.noiDung.length > 140 ? g.noiDung.slice(0, 140) + '…' : g.noiDung}</span>}
@@ -313,7 +313,7 @@ function TabNgayQT() {
       {ds.length === 0 ? <TrangThaiRong tieuDe="Chưa có ngày quan trọng" moTa="Sinh nhật, kỷ niệm, hạn đóng học phí, lịch khám… App đếm ngược và nhắc trước cho bạn." /> : (
         <div class="luoi-nqt">
           {ds.map(({ n, ngay, conLai }) => (
-            <button key={n.id} type="button" class={`the-nqt ${conLai < 0 ? 'qua' : conLai <= 3 ? 'gan' : ''}`} onClick={() => moNgayQT(n)} aria-label={`${n.ten}: ${chuConLai(conLai)}. Bấm để sửa.`}>
+            <button key={n.id} type="button" class={`the-nqt ${conLai < 0 ? 'qua' : conLai <= 3 ? 'gan' : ''}`} onClick={() => moNgayQT(n)}>
               <span class="bt-nqt" aria-hidden="true">{n.bieuTuong}</span>
               <span class="so-nqt">{conLai === 0 ? '0' : Math.abs(conLai)}</span>
               <span class="don-vi-nqt">{conLai === 0 ? 'hôm nay' : conLai > 0 ? 'ngày nữa' : 'ngày trước'}</span>

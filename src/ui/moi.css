@@ -200,7 +200,7 @@ input, select, textarea { min-height: 48px; font-size: var(--co-than-dt); border
 .o-ngay.tt-lam { background: var(--chinh); color: var(--tren-chinh); }
 .o-ngay.tt-bo { background: var(--sla-do-dam-nen); color: var(--sla-do-dam); }
 .o-ngay.tt-chua { border: 2px dashed var(--chinh); background: transparent; color: var(--chu); }
-.o-ngay.tt-khong_phai { opacity: 0.4; }
+.o-ngay.tt-khong_phai { background: transparent; border: 1px solid var(--vien); color: var(--chu-phu); }
 .chuoi-ngay { display: flex; flex-direction: column; align-items: center; color: var(--sla-cam-chu); line-height: 1.1; }
 .chuoi-ngay b { font-size: 22px; }
 .chip-thu { min-height: 44px; min-width: 52px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--vien); background: var(--be-mat); font-weight: 700; cursor: pointer; }
