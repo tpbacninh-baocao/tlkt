@@ -3,9 +3,9 @@
 > Claude Code đọc tệp này đầu mỗi phiên và cập nhật sau mỗi nhiệm vụ. Người dùng đọc tệp này để biết đã làm đến đâu.
 
 ## Trạng thái hiện tại
-- Nhiệm vụ đang làm: T45
-- Nhiệm vụ xong gần nhất: T44
-- `npm run check`: sạch (550 đạt / 550 tổng; xuatbang test cho cột mới; kiểm tra tải Excel trên Chromium)
+- Nhiệm vụ đang làm: T46
+- Nhiệm vụ xong gần nhất: T45
+- `npm run check`: sạch (560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật)
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
 ## Tổng kết bàn giao (phiên bản 1.0.0)
@@ -215,6 +215,11 @@
 ### 2026-11-23 – T44 Báo cáo & kết xuất gọn
 - Đã làm: Báo cáo mặc định là bảng theo dõi các cuộc (giai đoạn, ngày công bố, kết thúc dự kiến/thực tế, hạn lập biên bản/báo cáo/ban hành, nhật ký chưa nhập, còn phải nộp, mức SLA) có lọc theo giai đoạn; kết xuất Excel danh sách cuộc có thêm các cột mới; giao diện gọn chỉ còn Theo dõi, Bản tin sáng, Báo cáo tiến độ đoàn và 3 kết xuất Excel (danh sách cuộc, nhập liệu thiếu, thu nộp)
 - Test: 550 đạt / 550 tổng; xuatbang test cho cột mới; kiểm tra tải Excel trên Chromium
+
+### 2026-11-23 – T45 Nhắc ngoài app: đồng bộ Google Lịch
+- Đã làm: Đồng bộ nhắc quan trọng 14 ngày tới lên Google Lịch của chính người dùng (lịch riêng “TLKT – Nhắc việc”, mỗi nhắc một sự kiện đúng giờ có thông báo điện thoại + email, mã sự kiện ổn định nên không nhân đôi, nhắc đã xong tự biến mất); đăng nhập Google bằng mã khách của người dùng; dải nhắc đồng bộ hằng ngày ở Hôm nay; hướng dẫn thiết lập trong app và docs/HUONG-DAN-GOOGLE-LICH.md; vẫn có .ics
+- Test: 560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật
+- Giả định đã chọn: Dùng phạm vi calendar.app.created (chỉ quản lý lịch do app tạo); chỉ gửi nhắc mức Cảnh báo trở lên; thư viện đăng nhập Google chỉ tải khi người dùng đã nhập mã khách
 
 ## Giả định đã chọn khi chưa có xác nhận (để người dùng xem lại)
 - T1 (20 ngày tại trụ sở) tính theo **ngày lịch**, đổi được trong Cài đặt.

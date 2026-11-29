@@ -8,6 +8,7 @@ import { menuMuc, xongMuc } from '../muc';
 import { HangNhapLieu } from '../chiTiet/hangNhapLieu';
 import { moFormXongBuoc } from '../chiTiet/formXong';
 import { moFormCongBo } from './formCongBo';
+import { BannerGoogle } from './googleLich';
 import { moFormKeHoachGon } from './keHoachGon';
 import type { MucViec } from '../../core/tomTat';
 import { hanNhatKy } from '../../core/vuViec';
@@ -125,6 +126,7 @@ export function ManHomNay() {
         </div>
       )}
 
+      <BannerGoogle />
       {theGoiY}
       {g && (
         <p class="the" aria-label="Tóm tắt" style={{ padding: 12 }}>

@@ -37,6 +37,8 @@ export interface CaiDat {
   coChuLon?: boolean;
   /** true = hiện đủ màn hình/tính năng nâng cao; mặc định (undefined/false) = giao diện gọn */
   cheDoDayDu?: boolean;
+  /** Đồng bộ nhắc lên Google Lịch của người dùng */
+  google?: { clientId?: string; lichId?: string; dongBoLuc?: NgayGio; soNhac?: number };
   tuNgaySaoLuuCuoi?: NgayISO;
 }
 

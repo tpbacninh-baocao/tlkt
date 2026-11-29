@@ -7,6 +7,7 @@ import { Truong } from '../thanhPhan';
 import { apDungGiaoDien } from '../giaoDien';
 import { xuatIcs } from '../xuat';
 import { HuongDanLich } from './huongDan';
+import { PhanGoogleLich } from './googleLich';
 
 function Gio({ nhan, khoa, id }: { nhan: string; khoa: 'gioYenLangTu' | 'gioYenLangDen' | 'banTinSang' | 'nhatKy' | 'nhatKyBaoThuc'; id: string }) {
   return (
@@ -47,8 +48,9 @@ export function CaiDatNhacViec() {
         <Gio nhan="Nhắc lần 2 nếu chưa ghi nhật ký" khoa="nhatKyBaoThuc" id="nh-nk2" />
         <button type="button" class="nut" onClick={thuNhac}>Thử một nhắc</button>
       </section>
+      <PhanGoogleLich />
       <section class="the">
-        <h3>Tải lịch .ics</h3>
+        <h3>Tải lịch .ics (cách khác, không cần Google)</h3>
         <p class="phu">Mỗi hạn chưa xong là một sự kiện lúc 07:30 ngày hạn, kèm báo thức trước 2 ngày và 1 ngày.</p>
         <div class="hang-nut">
           <button type="button" class="nut nut-chinh" onClick={() => void xuatIcs({ loai: '30_NGAY' })}>Tải lịch 30 ngày tới</button>

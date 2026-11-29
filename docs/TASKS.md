@@ -82,7 +82,7 @@ B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng
 - [x] **T42 Chế độ gọn**: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt), Hôm nay gọn, màn Kế hoạch (nhập tay/Excel, nút Công bố), form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị).
 - [x] **T43 Chi tiết cuộc gọn**: các nút theo luồng (Ghi nhật ký · Kết thúc kiểm tra tại đơn vị · Lập biên bản · Báo cáo/tờ trình · Ban hành KL/QĐ · Nộp tiền · Điều chỉnh khấu trừ) và danh sách việc nhập TTR/TMS/iTNK.
 - [x] **T44 Báo cáo & kết xuất gọn**: báo cáo theo dõi, danh sách xuất Excel đúng các trường mới.
-- [ ] **T45 Nhắc ngoài app**: đồng bộ lịch nhắc lên Google Lịch của người dùng (thông báo điện thoại + email) bằng đăng nhập Google; hướng dẫn thiết lập; vẫn có .ics.
+- [x] **T45 Nhắc ngoài app**: đồng bộ lịch nhắc lên Google Lịch của người dùng (thông báo điện thoại + email) bằng đăng nhập Google; hướng dẫn thiết lập; vẫn có .ics.
 - [ ] **T46 iOS/Android**: rà soát PWA cho iPhone (Safari) và Android (Chrome), hướng dẫn cài.
 - [ ] **T47 Kiểm thử, ảnh, tài liệu**: cập nhật test, E2E, ảnh chụp, hướng dẫn sử dụng, bảng độ phủ.
 
