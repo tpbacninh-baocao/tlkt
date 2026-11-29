@@ -379,3 +379,56 @@ export interface BoQuyTac {
   keHoach: Record<string, KeHoachQuyTac>;
   baoCaoDinhKy: { ma: string; ten: string; lich: string; canCu: string }[];
 }
+
+// ---------- Sổ tay trợ lý (ghi chú, thói quen, ngày quan trọng) ----------
+export type MauGhiChu = 'vang' | 'xanh' | 'hong' | 'tim' | 'xam';
+
+export interface GhiChu {
+  id: Id;
+  loai: 'GHI_CHU';
+  tieuDe: string;
+  noiDung: string;
+  mau: MauGhiChu;
+  ghim: boolean;
+  /** Danh sách việc con (dạng tích) */
+  muc: { id: Id; chu: string; xong: boolean }[];
+  cuocId?: Id;
+  /** Nhắc vào thời điểm này (tùy chọn) */
+  nhacLuc?: NgayGio;
+  luuTru?: boolean;
+  taoLuc: NgayGio;
+  suaLuc: NgayGio;
+}
+
+export interface ThoiQuen {
+  id: Id;
+  loai: 'THOI_QUEN';
+  ten: string;
+  bieuTuong: string;
+  /** Giờ nhắc hằng ngày 'HH:MM' (tùy chọn) */
+  gioNhac?: string;
+  /** Các thứ trong tuần thực hiện (1 = Thứ Hai … 7 = Chủ nhật); rỗng = mỗi ngày */
+  thu: number[];
+  batDau: NgayISO;
+  /** Các ngày đã làm */
+  ngayLam: NgayISO[];
+  luuTru?: boolean;
+  taoLuc: NgayGio;
+  suaLuc: NgayGio;
+}
+
+export interface NgayQuanTrong {
+  id: Id;
+  loai: 'NGAY_QUAN_TRONG';
+  ten: string;
+  bieuTuong: string;
+  ngay: NgayISO;
+  /** Lặp lại hằng năm (sinh nhật, kỷ niệm…) */
+  lapNam: boolean;
+  /** Nhắc trước bao nhiêu ngày (vd [7, 1, 0]) */
+  nhacTruoc: number[];
+  taoLuc: NgayGio;
+  suaLuc: NgayGio;
+}
+
+export type MucSoTay = GhiChu | ThoiQuen | NgayQuanTrong;

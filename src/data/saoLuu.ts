@@ -16,6 +16,8 @@ export interface NoiDungSaoLuu {
   viec: BanGhi[];
   khoiThoiGian: BanGhi[];
   keHoachNgay: BanGhi[];
+  /** Sổ tay trợ lý; tệp cũ không có trường này */
+  soTay?: BanGhi[];
 }
 
 export interface GoiSaoLuu {
@@ -38,14 +40,14 @@ export class LoiSaoLuu extends Error {
   }
 }
 
-const CAC_KHO_SAO_LUU = ['keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'keHoachNgay'] as const;
+const CAC_KHO_SAO_LUU = ['keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'keHoachNgay', 'soTay'] as const;
 
 export function tenTepSaoLuu(homNay: NgayISO): string {
   return `TLKT-sao-luu-${homNay.replaceAll('-', '')}.tlkt.json`;
 }
 
 async function docNoiDung(kho: Kho): Promise<NoiDungSaoLuu> {
-  const nd: NoiDungSaoLuu = { keHoach: [], cuoc: [], viec: [], khoiThoiGian: [], keHoachNgay: [] };
+  const nd: NoiDungSaoLuu = { keHoach: [], cuoc: [], viec: [], khoiThoiGian: [], keHoachNgay: [], soTay: [] };
   for (const k of CAC_KHO_SAO_LUU) nd[k] = await kho.tatCa<BanGhi>(k);
   const cd = await kho.lay<Record<string, unknown>>('caiDat', 'caiDat');
   if (cd) nd.caiDat = cd;
@@ -131,6 +133,7 @@ export async function giaiNoiDungSaoLuu(goi: GoiSaoLuu, matMa?: string): Promise
     viec: sach(nd.viec).map((x) => chuanHoaViec(x as never) as unknown as BanGhi),
     khoiThoiGian: sach(nd.khoiThoiGian),
     keHoachNgay: sach(nd.keHoachNgay),
+    soTay: sach(nd.soTay),
   };
   if (nd.caiDat && typeof nd.caiDat === 'object') ra.caiDat = nd.caiDat;
   return { noiDung: ra, boQua };
@@ -158,8 +161,8 @@ export async function nhapSaoLuu(kho: Kho, text: string, cheDo: CheDoNhap, bayGi
   if (cheDo === 'THAY_THE') {
     const du: Parameters<Kho['thayTheDuLieu']>[0] = {};
     for (const k of CAC_KHO_SAO_LUU) {
-      du[k] = noiDung[k];
-      bc.them += noiDung[k].length;
+      du[k] = noiDung[k] ?? [];
+      bc.them += (noiDung[k] ?? []).length;
     }
     if (noiDung.caiDat) {
       du.caiDat = [{ id: 'caiDat', ...noiDung.caiDat }];
@@ -170,7 +173,7 @@ export async function nhapSaoLuu(kho: Kho, text: string, cheDo: CheDoNhap, bayGi
   } else {
     for (const k of CAC_KHO_SAO_LUU) {
       const hienCo = new Map((await kho.tatCa<BanGhi>(k)).map((d) => [d.id, d]));
-      for (const moi of noiDung[k]) {
+      for (const moi of noiDung[k] ?? []) {
         const cu = hienCo.get(moi.id);
         if (!cu) {
           await kho.ghiTho(k, moi);

@@ -1,10 +1,10 @@
 // Các thao tác ghi dữ liệu từ giao diện: lưu vào kho rồi cập nhật bộ nhớ (signals).
-import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KeHoachNgay, KhoiThoiGian } from '../core/kieu';
+import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KeHoachNgay, KhoiThoiGian, MucSoTay } from '../core/kieu';
 import { chuanHoaCuoc, chuanHoaKeHoach, chuanHoaViec } from '../data/chuanHoa';
 import type { KhoXoaMem } from '../data/kho';
 import { boHoanThanh, dongBoViecMau, hoanThanhViec } from '../core/viec';
 import { dinhDangNgay } from '../core/lich';
-import { bayGio, caiDat, dsCuoc, dsKeHoach, dsKeHoachNgay, dsKhoiThoiGian, dsViec, homNay, kho_, lich, toast } from './store';
+import { bayGio, caiDat, dsCuoc, dsKeHoach, dsKeHoachNgay, dsKhoiThoiGian, dsSoTay, dsViec, homNay, kho_, lich, toast } from './store';
 
 function thayTheTheoId<T extends { id: string }>(ds: T[], moi: T): T[] {
   const i = ds.findIndex((x) => x.id === moi.id);
@@ -24,6 +24,17 @@ export async function luuViec(v: CongViec): Promise<CongViec> {
   const luu = await kho_().luuViec(v);
   dsViec.value = thayTheTheoId(dsViec.value, luu);
   return luu;
+}
+
+export async function luuSoTay<T extends MucSoTay>(m: T): Promise<T> {
+  const luu = await kho_().luuSoTay(m);
+  dsSoTay.value = thayTheTheoId(dsSoTay.value as MucSoTay[], luu);
+  return luu;
+}
+
+export async function xoaSoTay(id: string): Promise<void> {
+  await kho_().xoaSoTay(id);
+  dsSoTay.value = dsSoTay.value.filter((m) => m.id !== id);
 }
 
 export async function luuKeHoach(k: KeHoach): Promise<KeHoach> {

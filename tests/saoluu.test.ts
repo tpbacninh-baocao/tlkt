@@ -37,7 +37,7 @@ describe('Xuất sao lưu', () => {
     expect(await docNgaySaoLuuCuoi(k)).toBe('2026-11-23');
     const goi = JSON.parse(noiDung);
     expect(goi).toMatchObject({ dinhDang: DINH_DANG_SAO_LUU, phienBan: 1, daMaHoa: false });
-    expect(Object.keys(goi.duLieu).sort()).toEqual(['caiDat', 'cuoc', 'keHoach', 'keHoachNgay', 'khoiThoiGian', 'viec']);
+    expect(Object.keys(goi.duLieu).sort()).toEqual(['caiDat', 'cuoc', 'keHoach', 'keHoachNgay', 'khoiThoiGian', 'soTay', 'viec']);
     expect(noiDung).not.toContain('x|y');
     expect((await k.docNhatKy({ doiTuong: 'saoLuu' }))[0].hanhDong).toBe('XUAT');
   });
@@ -215,5 +215,25 @@ describe('Nhắc sao lưu hằng tuần', () => {
     expect(co[0].noiDung).toContain('10/11/2026');
     expect(sinhLichNhac(base, '2026-11-23', '2026-11-30').some((n) => n.khoa.startsWith('nhip:SAOLUU'))).toBe(false);
     expect(sinhLichNhac({ ...base, saoLuuCuoi: '2026-11-25' }, '2026-11-23', '2026-11-30').some((n) => n.khoa.startsWith('nhip:SAOLUU'))).toBe(false);
+  });
+});
+
+describe('Sổ tay trong sao lưu', () => {
+  it('ghi chú, thói quen, ngày quan trọng được sao lưu và khôi phục; tệp cũ không có sổ tay vẫn nhập được', async () => {
+    const { moKho } = await import('../src/data/kho');
+    const { taoGhiChu, taoThoiQuen } = await import('../src/core/soTay');
+    const k = await moKho({ ten: 'sotay-' + Math.random(), dongHo: () => '2026-11-30T09:00' });
+    await k.luuSoTay(taoGhiChu({ id: 'g1', bayGio: '2026-11-30T09:00', tieuDe: 'Gọi điện' }));
+    await k.luuSoTay(taoThoiQuen({ id: 't1', bayGio: '2026-11-30T09:00', ten: 'Đi bộ' }));
+    const { noiDung } = await taoSaoLuu(k, '2026-11-30T09:00');
+    expect(JSON.parse(noiDung).duLieu.soTay.map((x: { id: string }) => x.id).sort()).toEqual(['g1', 't1']);
+    const k2 = await moKho({ ten: 'sotay2-' + Math.random(), dongHo: () => '2026-11-30T09:00' });
+    await nhapSaoLuu(k2, noiDung, 'THAY_THE', '2026-11-30T09:00');
+    expect((await k2.docTatCa()).soTay).toHaveLength(2);
+    // tệp cũ (không có trường soTay)
+    const cu = JSON.parse(noiDung);
+    delete cu.duLieu.soTay;
+    await nhapSaoLuu(k2, JSON.stringify(cu), 'THAY_THE', '2026-11-30T09:00');
+    expect((await k2.docTatCa()).soTay).toHaveLength(0);
   });
 });

@@ -211,12 +211,12 @@ describe('Cuộc theo luồng gọn chỉ theo dõi các mốc chính', () => {
 });
 
 describe('Nhắc ở giao diện gọn', () => {
-  it('cheDoDayDu = false: bỏ việc ngoài cuộc và nhịp tuần/ngày, giữ nhắc của cuộc; undefined/true: như cũ', () => {
+  it('cheDoDayDu = false: bỏ nhịp tuần/ngày, giữ nhắc của cuộc và việc cá nhân; undefined/true: như cũ', () => {
     const c = cuoc({ P5: '2026-10-05', Q5: '2026-10-12' }, { soNgayTaiDN: 5 });
     const v = { id: 'v1', tieuDe: 'Việc', nguon: 'TU_DAT' as const, han: '2026-10-14', viecCon: [], taoLuc: '2026-10-01T08:00', suaLuc: '2026-10-01T08:00' };
     const tao = (cheDoDayDu?: boolean) => sinhLichNhac({ homNay: '2026-10-12', lich, caiDat: { ...caiDatMacDinh(), cheDoDayDu }, cuoc: [c], viec: [v], keHoach: [] }, '2026-10-12', '2026-10-16');
     const gon = tao(false);
-    expect(gon.some((n) => n.khoa.startsWith('viec:'))).toBe(false);
+    expect(gon.some((n) => n.khoa.startsWith('viec:'))).toBe(true); // việc cá nhân luôn được nhắc
     expect(gon.some((n) => n.khoa.startsWith('nhip:BANTIN') || n.khoa.startsWith('nhip:TKNGAY') || n.khoa.startsWith('nhip:RSTUAN'))).toBe(false);
     expect(gon.some((n) => n.khoa.includes(':NK|16|'))).toBe(true);
     expect(gon.some((n) => n.khoa.includes(':HT|'))).toBe(true);

@@ -1,6 +1,6 @@
 // Sinh danh sách nhắc việc (hàm thuần) – ARCHITECTURE §8.1.
 // Nhắc việc bám theo HẠN MỤC TIÊU; cảnh báo vi phạm bám theo hạn pháp lý (có thêm nhắc riêng vào ngày hạn pháp lý và nhắc quá hạn).
-import type { CaiDat, CongViec, CuocKiemTra, KeHoach, NgayGio, NgayISO } from '../kieu';
+import type { CaiDat, CongViec, CuocKiemTra, KeHoach, MucSoTay, NgayGio, NgayISO } from '../kieu';
 import {
   congNLV,
   congNgayThuan,
@@ -23,6 +23,7 @@ import { laNgayTaiDN, ngayCuoiTaiDN } from '../vuViec/viecTiepTheo';
 import { GIO_HAN_NHAT_KY, hanNhatKy } from '../vuViec/taiDN';
 import { nhanCuoc } from './anDanh';
 import { canNhacSaoLuu } from './saoLuu';
+import { nhacTuSoTay } from './soTayNhac';
 
 export type MucDoNhac = 'THONG_TIN' | 'CANH_BAO' | 'KHAN' | 'BAO_THUC' | 'QUA_HAN';
 
@@ -44,6 +45,8 @@ export interface DuLieuNhac {
   cuoc: CuocKiemTra[];
   viec: CongViec[];
   keHoach: KeHoach[];
+  /** Sổ tay trợ lý (ghi chú có giờ nhắc, thói quen, ngày quan trọng) */
+  soTay?: MucSoTay[];
   va?: VaQuyTac;
   /** Ngày sao lưu gần nhất; null = chưa từng; bỏ trống = không nhắc sao lưu */
   saoLuuCuoi?: NgayISO | null;
@@ -297,8 +300,8 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
     nguonCuaCuoc(c, d, d.caiDat.anDanh, tuNgay, denNgay, ra);
   }
 
-  // Việc ngoài cuộc
-  for (const v of gonHan ? [] : d.viec) {
+  // Việc ngoài cuộc (việc cá nhân luôn được nhắc, kể cả giao diện gọn)
+  for (const v of d.viec) {
     if (v.xong || v.xoaLuc || !v.han) continue;
     ra.push(
       ...lichChoMotHan(
@@ -310,6 +313,9 @@ export function sinhLichNhac(d: DuLieuNhac, tuNgay: NgayISO, denNgay: NgayISO): 
       ),
     );
   }
+
+  // Sổ tay trợ lý
+  if (d.soTay?.length) ra.push(...nhacTuSoTay(d.soTay, homNay, tuNgay, denNgay));
 
   // Kế hoạch: hạn công khai, báo cáo chuyên đề
   const boMd = chonBoQuyTac(undefined, homNay, undefined, d.va);

@@ -1,7 +1,7 @@
 // Tải tệp xuống máy (sao lưu, .ics, Excel…) – chỉ dùng API trình duyệt, không gửi dữ liệu đi đâu.
 import { sinhSuKienLich, taoICS, type DuLieuNhac } from '../core/nhacViec';
 import { congNgayThuan } from '../core/lich';
-import { bayGio, caiDat, cuocConHieuLuc, dsKeHoach, homNay, lich, saoLuuCuoi, toast, viecConHieuLuc } from './store';
+import { bayGio, caiDat, cuocConHieuLuc, dsKeHoach, dsSoTay, homNay, lich, saoLuuCuoi, toast, viecConHieuLuc } from './store';
 
 export function taiXuong(tenTep: string, noiDung: BlobPart, mime = 'application/octet-stream'): void {
   const blob = new Blob([noiDung], { type: mime });
@@ -24,6 +24,7 @@ export function duLieuNhacHienTai(): DuLieuNhac {
     cuoc: cuocConHieuLuc.value,
     viec: viecConHieuLuc.value,
     keHoach: dsKeHoach.value.filter((k) => !k.xoaLuc),
+    soTay: dsSoTay.value,
     va: caiDat.value.vaQuyTac as DuLieuNhac['va'],
     saoLuuCuoi: saoLuuCuoi.value,
   };
