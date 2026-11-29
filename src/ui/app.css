@@ -27,7 +27,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .dam { font-weight: 600; }
 .so { font-variant-numeric: tabular-nums; }
 .can-giua { text-align: center; }
-.mo-dan { opacity: 0.6; font-style: italic; }
+.mo-dan { font-style: italic; }
 .an { display: none !important; }
 
 /* ---------- Khung ---------- */
@@ -300,12 +300,12 @@ table.bang td.so, table.bang th.so { text-align: right; }
 .buoc-dong { display: grid; grid-template-columns: auto 1fr auto; gap: var(--k3); padding: var(--k3) 0; border-top: 1px solid var(--vien); align-items: start; }
 .buoc-dong:first-child { border-top: 0; }
 .buoc-dong.dut { border: 1px dashed var(--vien); border-radius: var(--bo-nut); padding: var(--k3); margin: var(--k2) 0; }
-.buoc-dong.mo-dan > div:nth-child(2) { opacity: 0.75; font-style: italic; }
+.buoc-dong.mo-dan > div:nth-child(2) { font-style: italic; }
 .buoc-dong .bt-sla { font-size: 20px; width: 28px; text-align: center; }
 .buoc-dong .phu-dong { color: var(--chu-phu); font-size: var(--co-phu); display: flex; flex-wrap: wrap; gap: 2px var(--k2); align-items: center; margin-top: 2px; }
 .can-cu summary { cursor: pointer; font-size: var(--co-phu); color: var(--chinh); min-height: 28px; }
 @media (max-width: 599px) { .buoc-dong { grid-template-columns: auto 1fr; } .buoc-dong > .hanh-dong { grid-column: 2; flex-direction: row !important; flex-wrap: wrap; } }
-.mo-dan { opacity: 0.75; font-style: italic; }
+.mo-dan { font-style: italic; }
 .moc-doc { list-style: none; margin: 0; padding: 0; }
 .moc-doc li { padding: var(--k2) 0; border-bottom: 1px solid var(--vien); }
 .moc-doc a { color: inherit; text-decoration: none; }
@@ -457,3 +457,5 @@ tr.da-sua td { background: var(--nen-canh-bao); }
 .tien-do-gon .buoc-gon { display: flex; gap: var(--k3); align-items: flex-start; padding: var(--k3) 0; border-top: 1px solid var(--vien); }
 .tien-do-gon .buoc-gon:first-child { border-top: 0; }
 .tien-do-gon .bieu-tuong { width: 24px; text-align: center; font-weight: 700; }
+
+a.dam[href^='#cuoc-'] { display: inline-block; padding: 8px 0; min-height: 36px; }

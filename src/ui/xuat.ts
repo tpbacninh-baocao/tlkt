@@ -19,7 +19,8 @@ export function duLieuNhacHienTai(): DuLieuNhac {
   return {
     homNay: homNay.value,
     lich: lich.value,
-    caiDat: caiDat.value,
+    // cheDoDayDu luôn là boolean ở đây: false = giao diện gọn → bỏ nhắc việc ngoài cuộc/nhịp tuần
+    caiDat: { ...caiDat.value, cheDoDayDu: !!caiDat.value.cheDoDayDu },
     cuoc: cuocConHieuLuc.value,
     viec: viecConHieuLuc.value,
     keHoach: dsKeHoach.value.filter((k) => !k.xoaLuc),

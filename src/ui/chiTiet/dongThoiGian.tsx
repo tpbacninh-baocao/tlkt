@@ -108,7 +108,7 @@ function DongBuoc({ pt, m }: { pt: PhanTichCuoc; m: MocTinh }) {
       </div>
       <div class="hanh-dong" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
         {coNut && !xong && (
-          <button type="button" class="nut nut-nho nut-chinh" disabled={!!lyDo} title={lyDo} aria-label={lyDo ? `${lyDo}` : `Đánh dấu xong ${m.ma}`} onClick={() => moFormXongBuoc(c.id, m.ma)}>
+          <button type="button" class="nut nut-nho nut-chinh" disabled={!!lyDo} title={lyDo} aria-label={lyDo ? `Xong… (${lyDo})` : `Xong… ${m.ma}`} onClick={() => moFormXongBuoc(c.id, m.ma)}>
             Xong…
           </button>
         )}

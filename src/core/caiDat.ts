@@ -25,6 +25,7 @@ export function caiDatMacDinh(): CaiDat {
     anDanh: false,
     giaoDien: 'heThong',
     khoaTuDongPhut: 5,
-    mauViecDaBat: mauBatMacDinh(),
+    // Giao diện gọn không dùng việc thường xuyên; bật lại ở Cài đặt khi chọn hiện đầy đủ tính năng
+    mauViecDaBat: [],
   };
 }

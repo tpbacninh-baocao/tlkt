@@ -83,7 +83,7 @@ export function ManHomNay() {
           type="button"
           class="nut"
           onClick={async () => {
-            const r = await themDuLieuMau(kho_(), homNay.value, lich.value, bayGio.value, cd);
+            const r = await themDuLieuMau(kho_(), homNay.value, lich.value, bayGio.value, cd, gon.value ? 'GON' : 'DAY_DU');
             await napDuLieu();
             toast(`Đã thêm dữ liệu mẫu: ${r.soCuoc} cuộc, ${r.soViec} việc`);
           }}

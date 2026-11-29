@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const GOC = process.argv[2] || 'http://localhost:4173/';
 const AXE = fs.readFileSync(path.join(__dirname, '..', 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
-const MAN = ['#hom-nay', '#cuoc', '#lich', '#viec', '#ke-hoach-ngay', '#ke-hoach-nam', '#nhap-lieu', '#bao-cao', '#cai-dat/ho-so', '#cai-dat/quy-tac', '#cai-dat/nhac-viec', '#cai-dat/bao-mat', '#cai-dat/giao-dien', '#cai-dat/sao-luu', '#can-cu', '#thung-rac', '#gioi-thieu', '#kiem-thu'];
+const MAN = ['#hom-nay', '#cuoc', '#ke-hoach', '#bao-cao', '#cai-dat/ho-so', '#cai-dat/nhac-viec', '#cai-dat/bao-mat', '#cai-dat/giao-dien', '#cai-dat/sao-luu', '#can-cu', '#thung-rac', '#gioi-thieu', '#kiem-thu'];
+const MAN_DAY_DU = ['#lich', '#viec', '#ke-hoach-ngay', '#ke-hoach-nam', '#nhap-lieu', '#cai-dat/quy-tac'];
 const loi = [];
 const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) loi.push(mo); };
 
@@ -21,7 +22,11 @@ const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) lo
       await p.getByRole('button', { name: /dữ liệu mẫu/i }).click(); await p.waitForTimeout(1800);
       if (giaoDien === 'toi') { await p.evaluate(() => { location.hash = '#cai-dat/giao-dien'; }); await p.waitForTimeout(300); await p.getByLabel('Tối').check(); }
       await p.addScriptTag({ content: AXE });
+      // thêm cuộc đã công bố (giao diện gọn) để kiểm tra chi tiết cuộc gọn
       const man = [...MAN];
+      const idCuoc = await p.evaluate(async () => { location.hash = '#cuoc'; await new Promise((r) => setTimeout(r, 500)); return document.querySelector('a[href^="#cuoc-"]')?.getAttribute('href'); });
+      if (idCuoc) man.push(idCuoc);
+      if (ten === 'máy tính') { await p.evaluate(() => { location.hash = '#cai-dat/giao-dien'; }); await p.waitForTimeout(300); await p.getByLabel(/Hiện đầy đủ màn hình/).check(); man.push(...MAN_DAY_DU); }
       for (const hash of man) {
         await p.evaluate((x) => { location.hash = x; }, hash); await p.waitForTimeout(450);
         await p.evaluate(() => document.querySelectorAll('.vung-nhac-noi button').forEach((n) => n.textContent === 'Ẩn' && n.click()));
@@ -42,7 +47,7 @@ const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) lo
   kiem(await p.evaluate(() => /bỏ qua/i.test(document.activeElement?.textContent || '')), 'Tab đầu tiên rơi vào liên kết “Bỏ qua tới nội dung”');
   // Mở form thêm cuộc bằng bàn phím, Esc đóng, focus quay về
   await p.evaluate(() => { location.hash = '#cuoc'; }); await p.waitForTimeout(500);
-  const nut = p.getByRole('button', { name: /Thêm cuộc/ }).first();
+  const nut = p.getByRole('button', { name: /Thêm cuộc|Công bố cuộc mới/ }).first();
   await nut.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
   kiem(await p.locator('[role=dialog]').count() > 0, 'Enter trên nút mở hộp thoại');
   kiem(await p.evaluate(() => !!document.activeElement?.closest('[role=dialog]')), 'Focus nằm trong hộp thoại khi mở');

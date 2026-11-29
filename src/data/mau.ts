@@ -7,6 +7,7 @@ import { chonBoQuyTac } from '../core/quyTac';
 import { taoCuocRong, tinhMoc } from '../core/vuViec';
 import { lanLapTu } from '../core/viec';
 import type { Kho } from './kho';
+import { taoDuLieuMauGon } from './mauGon';
 
 export interface DuLieuMau {
   keHoach: KeHoach[];
@@ -187,8 +188,9 @@ export async function themDuLieuMau(
   lich: Lich,
   bayGio: NgayGio,
   caiDat?: Pick<CaiDat, 'canBo' | 'tenChucNangHeThong'>,
+  kieu: 'DAY_DU' | 'GON' = 'DAY_DU',
 ): Promise<{ soCuoc: number; soViec: number }> {
-  const m = taoDuLieuMau(homNay, lich, bayGio, caiDat);
+  const m = kieu === 'GON' ? taoDuLieuMauGon(homNay, lich, bayGio, caiDat) : taoDuLieuMau(homNay, lich, bayGio, caiDat);
   // việc lặp lại từ mẫu: nếu đã có bản đang mở (do app tự tạo) thì không thêm bản trùng
   const dangMo = new Set((await kho.tatCa<{ mauMa?: string; xong?: string; xoaLuc?: string }>('viec')).filter((v) => v.mauMa && !v.xong && !v.xoaLuc).map((v) => v.mauMa as string));
   const viecMoi = m.viec.filter((v) => !(v.mauMa && dangMo.has(v.mauMa)));

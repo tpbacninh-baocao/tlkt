@@ -1,5 +1,26 @@
 # Độ phủ yêu cầu – TLKT
 
+## Yêu cầu điều chỉnh 29/11/2026 (bản 1.1) – app gọn, bám luồng thực tế
+| # | Yêu cầu của người dùng | Trạng thái | Vị trí / kiểm thử |
+|---|---|---|---|
+| 1a | Cán bộ được giao kế hoạch (danh sách + nhập tay; năm/đột xuất) | Đã làm | Mục **Kế hoạch**: `src/ui/man/keHoachGon.tsx` (thêm tay, nhập Excel, loại Kế hoạch năm/Chuyên đề/Đột xuất) |
+| 1b | Khi công bố nhập MST, tên DN, ngày quyết định, ngày công bố, số ngày kiểm tra tại đơn vị | Đã làm | Form Công bố `src/ui/man/formCongBo.tsx`, lõi `src/core/vuViec/congBo.ts`; `tests/luongmoi.test.ts` |
+| 1c | Ngay trong ngày nhắc nhập công bố trên TMS, TTR, iTNK | Đã làm | Nhắc gộp 15:30 ngày phát sinh (`cuoc:…:HT|ngày`) + thông báo tức thì khi lưu; `tests/luongmoi.test.ts` |
+| 1d | 16h hằng ngày nhắc nhật ký iTNK; chậm nhất 12h trưa hôm sau | Đã làm | `src/core/vuViec/taiDN.ts` (`hanNhatKy`), `sinhNhac.ts` (16:00, 08:00, 11:00, 12:05); hiển thị ở Hôm nay và trong cuộc |
+| 1e | Nhập 10 ngày, kết thúc ở ngày thứ 5: nhập kết thúc vào app, nhắc nhật ký và kết thúc trên iTNK | Đã làm | `soNgayTaiDN` → ngày kết thúc dự kiến (`ngayKetThucDuKien`); nút **Kết thúc kiểm tra** (bước T7); việc `ITNK_KT` cùng ngày; `tests/luongmoi.test.ts` |
+| 1f | Sau kết thúc: mốc lập biên bản, báo cáo kiểm tra, tờ trình xử lý, ban hành KL/QĐ | Đã làm | Các bước B1, B4, X theo `rules/` (hạn không đổi, tính từ ngày kết thúc); hiển thị ở “Tiến độ” của cuộc |
+| 1g | Sau ban hành: nhập kết quả TTR; nhập QĐ xử lý TMS (kết luận thì không); nhập ngày kết luận TMS; xác nhận hoàn thành iTNK | Đã làm | `rules/checklist-he-thong.json` (`TMS_QDXL` chỉ khi QĐ xử phạt); `tests/luongmoi.test.ts` |
+| 1h | Nhắc nhập số nộp TTR; chưa nộp hết thì theo dõi và xác nhận | Đã làm | Việc `TTR_NOP` theo từng lần nộp; bước S4 “Theo dõi nộp tiền” + nhắc đôn đốc hằng tuần |
+| 1i | QĐ yêu cầu tăng/giảm số khấu trừ: nhắc yêu cầu DN điều chỉnh và xác nhận đã điều chỉnh | Đã làm | Việc `DN_DC_YC` → `DN_DC_XN` (hạn 10 NLV) khi giảm khấu trừ/lỗ > 0 |
+| 2 | Mục báo cáo để theo dõi, kết xuất danh sách | Đã làm | **Báo cáo → Theo dõi các cuộc** + Xuất Excel (`src/core/nhapXuat/xuatBang.ts`) |
+| 3a | Nhắc nhở thông báo trên điện thoại | Đã làm (qua Google Lịch) | `src/core/nhacViec/googleLich.ts`, `src/data/google.ts`; app đang mở có thẻ nhắc + thông báo |
+| 3b | Tự động nhắc qua email | Đã làm (qua Google Lịch) | Mỗi sự kiện có nhắc email; **chưa thử với tài khoản Google thật** (đã kiểm thử bằng lịch giả) |
+| 4 | Thời gian thực hiện đúng quy trình | Đã làm | Không đổi `rules/`; `tests/kich-ban-han.json` vẫn đạt 100%; số ngày vượt hạn luật định được chặn bằng trần luật định |
+| 5 | Chạy trên iOS và Android | Đã làm (PWA) | Cài từ Safari/Chrome; kiểm tra bố cục ở iPhone SE/14, Pixel 7 (không tràn ngang, ô nhập ≥ 16px). **Chưa thử trên thiết bị thật** (không có trong môi trường phát triển) |
+| – | Bớt thông tin không dùng tới | Đã làm | Giao diện gọn mặc định (5 mục); tính năng cũ vẫn có ở Cài đặt → Giao diện → “Hiện đầy đủ” |
+
+Phần dưới là bảng độ phủ của bản 1.0 (vẫn đúng cho chế độ đầy đủ).
+
 Đối chiếu từng yêu cầu trong `docs/SPEC.md` (§2–§17) và `docs/UI.md` (§4) với phần đã làm.
 Trạng thái: **Đã làm** · **Một phần** (kèm lý do) · **Chưa** (kèm lý do).
 Vị trí: tệp mã (`src/...`) và tệp kiểm thử (`tests/...`). Cách xác minh trong trình duyệt xem `e2e/` và ảnh ở `docs/anh-chup/`.

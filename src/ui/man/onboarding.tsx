@@ -5,10 +5,11 @@ import { themDuLieuMau } from '../../data/mau';
 import { kiemTraDoDaiMatMa } from '../../data/mat';
 import { FormNgayNghiNam } from '../ngayNghiForm';
 import { dongBoViecMauUI, suaCaiDat } from '../hanhDong';
-import { bayGio, caiDat, diDen, homNay, kho_, lich, moBang, napDuLieu, toast, trangThaiApp } from '../store';
+import { gon, bayGio, caiDat, diDen, homNay, kho_, lich, moBang, napDuLieu, toast, trangThaiApp } from '../store';
 import { Truong } from '../thanhPhan';
 import { moFormCuoc } from './themCuoc';
 import { moNhapKeHoach } from './nhapExcel';
+import { moFormCongBo } from './formCongBo';
 
 type Buoc = 1 | 2 | 3 | 4;
 
@@ -38,7 +39,7 @@ export function Onboarding() {
       await suaCaiDat((c) => ({ ...c, anDanh: buoc >= 3 ? anDanh : c.anDanh, coDaOnboarding: true }));
       if (matMa && !loiMatMa && !kho_().daMaHoa()) await kho_().datMatMa(matMa);
       if (viec === 'MAU') {
-        const r = await themDuLieuMau(kho_(), homNay.value, lich.value, bayGio.value, caiDat.value);
+        const r = await themDuLieuMau(kho_(), homNay.value, lich.value, bayGio.value, caiDat.value, gon.value ? 'GON' : 'DAY_DU');
         toast(`Đã thêm dữ liệu mẫu: ${r.soCuoc} cuộc, ${r.soViec} việc`);
         await napDuLieu();
       }
@@ -46,9 +47,10 @@ export function Onboarding() {
       trangThaiApp.value = 'SAN_SANG';
       if (viec === 'THEM_CUOC') {
         diDen('#cuoc');
-        moFormCuoc();
+        if (gon.value) moFormCongBo();
+        else moFormCuoc();
       } else if (viec === 'EXCEL') {
-        diDen('#cuoc');
+        diDen(gon.value ? '#ke-hoach' : '#cuoc');
         moNhapKeHoach();
       } else diDen('#hom-nay');
     } catch (e) {
@@ -160,7 +162,7 @@ export function Onboarding() {
             <h1 id="ob4" style={{ marginBottom: 12 }}>Bắt đầu thôi!</h1>
             <button type="button" class="chon-lon" disabled={dang || !!loiMatMa} onClick={() => void ketThuc('THEM_CUOC')}>
               <span class="bt" aria-hidden="true">📁</span>
-              <span><b>Thêm cuộc kiểm tra đầu tiên</b><br /><span class="phu">Nhập MST, loại cuộc, ngày nhận phân công…</span></span>
+              <span><b>{gon.value ? 'Công bố cuộc kiểm tra đầu tiên' : 'Thêm cuộc kiểm tra đầu tiên'}</b><br /><span class="phu">{gon.value ? 'Nhập MST, tên doanh nghiệp, ngày quyết định, ngày công bố, số ngày kiểm tra' : 'Nhập MST, loại cuộc, ngày nhận phân công…'}</span></span>
             </button>
             <button type="button" class="chon-lon" disabled={dang || !!loiMatMa} onClick={() => void ketThuc('EXCEL')}>
               <span class="bt" aria-hidden="true">📊</span>

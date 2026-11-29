@@ -1,4 +1,5 @@
-// E2E bằng Playwright: khởi động lần đầu → dữ liệu mẫu → tạo cuộc mới → đi hết cuộc đến hoàn thành → kiểm tra không lỗi console.
+// E2E bằng Playwright (chế độ ĐẦY ĐỦ): khởi động lần đầu → dữ liệu mẫu → tạo cuộc mới → đi hết cuộc đến hoàn thành → kiểm tra không lỗi console.
+// Luồng giao diện gọn (mặc định) xem e2e/luong-gon.cjs.
 // Chạy:  npm run build && npx vite preview --port 4173 &   rồi   node e2e/luong-chinh.cjs [http://localhost:4173/]
 // Cần Playwright + Chromium cài sẵn trong máy (không phải thư viện của dự án).
 const { chromium } = require('playwright');
@@ -30,6 +31,10 @@ const kiem = (dk, mo) => {
   await p.waitForTimeout(1800);
   kiem((await p.locator('h1').first().textContent()) === 'Hôm nay', 'Vào màn Hôm nay sau onboarding');
   await anNhac();
+
+  // Chế độ đầy đủ (tính năng nâng cao): bản cũ đi hết 22 bước P1→S6 vẫn phải chạy được
+  await di('#cai-dat/giao-dien');
+  await p.getByLabel(/Hiện đầy đủ màn hình/).check(); await p.waitForTimeout(500);
 
   // 2. Dữ liệu mẫu đã nạp
   await di('#cuoc');

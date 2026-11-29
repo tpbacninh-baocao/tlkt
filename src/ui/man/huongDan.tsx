@@ -18,6 +18,7 @@ export function HuongDanCaiDatApp() {
           <li>Mở địa chỉ app bằng <b>Safari</b> (không dùng Chrome trên iPhone).</li>
           <li>Bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên) → <b>Thêm vào Màn hình chính</b> → <b>Thêm</b>.</li>
           <li>Mở app từ biểu tượng mới trên màn hình chính. Lần đầu mở cần có mạng; sau đó dùng được cả khi không có mạng.</li>
+          <li>Thông báo của app trên iPhone chỉ hoạt động với app đã thêm vào Màn hình chính (iOS 16.4 trở lên) và khi app đang mở. Muốn iPhone <b>tự báo khi đã đóng app</b> và gửi email, dùng <b>Đồng bộ Google Lịch</b> (Cài đặt → Nhắc việc).</li>
         </ol>
       </details>
       <details>
@@ -25,6 +26,7 @@ export function HuongDanCaiDatApp() {
         <ol>
           <li>Mở địa chỉ app bằng <b>Chrome</b>.</li>
           <li>Bấm <b>⋮</b> → <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>) → <b>Cài đặt</b>.</li>
+          <li>Android cho phép thông báo của app khi app đang mở; để báo cả khi đã đóng app và có email, dùng <b>Đồng bộ Google Lịch</b> (Cài đặt → Nhắc việc).</li>
         </ol>
       </details>
     </section>

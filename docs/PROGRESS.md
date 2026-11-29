@@ -8,6 +8,12 @@
 - `npm run check`: sạch (560 đạt / 560 tổng; 10 test mới với lịch Google giả (thêm/cập nhật/xóa/khôi phục id/404/token hết hạn); Chromium: giao diện và đường báo lỗi chạy đúng. CHƯA thử được với tài khoản Google thật)
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
+## Tổng kết bản 1.1.0 (điều chỉnh 29/11/2026)
+- Giao diện gọn mặc định (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt); luồng Kế hoạch → Công bố → Nhật ký → Kết thúc → Biên bản → Báo cáo → Ban hành → Nhập hệ thống → Nộp tiền/Điều chỉnh khấu trừ.
+- Nhắc: nhật ký 16:00 (hạn 12:00 hôm sau), nhập công bố TMS/TTR/iTNK trong ngày, ngày dự kiến kết thúc; đồng bộ Google Lịch (điện thoại + email) bằng tài khoản Google của người dùng.
+- 566 test đạt; E2E luồng gọn và luồng đầy đủ; axe-core 0 lỗi; kiểm tra bố cục iPhone SE/14, Pixel 7.
+- **Chưa kiểm chứng được trong môi trường phát triển:** đồng bộ với tài khoản Google thật; chạy trên iPhone/Android thật (iOS Safari). Người dùng cần thử lần đầu và báo kết quả.
+
 ## Tổng kết bàn giao (phiên bản 1.0.0)
 - **40/40 nhiệm vụ đã làm.** App chạy hoàn toàn trên thiết bị (IndexedDB, mã hóa tùy chọn), cài được lên màn hình chính, dùng được khi không có mạng.
 - **Kiểm thử:** 524 test tự động đạt (gồm toàn bộ `tests/kich-ban-han.json`); E2E đi hết một cuộc P1→S6; axe-core (WCAG 2.1 AA) 0 lỗi trên 18 màn × 2 khổ × 2 giao diện; gói chính 127 KB gzip.
@@ -232,6 +238,7 @@
 - [ ] Lịch nghỉ Tết, Giỗ Tổ, nghỉ bù năm 2026–2027.
 - [ ] Tham số bộ chuyển tiếp QTKT-970.
 - [ ] Hạn nộp tiền theo QĐ xử phạt (mặc định nhận QĐ + 10 ngày).
+- [ ] Thử đồng bộ Google Lịch bằng tài khoản thật (cần tạo mã khách Google theo `docs/HUONG-DAN-GOOGLE-LICH.md`) và thử trên iPhone, Android thật.
 - [ ] Mẫu quy trình tự tạo cho bộ phận khác (SPEC §11) – chưa làm, chờ đơn vị chốt nhu cầu (xem `docs/DO-PHU-YEU-CAU.md`).
 - [ ] Khóa bằng vân tay/Face ID – chưa làm (cần app di động); hiện dùng mật mã.
 - [ ] Chế độ ẩn danh chỉ che hiển thị, dữ liệu vẫn lưu đầy đủ trên thiết bị (để tính hạn); nếu cần lưu rút gọn thật sự, báo để đổi.
