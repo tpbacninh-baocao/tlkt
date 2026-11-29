@@ -221,7 +221,7 @@ export function ManHomNay() {
                 <a href={`#cuoc-${t.cuocId}`} class="dam" style={{ textDecoration: 'none', color: 'inherit' }}>
                   {t.nhanCuoc}
                   {t.ngayThu ? ` – ngày ${t.ngayThu.n}/${t.ngayThu.tong}` : ''}
-                  {t.hanE ? ` – hạn E ${dinhDangNgay(t.hanE).slice(0, 5)}` : ''}
+                  {t.ketThucDuKien ? ` – dự kiến kết thúc ${dinhDangNgay(t.ketThucDuKien).slice(0, 5)}` : t.hanE ? ` – hạn E ${dinhDangNgay(t.hanE).slice(0, 5)}` : ''}
                 </a>
                 {g ? (
                   <button type="button" class="nut nut-nho" onClick={() => moFormXongBuoc(t.cuocId, 'T7')}>Kết thúc kiểm tra tại đơn vị</button>

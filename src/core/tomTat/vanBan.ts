@@ -72,11 +72,13 @@ export function tomTatMotCuoc(c: CuocKiemTra, d: DuLieuTomTat, pt?: PhanTichCuoc
     case 'DANG_KIEM_TRA': {
       const nt = p.ngayThu;
       y.push(nt ? `đang kiểm tra tại trụ sở ngày thứ ${nt.n}/${nt.tong}${nt.donVi === 'NLV' ? ' (ngày làm việc)' : ''}` : 'đang kiểm tra tại trụ sở');
-      if (kq.moc.E) y.push(`hạn kết thúc tại trụ sở ${dinhDangNgay(kq.moc.E.ngay)}`);
+      const dk = c.soNgayTaiDN && !c.buoc.T7?.xong ? kq.moc.K?.ngay : undefined;
+      if (dk) y.push(`dự kiến kết thúc tại trụ sở ${dinhDangNgay(dk)}${c.soNgayTaiDN ? ` (kiểm tra ${c.soNgayTaiDN} ngày làm việc)` : ''}`);
+      if (kq.moc.E) y.push(`${dk ? 'hạn tối đa theo luật' : 'hạn kết thúc tại trụ sở'} ${dinhDangNgay(kq.moc.E.ngay)}`);
       const gh = suKienGiaHan(c.suKien);
       const t3 = timMoc(kq, 'T3');
       if (gh) y.push(`đã gia hạn ${gh.soNgay} ngày`);
-      else if (t3?.hanPhapLy && t3.trangThai !== 'KHONG_AP_DUNG') y.push(`hạn đề nghị gia hạn ${dinhDangNgay(t3.hanPhapLy)}`);
+      else if (!dk && t3?.hanPhapLy && t3.trangThai !== 'KHONG_AP_DUNG') y.push(`hạn đề nghị gia hạn ${dinhDangNgay(t3.hanPhapLy)}`);
       const td = tongNgayTamDung(c.suKien);
       if (td) y.push(`đã tạm dừng ${td} ngày`);
       if (p.ycChuaNhan) {
@@ -148,7 +150,11 @@ export function banTinSang(d: DuLieuTomTat): string {
   if (th.kpi.baNLV) dong.push(`• 3 ngày làm việc tới: ${th.kpi.baNLV} việc`, ...nhomDong(th.baNLVToi, 3));
   for (const t of th.taiDN) {
     const nt = t.ngayThu ? ` ${GACH} ngày thứ ${t.ngayThu.n}/${t.ngayThu.tong}` : '';
-    const e = t.hanE ? ` ${GACH} hạn kết thúc ${dinhDangNgay(t.hanE)}` : '';
+    const e = t.ketThucDuKien
+      ? ` ${GACH} dự kiến kết thúc ${dinhDangNgay(t.ketThucDuKien)}${t.hanE ? `, hạn tối đa theo luật ${dinhDangNgay(t.hanE)}` : ''}`
+      : t.hanE
+        ? ` ${GACH} hạn kết thúc ${dinhDangNgay(t.hanE)}`
+        : '';
     dong.push(`• Tại doanh nghiệp hôm nay: ${t.nhanCuoc}${nt}${e}${t.daGhiITNK ? '' : ' – chưa ghi nhật ký iTNK'}`);
     if (t.ycChuaNhan) dong.push(`   ${GACH} ${t.ycChuaNhan} yêu cầu tài liệu chưa nhận (quá hạn: ${t.ycQuaHan})`);
   }
@@ -181,8 +187,9 @@ export function baoCaoTienDoDoan(c: CuocKiemTra, d: DuLieuTomTat, pt?: PhanTichC
     'Các mốc chính:',
     mocDong('Ban hành QĐ (D0)', 'D0'),
     mocDong('Công bố QĐ (C)', 'C'),
-    mocDong('Hạn kết thúc tại trụ sở (E)', 'E'),
-    mocDong('Công khai dự thảo biên bản (K)', 'K'),
+    ...(c.soNgayTaiDN ? [`   ${GACH} Số ngày kiểm tra tại đơn vị: ${c.soNgayTaiDN} ngày làm việc`] : []),
+    mocDong(c.soNgayTaiDN ? 'Hạn tối đa theo luật kết thúc tại trụ sở (E)' : 'Hạn kết thúc tại trụ sở (E)', 'E'),
+    mocDong(c.soNgayTaiDN ? 'Kết thúc kiểm tra, công khai dự thảo biên bản (K)' : 'Công khai dự thảo biên bản (K)', 'K'),
     mocDong('Ký biên bản (B)', 'B'),
     mocDong('Ban hành QĐ xử phạt/Kết luận (X)', 'X'),
   ];

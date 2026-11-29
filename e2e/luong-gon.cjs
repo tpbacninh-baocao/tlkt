@@ -44,6 +44,7 @@ const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) lo
   kiem(await p.getByText(/5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị/).count() > 0, 'Xem trước ghi rõ quy định: 5 ngày làm việc kể từ ngày kết thúc');
   await p.getByRole('button', { name: 'Công bố', exact: true }).last().click(); await p.waitForTimeout(1500);
   kiem(/#cuoc-/.test(await p.evaluate(() => location.hash)), 'Công bố xong → mở chi tiết cuộc');
+  const idCuoc = (await p.evaluate(() => location.hash)).slice(1);
   await an();
   kiem(await p.getByText('Công bố quyết định kiểm tra').count() > 0 && await p.getByText('Kết thúc kiểm tra tại đơn vị').count() > 0, 'Chi tiết gọn: tiến độ có công bố và kết thúc');
   const soHT = await p.locator('.chi-tiet-gon .hang-nl').count();

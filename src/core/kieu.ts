@@ -283,6 +283,8 @@ export interface MocTinh {
   quyDinh?: string;
   /** Chỉ phần thời hạn, ví dụ “5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị” */
   thoiHanChu?: string;
+  /** Ngày kết thúc dự kiến theo số ngày người dùng nhập (chỉ bước T7 đang chờ). Hạn pháp lý vẫn là hạn tối đa theo luật. */
+  hanKeHoach?: NgayISO;
 }
 
 // ---------- Bộ quy tắc (rules/*.json) ----------

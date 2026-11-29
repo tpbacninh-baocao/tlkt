@@ -39,6 +39,8 @@ export interface TaiDN {
   nhanCuoc: string;
   ngayThu?: { n: number; tong: number; donVi: 'N' | 'NLV' };
   hanE?: NgayISO;
+  /** Ngày kết thúc dự kiến theo số ngày đã nhập (nếu có); hanE là hạn tối đa theo luật */
+  ketThucDuKien?: NgayISO;
   daGhiITNK: boolean;
   ycChuaNhan: number;
   ycQuaHan: number;
@@ -69,7 +71,7 @@ function mucTuMoc(p: PhanTichCuoc, m: MocTinh, d: DuLieuTomTat): MucViec {
     cuocId: c.id,
     maCuoc: c.ma,
     nhanCuoc: nhanCuoc(c, an),
-    han: m.noiBo ? m.hanMucTieu : m.hanPhapLy,
+    han: m.hanKeHoach ?? (m.noiBo ? m.hanMucTieu : m.hanPhapLy),
     hanMucTieu: m.hanMucTieu,
     noiBo: m.noiBo,
     trangThai: m.trangThai,
@@ -157,6 +159,7 @@ export function tongHopHomNay(d: DuLieuTomTat): TongHopHomNay {
         nhanCuoc: nhanCuoc(p.cuoc, an),
         ngayThu: p.ngayThu,
         hanE: p.kq.moc.E?.ngay,
+        ketThucDuKien: p.cuoc.soNgayTaiDN && !p.cuoc.buoc.T7?.xong ? p.kq.moc.K?.ngay : undefined,
         daGhiITNK: p.nhatKyDaGhiHomNay,
         ycChuaNhan: p.ycChuaNhan,
         ycQuaHan: p.ycQuaHan,

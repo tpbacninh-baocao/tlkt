@@ -37,6 +37,7 @@ export function moTaHan(h: HanDacTa | null | undefined, bo: BoQuyTac): string | 
   if (so === undefined) return undefined;
   const dv = TEN_DON_VI[h.donVi ?? 'NLV'] ?? '';
   const gdlk = h.soNeuGDLK !== undefined ? ` (${h.soNeuGDLK} ${dv} nếu có giao dịch liên kết)` : '';
+  if (so === 0 && h.huong !== '-') return `chậm nhất vào ${tenMoc(h.tu)}`;
   const huong = h.huong === '-' ? 'trước' : 'kể từ';
   let s = `${so} ${dv}${gdlk} ${huong} ${tenMoc(h.tu)}`.trim();
   if (h.vaTruoc) s += `, và trước ${tenMoc(h.vaTruoc)}`;
