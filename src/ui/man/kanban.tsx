@@ -1,7 +1,7 @@
 // Kanban 9 cột theo giai đoạn. Kéo thả CHỈ để mở form xác nhận mốc tương ứng (không tự đổi dữ liệu).
 import { useState } from 'preact/hooks';
 import { dinhDangNgayNgan, thuNgan } from '../../core/lich';
-import { TEN_GIAI_DOAN, THU_TU_GIAI_DOAN } from '../../core/vuViec';
+import { hanHienThi, TEN_GIAI_DOAN, THU_TU_GIAI_DOAN } from '../../core/vuViec';
 import { xuLyKeoTha, type DongCuoc } from '../../core/tomTat';
 import { MAU_GIAI_DOAN } from '../chuoi';
 import { moFormSuKien } from '../chiTiet/formSuKien';
@@ -53,7 +53,7 @@ export function Kanban({ rows }: { rows: DongCuoc[] }) {
             {ds.length === 0 && <p class="phu can-giua">—</p>}
             {ds.map((r) => {
               const t = r.pt.tiepTheo;
-              const han = t ? (t.noiBo ? t.hanMucTieu : t.hanPhapLy) : undefined;
+              const han = t ? hanHienThi(t) : undefined;
               return (
                 <a
                   key={r.cuoc.id}

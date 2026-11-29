@@ -7,7 +7,7 @@ import { dinhDangNgay } from '../../core/lich';
 import { boDanhDau, danhDauXong, kiemTraXong, layCuoc } from '../hanhDongCuoc';
 import { dongBang, homNay, moBang, phanTichMap, toast } from '../store';
 import { ChonNgay, NhanSLA, Truong } from '../thanhPhan';
-import { mucSLA } from '../../core/vuViec';
+import { hanHienThi, mucSLA } from '../../core/vuViec';
 
 const NHAN_SO_VB: Record<string, string> = {
   P5: 'Số quyết định kiểm tra',
@@ -30,7 +30,7 @@ function FormXong({ cuocId, ma, idBang }: { cuocId: string; ma: string; idBang: 
 
   const kt = ngay ? kiemTraXong(cuoc, ma, { ngay, lyDoTre: lyDo }) : { hopLe: false, loi: ['Chọn ngày thực tế.'], canhBao: [], canLyDoTre: false };
   const thieu = ma === 'S5' ? viecConThieu(pt.checklist.filter((v) => !v.hangNgay)) : [];
-  const han = m.noiBo ? m.hanMucTieu : m.hanPhapLy;
+  const han = hanHienThi(m);
 
   const luu = async () => {
     if (!ngay) return;

@@ -96,7 +96,7 @@ function FormCongBo({ cuocId }: { cuocId?: string }) {
         </label>
         <label class="o-tich" style={{ display: 'flex', gap: 8 }}>
           <input type="checkbox" disabled={n.doiTuong === 'HKD'} checked={n.doiTuong !== 'HKD' && n.coGDLK} onChange={(e) => dat({ coGDLK: (e.target as HTMLInputElement).checked })} />
-          <span>Có giao dịch liên kết (hạn luật định kiểm tra tại đơn vị 40 ngày thay vì 20)</span>
+          <span>Có giao dịch liên kết (thời gian kiểm tra tại đơn vị được phép dài hơn)</span>
         </label>
       </details>
 
@@ -109,7 +109,6 @@ function FormCongBo({ cuocId }: { cuocId?: string }) {
             {xt.hanBienBan && <li>Hạn lập biên bản kiểm tra: <b>{dinhDangNgay(xt.hanBienBan)}</b><div class="phu">{xt.canCu?.bienBan}</div></li>}
             {xt.hanBaoCao && <li>Hạn báo cáo kết quả kiểm tra: <b>{dinhDangNgay(xt.hanBaoCao)}</b><div class="phu">{xt.canCu?.baoCao}</div></li>}
             {xt.hanBanHanh && <li>Hạn ban hành kết luận/quyết định xử lý: <b>{dinhDangNgay(xt.hanBanHanh)}</b><div class="phu">{xt.canCu?.banHanh}</div></li>}
-            {xt.hanLuatDinh && <li class="phu">Hạn tối đa theo luật kiểm tra tại đơn vị: {dinhDangNgay(xt.hanLuatDinh)} – {xt.canCu?.luatDinh}</li>}
           </ul>
           <p class="phu" style={{ margin: '4px 0 0' }}>Hôm nay app nhắc nhập công bố trên TMS, TTR, iTNK; mỗi ngày 16:00 nhắc nhật ký iTNK (hạn chót 12:00 hôm sau).</p>
         </section>

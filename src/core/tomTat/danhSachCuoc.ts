@@ -2,7 +2,7 @@
 import type { CuocKiemTra, GiaiDoan, KeHoach, MocTinh, NgayISO } from '../kieu';
 import { soNgayGiua } from '../lich';
 import { namCuaCuoc } from '../keHoach/thongKe';
-import { diemUuTienCuoc, mucSLA, THU_TU_GIAI_DOAN, type MucSLA } from '../vuViec';
+import { hanHienThi, diemUuTienCuoc, mucSLA, THU_TU_GIAI_DOAN, type MucSLA } from '../vuViec';
 import { phanTichCuoc, type DuLieuTomTat, type PhanTichCuoc } from './phanTich';
 import { laBuocNoiBoDaQua } from '../vuViec/tinhMoc';
 
@@ -38,7 +38,7 @@ export function taoDongCuoc(c: CuocKiemTra, d: DuLieuTomTat, pt?: PhanTichCuoc):
     pt: p,
     diem: diemUuTienCuoc(c, p.kq, d.lich, d.homNay),
     sla: slaCuoc(p),
-    hanTiep: t ? (t.noiBo ? t.hanMucTieu : t.hanPhapLy) : undefined,
+    hanTiep: t ? hanHienThi(t) : undefined,
   };
 }
 
@@ -183,7 +183,8 @@ export function tinhGantt(pt: PhanTichCuoc): GanttCuoc {
   for (const mt of pt.kq.danhSach) {
     if (!mt.hanPhapLy || mt.noiBo || ['theoDoi', 'hangNgay', 'tuyChon'].includes(mt.loai)) continue;
     if (!['Q5', 'T1', 'T7', 'B1', 'B4', 'X', 'S1', 'S6'].includes(mt.ma)) continue;
-    cham.push({ ma: mt.ma, ngay: mt.hanPhapLy, ten: mt.ten.replace(/\s*\(= [A-Z0-9]+\)/g, ''), duKien: mt.duKien });
+    if (mt.ma === 'T1' && c.soNgayTaiDN) continue; // đã nhập số ngày: không vẽ hạn luật kết thúc
+    cham.push({ ma: mt.ma, ngay: mt.hanKeHoach ?? mt.hanPhapLy, ten: mt.ten.replace(/\s*\(= [A-Z0-9]+\)/g, ''), duKien: mt.duKien });
   }
   const tamDung: TamDungGantt[] = c.suKien
     .filter((s) => s.loai === 'TAM_DUNG' && typeof s.tuNgay === 'string' && typeof s.denNgay === 'string')

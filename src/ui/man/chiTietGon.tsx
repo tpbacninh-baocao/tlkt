@@ -2,7 +2,7 @@
 import { useState } from 'preact/hooks';
 import { dinhDangNgay, dinhDangNgayThu } from '../../core/lich';
 import { nhanCuoc, linkGoogleLich } from '../../core/nhacViec';
-import { mucSLA, TEN_GIAI_DOAN, hanNhatKy } from '../../core/vuViec';
+import { hanHienThi, mucSLA, TEN_GIAI_DOAN, hanNhatKy } from '../../core/vuViec';
 import type { PhanTichCuoc } from '../../core/tomTat';
 import type { CuocKiemTra, MocTinh } from '../../core/kieu';
 import { KIEU_SLA } from '../chuoi';
@@ -113,7 +113,7 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
             const hoanTat = !!c.buoc[b.ma]?.xong;
             const k = KIEU_SLA[hoanTat ? (m.trangThai === 'XONG_TRE' ? 'XONG_TRE' : 'XONG_DUNG_HAN') : mucSLA(m)];
             const lyDo = hoanTat ? undefined : lyDoChuaDanhDau(c, pt.kq, m);
-            const han = m.noiBo ? m.hanMucTieu : m.hanPhapLy;
+            const han = hanHienThi(m);
             return (
               <li key={b.ma} class={`buoc-gon ${hoanTat ? 'da-xong' : ''}`}>
                 <span class={`bieu-tuong ${k.lop}`} aria-hidden="true">{k.bieuTuong}</span>
@@ -124,7 +124,7 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
                     {hoanTat ? (
                       <>Xong {chuNgay(c.buoc[b.ma].ngay)}{m.trangThai === 'XONG_TRE' ? ' (trễ hạn)' : ''}</>
                     ) : b.ma === 'T7' && dk ? (
-                      <>Dự kiến kết thúc <b>{dinhDangNgayThu(dk)}</b>{han && han !== dk ? ` · hạn tối đa theo luật ${dinhDangNgay(han)}` : ''}</>
+                      <>Dự kiến kết thúc <b>{dinhDangNgayThu(dk)}</b></>
                     ) : han ? (
                       <>Hạn {chuNgay(han)}{m.duKien ? ' (dự kiến)' : ''}{!m.duKien && m.nlvConLai !== undefined ? ` · ${conLaiNLVChu(m.nlvConLai)}` : ''}</>
                     ) : (
