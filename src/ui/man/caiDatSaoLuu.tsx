@@ -129,6 +129,7 @@ export function CaiDatSaoLuu() {
       <section class="the">
         <h3>Hướng dẫn và thông tin</h3>
         <div class="hang-nut">
+          <a class="nut" href="#tinh-huong">Quy định & tình huống (QĐ 1161)</a>
           <a class="nut" href="#can-cu">Căn cứ & hướng dẫn</a>
           <a class="nut" href="#gioi-thieu">Giới thiệu & kiểm thử thời hạn</a>
         </div>

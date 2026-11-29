@@ -8,6 +8,12 @@
 - `npm run check`: sạch (569 đạt / 569 tổng; 569 test đạt, tests/kich-ban-han.json không đổi; kiểm tra lại trên Chromium kịch bản công bố 26/11, 5 ngày)
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
+## Đối chiếu QĐ 1161 gốc (29/11/2026)
+- Người dùng gửi tệp QĐ 1161; đã đọc Điều 16, 17, 18, 27, 32–35 và Điều 2: các thời hạn trong `rules/` khớp. Chi tiết: `docs/DOI-CHIEU-QD1161.md`.
+- Bổ sung: ghi chú quy định cạnh mọi mốc; màn Quy định & tình huống (39 tình huống); hộ/cá nhân kinh doanh (20 ngày); kiểm tra điện tử (ngày theo biên bản 01/QTKT-MC); sự kiện kéo dài vì thông tin nước ngoài (≤ 2 năm).
+- Sửa lỗi chuỗi hạn khi nhập số ngày kiểm tra (báo cáo/ban hành tính sai) – PR #3.
+- Cần người dùng xác nhận: 20 ngày là ngày lịch hay ngày làm việc; các hạn do đơn vị đặt (nhật ký 12:00, nhập hệ thống, hạn nộp tiền 10 ngày…) – mục B của `docs/DOI-CHIEU-QD1161.md`.
+
 ## Tổng kết bản 1.1.0 (điều chỉnh 29/11/2026)
 - Giao diện gọn mặc định (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt); luồng Kế hoạch → Công bố → Nhật ký → Kết thúc → Biên bản → Báo cáo → Ban hành → Nhập hệ thống → Nộp tiền/Điều chỉnh khấu trừ.
 - Nhắc: nhật ký 16:00 (hạn 12:00 hôm sau), nhập công bố TMS/TTR/iTNK trong ngày, ngày dự kiến kết thúc; đồng bộ Google Lịch (điện thoại + email) bằng tài khoản Google của người dùng.

@@ -109,6 +109,16 @@ export const FORM_SU_KIEN: Record<LoaiSuKien, CauHinhForm> = {
       { ten: 'ghiChu', nhan: 'Ghi chú', kieu: 'dai' },
     ],
   },
+  KEO_DAI_NUOC_NGOAI: {
+    tieuDe: 'Kéo dài kiểm tra để trao đổi thông tin với cơ quan thuế nước ngoài',
+    huongDan: 'Chỉ khi cần thu thập, trao đổi thông tin với cơ quan thuế nước ngoài: thời hạn kiểm tra có thể kéo dài nhưng không quá 02 năm kể từ ngày công bố (Đ17.2.b QĐ 1161). Hạn kết thúc kiểm tra sẽ đổi theo ngày bạn nhập.',
+    truong: [
+      { ten: 'ngayQD', nhan: 'Ngày văn bản/quyết định kéo dài', kieu: 'ngay', batBuoc: true, macDinhHomNay: true },
+      { ten: 'denNgay', nhan: 'Kéo dài đến ngày', kieu: 'ngay', batBuoc: true },
+      { ten: 'lyDo', nhan: 'Lý do, cơ quan thuế nước ngoài được trao đổi', kieu: 'dai', batBuoc: true },
+      { ten: 'soVB', nhan: 'Số văn bản', kieu: 'chu' },
+    ],
+  },
   TAM_GIU_TL: {
     tieuDe: 'Tạm giữ tài liệu (hành vi trốn thuế)',
     huongDan: 'Ghi nhận việc tạm giữ và ngày dự kiến trả lại để được nhắc.',
@@ -128,7 +138,7 @@ export const FORM_SU_KIEN: Record<LoaiSuKien, CauHinhForm> = {
   },
 };
 
-export const THU_TU_SU_KIEN: LoaiSuKien[] = ['HOAN', 'TAM_DUNG', 'GIA_HAN', 'DIEU_CHINH', 'BAI_BO', 'GIAI_TRINH', 'PHUC_TAP', 'TOI_PHAM', 'KHONG_NHAN_QD', 'TAM_GIU_TL', 'PHU_LUC_BB'];
+export const THU_TU_SU_KIEN: LoaiSuKien[] = ['HOAN', 'TAM_DUNG', 'GIA_HAN', 'DIEU_CHINH', 'BAI_BO', 'GIAI_TRINH', 'PHUC_TAP', 'TOI_PHAM', 'KHONG_NHAN_QD', 'TAM_GIU_TL', 'PHU_LUC_BB', 'KEO_DAI_NUOC_NGOAI'];
 
 function FormSuKien({ cuocId, loai, suaId, idBang }: { cuocId: string; loai: LoaiSuKien; suaId?: string; idBang: string }) {
   const cuoc = layCuoc(cuocId);

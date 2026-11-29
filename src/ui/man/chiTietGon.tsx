@@ -86,6 +86,7 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
               { nhan: 'Sửa thông tin công bố', chay: () => moFormCongBo(c.id) },
               { nhan: 'Sửa số ngày kiểm tra tại đơn vị', chay: () => moBang({ id: 'so-ngay', tieuDe: 'Số ngày kiểm tra tại đơn vị', noiDung: () => <FormSoNgay c={c} /> }) },
               { nhan: 'Xuất lịch .ics', chay: () => void xuatIcs({ loai: 'CUOC', cuocId: c.id, ma: c.ma }) },
+              { nhan: 'Quy định & tình huống (QĐ 1161)', chay: () => diDen('#tinh-huong') },
               { nhan: 'Xem bản đầy đủ (nâng cao)', chay: () => diDen(`#cuoc-${c.id}/day-du`) },
               { nhan: 'Xóa', chay: () => void xoa() },
             ]}
@@ -118,6 +119,7 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
                 <span class={`bieu-tuong ${k.lop}`} aria-hidden="true">{k.bieuTuong}</span>
                 <div style={{ flex: 1 }}>
                   <div class="dam">{b.ten}</div>
+                  {m.thoiHanChu && <div class="quy-dinh">Quy định: {m.thoiHanChu.length > 90 ? 'tùy từng trường hợp (xem chi tiết)' : m.thoiHanChu} · {m.canCu}</div>}
                   <div class="phu">
                     {hoanTat ? (
                       <>Xong {chuNgay(c.buoc[b.ma].ngay)}{m.trangThai === 'XONG_TRE' ? ' (trễ hạn)' : ''}</>
@@ -131,6 +133,12 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
                   </div>
                   {!hoanTat && !m.duKien && <NhanSLA muc={mucSLA(m)} />}
                   {lyDo && <div class="phu">{lyDo}</div>}
+                  {m.quyDinh && (
+                    <details class="phu">
+                      <summary>Chi tiết quy định</summary>
+                      <p style={{ margin: '4px 0' }}>{m.quyDinh}</p>
+                    </details>
+                  )}
                 </div>
                 {!hoanTat && (
                   <button type="button" class="nut nut-nho nut-chinh" disabled={!!lyDo} title={lyDo} onClick={() => moFormXongBuoc(c.id, b.ma)}>

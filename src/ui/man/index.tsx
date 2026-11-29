@@ -12,6 +12,7 @@ import { ManKeHoachGon } from './keHoachGon';
 import { ManBaoCao } from './baoCao';
 import { ManCaiDat } from './caiDat';
 import { ManCanCu } from './canCu';
+import { ManTinhHuong } from './tinhHuong';
 import { ManGioiThieu } from './gioiThieu';
 import { ManKiemThu } from './kiemThu';
 import { ManThungRac } from './thungRac';
@@ -43,6 +44,8 @@ export function ManHienTai() {
       return <ManCaiDat />;
     case 'can-cu':
       return <ManCanCu />;
+    case 'tinh-huong':
+      return <ManTinhHuong />;
     case 'gioi-thieu':
       return <ManGioiThieu />;
     case 'kiem-thu':

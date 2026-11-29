@@ -1,27 +1,13 @@
 // Căn cứ & hướng dẫn (UI §4.14): văn bản căn cứ, bảng quy trình theo giai đoạn, chuyển tiếp, biểu mẫu, điểm chưa xác nhận, hướng dẫn.
 import { useState } from 'preact/hooks';
-import { giaiBoQuyTac, laBoChuyenTiep, DANH_SACH_BO_GOC, laCheDoX } from '../../core/quyTac';
+import { giaiBoQuyTac, laBoChuyenTiep, DANH_SACH_BO_GOC, laCheDoX, moTaHan, quyDinhBuoc } from '../../core/quyTac';
 import { TEN_GIAI_DOAN } from '../../core/vuViec';
 import { dinhDangNgay } from '../../core/lich';
-import type { BoQuyTac, HanDacTa } from '../../core/kieu';
 import { caiDat } from '../store';
 import { Truong } from '../thanhPhan';
 import { HuongDanCaiDatApp, HuongDanLich } from './huongDan';
 
 const DON_VI: Record<string, string> = { NLV: 'ngày làm việc', N: 'ngày', THANG: 'tháng', GIO_LV: 'giờ làm việc' };
-
-export function chuHan(h: HanDacTa | null | undefined, bo: BoQuyTac): string {
-  if (!h) return 'Không có hạn';
-  if (h.truoc) return `Trước mốc ${h.truoc}${h.macDinhNeuChuaCoK ? ` (chưa có thì lấy ${h.macDinhNeuChuaCoK})` : ''}`;
-  if (h.theoCheDo) return 'Theo chế độ X1–X4 (xem bảng dưới)';
-  const so = h.thamSo ? bo.thamSo[h.thamSo] : h.so;
-  if (so === undefined) return '—';
-  const dv = DON_VI[h.donVi ?? 'NLV'];
-  const gdlk = h.soNeuGDLK !== undefined ? ` (${h.soNeuGDLK} nếu có giao dịch liên kết)` : '';
-  const tu = h.tu ? ` ${h.huong === '-' ? 'trước' : 'kể từ'} ${h.tu}` : '';
-  const them = [h.vaTruoc ? `và trước mốc ${h.vaTruoc}` : '', h.congTamDung ? 'cộng thời gian tạm dừng' : '', h.giaHan ? `gia hạn tối đa ${h.giaHan.toiDa}${h.giaHan.toiDaGDLK ? `/${h.giaHan.toiDaGDLK}` : ''} ${DON_VI[h.giaHan.donVi]}, ${h.giaHan.soLan} lần` : '', h.noiBo ? 'mục tiêu nội bộ' : ''].filter(Boolean);
-  return `${so} ${dv}${gdlk}${tu}${them.length ? ` – ${them.join('; ')}` : ''}`;
-}
 
 const VAN_BAN = [
   ['QĐ 1161/QĐ-CT ngày 14/8/2026 của Cục Thuế', 'Quy trình kiểm tra thuế (Điều 9–18: tổ chức; Điều 22–28: hộ, cá nhân kinh doanh; Điều 32: kiểm tra bằng phương thức điện tử; Điều 33–35: nhập dữ liệu, báo cáo, lưu trữ). Biểu mẫu xx/QTKT-TC, xx/QTKT-MC.'],
@@ -53,6 +39,7 @@ export function ManCanCu() {
         <p class="phu">Mọi thời hạn trong app lấy từ các văn bản trên, ghi kèm trích dẫn điều khoản. App chỉ là công cụ nhắc việc, không thay thế văn bản và quyết định của người có thẩm quyền.</p>
       </section>
 
+      <p class="the" style={{ padding: 12 }}><a class="nut nut-chinh" href="#tinh-huong">Xem toàn bộ tình huống và thời hạn trong QĐ 1161 →</a></p>
       <section class="the" aria-label="Hướng dẫn sử dụng nhanh">
         <h3>Dùng app trong 5 bước</h3>
         <ol>
@@ -83,7 +70,7 @@ export function ManCanCu() {
                     <tr key={b.ma}>
                       <td><b>{b.ma}</b></td>
                       <td>{b.ten}<div class="phu">{b.nguoi}</div></td>
-                      <td>{chuHan(b.han, bo)}</td>
+                      <td>{quyDinhBuoc(b, bo) ?? 'Không có hạn'}</td>
                       <td>{b.canCu}{b.bieuMau.length ? <div class="phu">{b.bieuMau.join(', ')}</div> : null}</td>
                     </tr>
                   ))}
@@ -98,7 +85,7 @@ export function ManCanCu() {
             <table class="bang">
               <thead><tr><th>Mã</th><th>Trường hợp</th><th>Hạn</th><th>Căn cứ</th></tr></thead>
               <tbody>
-                {Object.entries(bo.cheDoX).map(([k, c]) => (laCheDoX(c) ? <tr key={k}><td><b>{k}</b></td><td>{c.ten}</td><td>{chuHan(c.han, bo)}</td><td>{c.canCu}</td></tr> : null))}
+                {Object.entries(bo.cheDoX).map(([k, c]) => (laCheDoX(c) ? <tr key={k}><td><b>{k}</b></td><td>{c.ten}</td><td>{moTaHan(c.han, bo)}</td><td>{c.canCu}</td></tr> : null))}
               </tbody>
             </table>
           </div>

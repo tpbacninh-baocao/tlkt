@@ -3,6 +3,8 @@ import type { CuocKiemTra, LoaiSuKien, NgayISO, SuKien } from '../kieu';
 import { dinhDangNgay, laNgayISO, soNgayGiua } from '../lich';
 import { tinhMoc, timMoc, type KetQuaTinhMoc, type NguCanhTinhMoc } from './tinhMoc';
 import type { KetQuaKiemTra } from './rangBuoc';
+import { coGDLKHieuLuc } from './khoiTao';
+import { congThang } from '../lich';
 
 export const TEN_SU_KIEN: Record<LoaiSuKien, string> = {
   HOAN: 'Hoãn',
@@ -16,6 +18,7 @@ export const TEN_SU_KIEN: Record<LoaiSuKien, string> = {
   KHONG_NHAN_QD: 'NNT không chấp hành',
   TAM_GIU_TL: 'Tạm giữ tài liệu',
   PHU_LUC_BB: 'Phụ lục biên bản',
+  KEO_DAI_NUOC_NGOAI: 'Kéo dài (thông tin nước ngoài)',
 };
 
 export const TRUONG_BAT_BUOC: Record<LoaiSuKien, string[]> = {
@@ -30,6 +33,7 @@ export const TRUONG_BAT_BUOC: Record<LoaiSuKien, string[]> = {
   KHONG_NHAN_QD: ['ngay'],
   TAM_GIU_TL: ['ngay', 'noiDung'],
   PHU_LUC_BB: ['ngay', 'noiDung'],
+  KEO_DAI_NUOC_NGOAI: ['ngayQD', 'denNgay', 'lyDo'],
 };
 
 const TRUONG_NGAY = ['ngay', 'denNgay', 'tuNgay', 'ngayDeNghi', 'ngayQD', 'ngayPhatHien', 'ngayTraDuKien'];
@@ -57,6 +61,11 @@ export function lyDoKhongChoPhep(cuoc: CuocKiemTra, loai: LoaiSuKien, boQua?: st
     case 'TAM_GIU_TL':
       if (!c) return `${TEN_SU_KIEN[loai]} chỉ khi đang kiểm tra tại DN (chưa công bố QĐ)`;
       if (k) return `${TEN_SU_KIEN[loai]} chỉ khi đang kiểm tra tại DN (đã kết thúc tại trụ sở)`;
+      return undefined;
+    case 'KEO_DAI_NUOC_NGOAI':
+      if (!c) return 'Chỉ khi đang kiểm tra tại DN (chưa công bố QĐ)';
+      if (k) return 'Chỉ khi đang kiểm tra tại DN (đã kết thúc tại trụ sở)';
+      if (cuoc.doiTuong === 'HKD') return 'Không áp dụng cho hộ, cá nhân kinh doanh (Đ27 QĐ 1161)';
       return undefined;
     case 'GIA_HAN':
       if (!c) return 'Gia hạn chỉ khi đang kiểm tra tại DN (chưa công bố QĐ)';
@@ -130,10 +139,10 @@ export function kiemTraSuKien(
     case 'GIA_HAN': {
       const so = Number(sk.soNgay);
       const gh = T1?.han?.giaHan;
-      const toiDa = kq.bo && cuoc.coGDLK ? gh?.toiDaGDLK ?? gh?.toiDa : gh?.toiDa;
+      const toiDa = kq.bo && coGDLKHieuLuc(cuoc) ? gh?.toiDaGDLK ?? gh?.toiDa : gh?.toiDa;
       const donVi = gh?.donVi === 'NLV' ? 'ngày làm việc' : 'ngày';
       if (!Number.isInteger(so) || so <= 0) loi.push('Số ngày gia hạn phải là số nguyên dương.');
-      else if (toiDa !== undefined && so > toiDa) loi.push(`Gia hạn tối đa ${toiDa} ${donVi}${cuoc.coGDLK ? ' (có giao dịch liên kết)' : ''}.`);
+      else if (toiDa !== undefined && so > toiDa) loi.push(`Gia hạn tối đa ${toiDa} ${donVi}${coGDLKHieuLuc(cuoc) ? ' (có giao dịch liên kết)' : ''}.`);
       const deNghi = sk.ngayDeNghi as NgayISO;
       if (c && deNghi < c) loi.push(`Ngày đề nghị phải từ ngày công bố (${dinhDangNgay(c)}) trở đi.`);
       if ((sk.ngayQD as NgayISO) < deNghi) loi.push('Ngày QĐ gia hạn phải từ ngày đề nghị trở đi.');
@@ -147,6 +156,17 @@ export function kiemTraSuKien(
         );
       }
       if (e && deNghi > e) loi.push(`Ngày đề nghị (${dinhDangNgay(deNghi)}) sau hạn kết thúc kiểm tra (${dinhDangNgay(e)}).`);
+      break;
+    }
+    case 'KEO_DAI_NUOC_NGOAI': {
+      // Đ17.2.b: trao đổi thông tin với cơ quan thuế nước ngoài – thời hạn kiểm tra có thể kéo dài nhưng không quá 02 năm
+      const den = sk.denNgay as NgayISO;
+      if (c && den <= c) loi.push('Hạn kéo dài phải sau ngày công bố quyết định.');
+      if (c) {
+        const toiDa = congThang(nc.lich, c, 24);
+        if (den > toiDa) loi.push(`Thời hạn kiểm tra không quá 02 năm kể từ ngày công bố (tối đa ${dinhDangNgay(toiDa)}).`);
+      }
+      if (khac.some((s) => s.loai === 'KEO_DAI_NUOC_NGOAI')) canhBao.push('Đã có một lần kéo dài trước đó – hạn mới sẽ thay hạn cũ.');
       break;
     }
     case 'PHUC_TAP':
@@ -216,5 +236,7 @@ export function moTaSuKien(s: SuKien): string {
       return them(`Tạm giữ tài liệu ${ngayVN(s.ngay)}`, chuoi(s.noiDung), s.ngayTraDuKien ? `trả dự kiến ${ngayVN(s.ngayTraDuKien)}` : undefined);
     case 'PHU_LUC_BB':
       return them(`Phụ lục biên bản ${ngayVN(s.ngay)}`, chuoi(s.noiDung));
+    case 'KEO_DAI_NUOC_NGOAI':
+      return them(`Kéo dài kiểm tra đến ${ngayVN(s.denNgay)} (trao đổi thông tin với cơ quan thuế nước ngoài)`, chuoi(s.lyDo));
   }
 }

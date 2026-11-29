@@ -85,4 +85,4 @@ B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng
 - [x] **T45 Nhắc ngoài app**: đồng bộ lịch nhắc lên Google Lịch của người dùng (thông báo điện thoại + email) bằng đăng nhập Google; hướng dẫn thiết lập; vẫn có .ics.
 - [x] **T46 iOS/Android**: rà soát PWA cho iPhone (Safari) và Android (Chrome), hướng dẫn cài.
 - [x] **T47 Kiểm thử, ảnh, tài liệu**: cập nhật test, E2E, ảnh chụp, hướng dẫn sử dụng, bảng độ phủ.
-
+- [x] **T48 Đối chiếu QĐ 1161 gốc**: ghi chú quy định cạnh mọi mốc, màn Quy định & tình huống (39 tình huống), hộ/cá nhân kinh doanh 20 ngày, kiểm tra điện tử, kéo dài vì thông tin nước ngoài, `docs/DOI-CHIEU-QD1161.md`.

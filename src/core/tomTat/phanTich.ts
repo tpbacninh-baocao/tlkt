@@ -10,6 +10,7 @@ import { sinhChecklist, viecConThieu, type ViecChecklist } from '../checklist';
 import { chonBoQuyTac, layBuoc, suKienGiaHan, tongNgayTamDung, type VaQuyTac } from '../quyTac';
 import { dongHoYeuCau } from '../vuViec/dongHo';
 import { tinhGiaiDoan } from '../vuViec/giaiDoan';
+import { coGDLKHieuLuc } from '../vuViec/khoiTao';
 import { laBuocNoiBoDaQua, tinhMoc, type KetQuaTinhMoc } from '../vuViec/tinhMoc';
 import { laNgayTaiDN, ngayThuMayTaiDN, viecTiepTheo } from '../vuViec/viecTiepTheo';
 import type { BoQuyTac } from '../kieu';
@@ -68,7 +69,7 @@ export function phanTichCuoc(c: CuocKiemTra, d: DuLieuTomTat): PhanTichCuoc {
   if (giaiDoan === 'DANG_KIEM_TRA' && C && !C.duKien) {
     const t1 = layBuoc(bo, 'T1')?.han;
     const donVi: 'N' | 'NLV' = t1?.donVi === 'NLV' ? 'NLV' : 'N';
-    const so = (c.coGDLK && t1?.soNeuGDLK !== undefined ? t1.soNeuGDLK : t1?.so) ?? 0;
+    const so = (coGDLKHieuLuc(c) && t1?.soNeuGDLK !== undefined ? t1.soNeuGDLK : t1?.so) ?? 0;
     const gh = suKienGiaHan(c.suKien);
     const giaHan = gh ? (gh.soNgay as number) : 0;
     const tong = so + giaHan + (donVi === 'N' ? tongNgayTamDung(c.suKien) : 0);

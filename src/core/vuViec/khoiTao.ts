@@ -31,3 +31,8 @@ export function taoCuocRong(p: Partial<CuocKiemTra> & { id: Id; ma: string; taoL
     ...p,
   };
 }
+
+/** Hạn 40 ngày chỉ áp dụng với người nộp thuế là tổ chức có giao dịch liên kết; hộ, cá nhân kinh doanh luôn 20 ngày (Đ27 QĐ 1161). */
+export function coGDLKHieuLuc(c: Pick<CuocKiemTra, 'coGDLK' | 'doiTuong'>): boolean {
+  return c.coGDLK && c.doiTuong !== 'HKD';
+}

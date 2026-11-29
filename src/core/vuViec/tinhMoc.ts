@@ -2,9 +2,12 @@
 import type { BoQuyTac, BuocQuyTac, CuocKiemTra, MocTinh, NgayISO, TrangThaiMoc } from '../kieu';
 import { demNLV, laNgayISO, type Lich } from '../lich';
 import { ngayKetThucDuKien } from './taiDN';
+import { coGDLKHieuLuc } from './khoiTao';
 import {
   chonBoQuyTac,
   chonCheDoX,
+  quyDinhBuoc,
+  moTaHan,
   tinhHan,
   tinhHanMucTieu,
   type BangMoc,
@@ -66,7 +69,7 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
   const bo = nc.bo ?? chonBoQuyTac(d0Thuc, homNay, cuoc.boQuyTacGhiDe, nc.va);
   const cheDoX = chonCheDoX(cuoc.suKien, cuoc.ketQua.coXuLy);
   const baiBo = cuoc.suKien.some((s) => s.loai === 'BAI_BO');
-  const ctx: NguCanhHan = { lich, bo, coGDLK: cuoc.coGDLK, suKien: cuoc.suKien, cheDoX };
+  const ctx: NguCanhHan = { lich, bo, coGDLK: coGDLKHieuLuc(cuoc), suKien: cuoc.suKien, cheDoX };
 
   const moc: BangMoc = {};
   const phatHien = ngayToiPham(cuoc);
@@ -228,6 +231,8 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
       dieuKien: dieuKien || undefined,
       ghiChu,
       thieuMoc: kq.thieuMoc,
+      quyDinh: quyDinhBuoc(b, bo),
+      thoiHanChu: moTaHan(b.han, bo),
     };
     const hanDeDem = hanSoSanh ?? hanMucTieu;
     if (!xong && hanDeDem && trangThai !== 'KHONG_AP_DUNG') m.nlvConLai = demNLV(lich, homNay, hanDeDem);

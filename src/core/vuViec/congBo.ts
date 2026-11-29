@@ -20,10 +20,14 @@ export interface NhapCongBo {
   soQD: string;
   coGDLK: boolean;
   truongDoan: string;
+  /** Tổ chức hoặc hộ, cá nhân kinh doanh (HKD: thời hạn kiểm tra 20 ngày, không có mức 40 ngày) */
+  doiTuong: 'TO_CHUC' | 'HKD';
+  /** Kiểm tra bằng phương thức điện tử (Điều 32): ngày bắt đầu = ngày ghi trên biên bản xác nhận 01/QTKT-MC */
+  dienTu: boolean;
 }
 
 export function nhapCongBoRong(truongDoan = ''): NhapCongBo {
-  return { mst: '', tenNNT: '', ngayQD: '', ngayCongBo: '', soNgayTaiDN: '', loai: 'KH', soQD: '', coGDLK: false, truongDoan };
+  return { mst: '', tenNNT: '', ngayQD: '', ngayCongBo: '', soNgayTaiDN: '', loai: 'KH', soQD: '', coGDLK: false, truongDoan, doiTuong: 'TO_CHUC', dienTu: false };
 }
 
 export interface XemTruocCongBo {
@@ -49,7 +53,9 @@ export function dungCuocCongBo(n: NhapCongBo, cu: CuocKiemTra | undefined, moi: 
     mst: kiemTraMST(n.mst).mst || n.mst.trim(),
     tenNNT: n.tenNNT.trim(),
     loai: LOAI_CUOC_GON[n.loai],
-    coGDLK: n.coGDLK,
+    coGDLK: n.doiTuong === 'HKD' ? false : n.coGDLK,
+    doiTuong: n.doiTuong,
+    kiemTraDienTu: n.dienTu,
     truongDoan: n.truongDoan.trim() || goc.truongDoan,
     soQD: n.soQD.trim() || undefined,
     soNgayTaiDN: typeof n.soNgayTaiDN === 'number' ? n.soNgayTaiDN : undefined,
@@ -87,7 +93,10 @@ export function xemTruocCongBo(n: NhapCongBo, lich: Lich, homNay: NgayISO, va?: 
     const n2 = tam.soNgayTaiDN ?? 0;
     canhBao.push(`Số ngày dự kiến (${n2}) đã chạm hạn luật định kết thúc tại đơn vị (${dinhDangNgay(luat)}) – app lấy hạn luật định làm ngày kết thúc dự kiến. Cần gia hạn nếu kiểm tra lâu hơn.`);
   }
-  const cc = (ma: string) => kq.danhSach.find((m) => m.ma === ma)?.canCu ?? '';
+  const qd = (ma: string) => {
+    const m = kq.danhSach.find((x) => x.ma === ma);
+    return m ? `${m.thoiHanChu ?? ''} – ${m.canCu}` : '';
+  };
   return {
     loi,
     canhBao,
@@ -98,10 +107,10 @@ export function xemTruocCongBo(n: NhapCongBo, lich: Lich, homNay: NgayISO, va?: 
     hanBanHanh: h('X'),
     canCu: {
       ketThuc: `ngày làm việc thứ ${tam.soNgayTaiDN} kể từ ngày công bố (số ngày bạn nhập)`,
-      bienBan: `ngày kết thúc + 5 ngày làm việc – ${cc('B1')}`,
-      baoCao: `ngày ký biên bản + 3 ngày làm việc – ${cc('B4')}`,
-      banHanh: `ngày ký biên bản + 7 ngày làm việc nếu không giải trình/kết luận; + 1 tháng nếu có giải trình; + 2 tháng nếu tình tiết phức tạp – ${cc('X')}`,
-      luatDinh: `ngày công bố + 20 ngày (40 ngày nếu có giao dịch liên kết) – ${cc('T1')}`,
+      bienBan: qd('B1'),
+      baoCao: qd('B4'),
+      banHanh: qd('X'),
+      luatDinh: qd('T1'),
     },
   };
 }
