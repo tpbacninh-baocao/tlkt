@@ -7,8 +7,8 @@ import { TrangThaiRong, chuNgayNgan } from '../thanhPhan';
 const MOC_CHINH: { ma: string; ten: string }[] = [
   { ma: 'P5', ten: 'Ban hành QĐ kiểm tra' },
   { ma: 'Q5', ten: 'Công bố QĐ' },
-  { ma: 'T1', ten: 'Hạn kết thúc tại trụ sở' },
-  { ma: 'T7', ten: 'Công khai dự thảo biên bản' },
+  { ma: 'T1', ten: 'Hạn tối đa theo luật (kết thúc tại trụ sở)' },
+  { ma: 'T7', ten: 'Kết thúc kiểm tra, công khai dự thảo biên bản' },
   { ma: 'B1', ten: 'Ký biên bản' },
   { ma: 'B4', ten: 'Báo cáo kết quả' },
   { ma: 'X', ten: 'QĐ xử phạt / Kết luận' },
@@ -28,7 +28,7 @@ export function CotPhaiChiTiet({ id }: { id: string }) {
           if (!m) return null;
           const xong = !!pt.cuoc.buoc[ma === 'T1' ? 'T7' : ma]?.xong;
           const muc = mucSLA(m);
-          const ngay = ma === 'T1' ? m.hanPhapLy : xong ? (pt.cuoc.buoc[ma]?.ngay ?? m.hanPhapLy) : m.noiBo ? m.hanMucTieu : m.hanPhapLy;
+          const ngay = ma === 'T1' ? m.hanPhapLy : xong ? (pt.cuoc.buoc[ma]?.ngay ?? m.hanPhapLy) : (m.hanKeHoach ?? (m.noiBo ? m.hanMucTieu : m.hanPhapLy));
           return (
             <li key={ma} class={m.duKien && !xong ? 'mo-dan' : ''}>
               <a href={`#cuoc-${id}`} onClick={() => document.getElementById(`buoc-${ma}`)?.scrollIntoView({ block: 'center' })}>

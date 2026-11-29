@@ -89,7 +89,7 @@ export function TabNhatKy({ pt }: { pt: PhanTichCuoc }) {
   if (!C || C.duKien) {
     return <TrangThaiRong tieuDe="Chưa công bố QĐ kiểm tra" moTa="Nhật ký iTNK bắt đầu từ ngày công bố QĐ. Hãy đánh dấu xong bước công bố (Q5) trước." />;
   }
-  const cuoi = [c.buoc.T7?.xong ? c.buoc.T7.ngay : pt.kq.moc.E?.ngay, homNay.value].filter(Boolean).sort()[0] as NgayISO;
+  const cuoi = [c.buoc.T7?.xong ? c.buoc.T7.ngay : (pt.kq.moc.K?.ngay ?? pt.kq.moc.E?.ngay), homNay.value].filter(Boolean).sort()[0] as NgayISO;
   const cacNgay: NgayISO[] = [];
   for (let d = C.ngay; d <= cuoi; d = congNgayThuan(d, 1)) if (laNgayLamViec(lich.value, d)) cacNgay.push(d);
   const tai = cacNgay.filter((d) => laNgayTaiDN(c, pt.kq, lich.value, d));

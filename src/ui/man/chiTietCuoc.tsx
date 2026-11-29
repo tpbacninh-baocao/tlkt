@@ -54,7 +54,7 @@ export function ManChiTietCuoc({ id, tab }: { id: string; tab?: string }) {
 
   const an = caiDat.value.anDanh;
   const tt = pt.tiepTheo;
-  const hanGan = tt ? (tt.noiBo ? tt.hanMucTieu : tt.hanPhapLy) : undefined;
+  const hanGan = tt ? (tt.hanKeHoach ?? (tt.noiBo ? tt.hanMucTieu : tt.hanPhapLy)) : undefined;
   const thieuNhapLieu = viecConThieu(pt.checklist.filter((v) => !v.hangNgay)).length;
   const dem: Record<string, number | undefined> = { 'su-kien': c.suKien.length, 'nhap-he-thong': thieuNhapLieu };
   const tabHienTai = TABS.find((t) => t.ma === (tab ?? ''))?.ma ?? '';

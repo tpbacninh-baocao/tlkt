@@ -261,3 +261,9 @@ Giả định đã chọn: (1) “số ngày kiểm tra tại đơn vị” đ�
 
 ## Góp ý của người dùng sau khi dùng thử
 <!-- Người dùng ghi vào đây; chạy /sua-loi hoặc /tiep-tuc để Claude xử lý -->
+
+
+### Sửa 29/11 (lần 3): hiển thị hạn kết thúc
+- Khi đã nhập số ngày kiểm tra tại đơn vị, **ngày kết thúc dự kiến** (vd công bố 30/11, 5 ngày → 04/12) là mốc chính ở mọi nơi (tóm tắt, bản tin sáng, báo cáo tiến độ, Hôm nay, việc tiếp theo, nhật ký). Hạn theo luật (E = 21/12) chỉ ghi là "hạn tối đa theo luật".
+- Trạng thái/số ngày còn lại của bước kết thúc tính theo ngày dự kiến; hạn pháp lý vẫn giữ để cảnh báo trần.
+- Test mới trong tests/luongmoi.test.ts (585 test).

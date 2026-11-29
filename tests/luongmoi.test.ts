@@ -143,7 +143,7 @@ describe('Nhập liệu sau khi ban hành và điều chỉnh khấu trừ', () 
 });
 
 import { dungCuocCongBo, nhapCongBoRong, xemTruocCongBo, laBuocNoiBoDaQua, BUOC_THEO_DOI_GON } from '../src/core/vuViec';
-import { cacMucViecDangMo, phanTichCuoc } from '../src/core/tomTat';
+import { cacMucViecDangMo, phanTichCuoc, tomTatMotCuoc } from '../src/core/tomTat';
 
 describe('Form Công bố', () => {
   const nhap = { ...nhapCongBoRong('Nguyễn A'), mst: '0100000001', tenNNT: 'Công ty A', ngayQD: '2026-10-05', ngayCongBo: '2026-10-12', soNgayTaiDN: 10 as number | '' };
@@ -243,5 +243,33 @@ describe('Chuỗi hạn tính từ ngày kết thúc dự kiến (công bố 26/
     const c2 = cuoc({ P5: '2026-11-23', Q5: '2026-11-26', T7: '2026-11-30' }, { soNgayTaiDN: 5 });
     const k2 = tinhMoc(c2, { lich, homNay: '2026-11-30' });
     expect([timMoc(k2, 'B1')!.hanPhapLy, timMoc(k2, 'B4')!.hanPhapLy, timMoc(k2, 'X')!.hanPhapLy]).toEqual(['2026-12-07', '2026-12-10', '2026-12-16']);
+  });
+});
+
+describe('Hạn kết thúc: ngày dự kiến theo số ngày nhập là mốc chính, hạn luật là hạn tối đa', () => {
+  const homNay = '2026-11-30';
+  const c = dungCuocCongBo(
+    { ...nhapCongBoRong('A'), mst: '0100000001', tenNNT: 'Công ty A', ngayQD: '2026-11-23', ngayCongBo: '2026-11-30', soNgayTaiDN: 5 },
+    undefined,
+    { id: 'k5', ma: 'KT-2026-005', taoLuc: '2026-11-30T09:00' },
+  );
+  const d = { homNay, lich, caiDat: caiDatMacDinh(), cuoc: [c], viec: [], keHoach: [] };
+  const pt = phanTichCuoc(c, d);
+  it('công bố 30/11/2026, 5 ngày: dự kiến kết thúc 04/12, hạn tối đa theo luật 21/12', () => {
+    expect(pt.kq.moc.K?.ngay).toBe('2026-12-04');
+    expect(pt.kq.moc.E?.ngay).toBe('2026-12-21');
+  });
+  it('việc tiếp theo (kết thúc) tính theo ngày dự kiến 04/12, không phải 21/12', () => {
+    const t7 = pt.kq.danhSach.find((x) => x.ma === 'T7')!;
+    expect(t7.hanKeHoach).toBe('2026-12-04');
+    expect(t7.hanPhapLy).toBe('2026-12-21');
+    const mv = cacMucViecDangMo(d, [pt]).find((m) => m.khoa === 'cuoc:k5:T7');
+    expect(mv?.han).toBe('2026-12-04');
+  });
+  it('văn bản tóm tắt: nêu dự kiến 04/12 trước, 21/12 chỉ là hạn tối đa theo luật', () => {
+    const s = tomTatMotCuoc(c, d, pt);
+    expect(s).toContain('dự kiến kết thúc tại trụ sở 04/12/2026');
+    expect(s).toContain('hạn tối đa theo luật 21/12/2026');
+    expect(s).not.toContain('hạn kết thúc tại trụ sở 21/12');
   });
 });

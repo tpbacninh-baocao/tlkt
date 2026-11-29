@@ -123,7 +123,9 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
     const hanPhapLy = noiBo ? undefined : kq.han;
     let hanMucTieu = kq.han ? (noiBo ? kq.han : tinhHanMucTieu(lich, kq.han, dem)) : undefined;
     if (b.ma === 'T7' && kDuKien && !bt?.xong) hanMucTieu = kDuKien;
-    const hanSoSanh = noiBo ? kq.han : hanPhapLy;
+    // T7 đang chờ mà người dùng đã nhập số ngày: trạng thái, số ngày còn lại tính theo ngày kết thúc dự kiến (hạn pháp lý vẫn là hạn tối đa theo luật)
+    const duKienT7 = b.ma === 'T7' && kDuKien && !bt?.xong ? kDuKien : undefined;
+    const hanSoSanh = duKienT7 ?? (noiBo ? kq.han : hanPhapLy);
 
     let xong = !!bt?.xong;
     let ngayXong = xong ? bt?.ngay : undefined;
@@ -233,6 +235,7 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
       thieuMoc: kq.thieuMoc,
       quyDinh: quyDinhBuoc(b, bo),
       thoiHanChu: moTaHan(b.han, bo),
+      hanKeHoach: duKienT7,
     };
     const hanDeDem = hanSoSanh ?? hanMucTieu;
     if (!xong && hanDeDem && trangThai !== 'KHONG_AP_DUNG') m.nlvConLai = demNLV(lich, homNay, hanDeDem);
