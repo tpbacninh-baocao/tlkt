@@ -3,9 +3,9 @@
 > Claude Code đọc tệp này đầu mỗi phiên và cập nhật sau mỗi nhiệm vụ. Người dùng đọc tệp này để biết đã làm đến đâu.
 
 ## Trạng thái hiện tại
-- Nhiệm vụ đang làm: T44
-- Nhiệm vụ xong gần nhất: T42
-- `npm run check`: sạch (549 đạt / 549 tổng; 549 test + E2E luồng gọn đạt (kế hoạch → công bố → kết thúc → biên bản → báo cáo → ban hành → việc nhập hệ thống))
+- Nhiệm vụ đang làm: T45
+- Nhiệm vụ xong gần nhất: T44
+- `npm run check`: sạch (550 đạt / 550 tổng; xuatbang test cho cột mới; kiểm tra tải Excel trên Chromium)
 - Link app (GitHub Pages): https://tpbacninh-baocao.github.io/tlkt/ (hoạt động sau khi Pull Request #1 được merge vào `main`)
 
 ## Tổng kết bàn giao (phiên bản 1.0.0)
@@ -211,6 +211,10 @@
 - Đã làm: Giao diện gọn mặc định: thanh điều hướng 5 mục (Hôm nay · Cuộc · Kế hoạch · Báo cáo · Cài đặt); màn Kế hoạch (thêm tay, nhập Excel, nút Công bố); form Công bố (MST, tên, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị, xem trước mốc dự kiến); Hôm nay gọn (mốc, nhật ký iTNK chưa nhập kèm hạn 12:00, việc nhập TMS/TTR/iTNK, theo dõi); chi tiết cuộc gọn (tiến độ theo luồng, nhật ký, nhập hệ thống, kết quả/nộp tiền/điều chỉnh khấu trừ); cuộc gọn chỉ theo dõi các mốc chính; bật/tắt tính năng nâng cao ở Cài đặt → Giao diện; E2E luồng gọn
 - Test: 549 đạt / 549 tổng; 549 test + E2E luồng gọn đạt (kế hoạch → công bố → kết thúc → biên bản → báo cáo → ban hành → việc nhập hệ thống)
 - Giả định đã chọn: Cuộc tạo từ form Công bố chỉ theo dõi các bước kết thúc, biên bản, báo cáo, ban hành, giao QĐ, nộp tiền; bỏ việc nhập quyết định/phân công trước công bố. Vẫn xem được bản đầy đủ ở menu ⋯ của cuộc
+
+### 2026-11-23 – T44 Báo cáo & kết xuất gọn
+- Đã làm: Báo cáo mặc định là bảng theo dõi các cuộc (giai đoạn, ngày công bố, kết thúc dự kiến/thực tế, hạn lập biên bản/báo cáo/ban hành, nhật ký chưa nhập, còn phải nộp, mức SLA) có lọc theo giai đoạn; kết xuất Excel danh sách cuộc có thêm các cột mới; giao diện gọn chỉ còn Theo dõi, Bản tin sáng, Báo cáo tiến độ đoàn và 3 kết xuất Excel (danh sách cuộc, nhập liệu thiếu, thu nộp)
+- Test: 550 đạt / 550 tổng; xuatbang test cho cột mới; kiểm tra tải Excel trên Chromium
 
 ## Giả định đã chọn khi chưa có xác nhận (để người dùng xem lại)
 - T1 (20 ngày tại trụ sở) tính theo **ngày lịch**, đổi được trong Cài đặt.

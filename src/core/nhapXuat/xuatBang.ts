@@ -59,6 +59,8 @@ export const TEN_TEP_EXCEL: Record<string, string> = {
   VIEC_KHAC: 'viec-khac',
 };
 
+const hanBuoc = (pt: PhanTichCuoc, ma: string) => pt.kq.danhSach.find((m) => m.ma === ma)?.hanPhapLy;
+
 /** 1) Danh sách cuộc + mốc + SLA (hai trang tính: “Cuộc kiểm tra” và “Các mốc”). */
 export function bangDanhSachCuoc(d: DuLieuTomTat, pts: PhanTichCuoc[]): BangXuat[] {
   const an = anDanhHieuLuc(d);
@@ -67,7 +69,7 @@ export function bangDanhSachCuoc(d: DuLieuTomTat, pts: PhanTichCuoc[]): BangXuat
     cot: [
       { tieuDe: 'Mã cuộc', rong: 14 }, { tieuDe: 'MST', rong: 15 }, { tieuDe: 'Tên người nộp thuế', rong: 34 }, { tieuDe: 'Loại', rong: 7 },
       { tieuDe: 'Giai đoạn', rong: 18 }, { tieuDe: 'Trưởng đoàn', rong: 20 }, { tieuDe: 'Ngày QĐ kiểm tra', rong: 16 }, { tieuDe: 'Ngày công bố', rong: 14 },
-      { tieuDe: 'Ngày kết thúc tại DN', rong: 18 }, { tieuDe: 'Ngày có QĐ xử lý/KL', rong: 18 }, { tieuDe: 'Việc tiếp theo', rong: 44 }, { tieuDe: 'Hạn tiếp theo', rong: 14 },
+      { tieuDe: 'Ngày kết thúc tại DN', rong: 18 }, { tieuDe: 'Ngày có QĐ xử lý/KL', rong: 18 }, { tieuDe: 'Số ngày KT tại đơn vị', rong: 12, kieu: 'so' }, { tieuDe: 'Kết thúc dự kiến', rong: 16 }, { tieuDe: 'Hạn lập biên bản', rong: 16 }, { tieuDe: 'Hạn báo cáo kết quả', rong: 18 }, { tieuDe: 'Hạn ban hành KL/QĐ', rong: 18 }, { tieuDe: 'Nhật ký iTNK chưa nhập', rong: 14, kieu: 'so' }, { tieuDe: 'Còn phải nộp', rong: 16, kieu: 'so' }, { tieuDe: 'Việc tiếp theo', rong: 44 }, { tieuDe: 'Hạn tiếp theo', rong: 14 },
       { tieuDe: 'Mức SLA', rong: 22 }, { tieuDe: 'Số bước quá hạn', rong: 12, kieu: 'so' }, { tieuDe: 'Nhập liệu còn thiếu', rong: 14, kieu: 'so' },
     ],
     dong: [],
@@ -88,6 +90,8 @@ export function bangDanhSachCuoc(d: DuLieuTomTat, pts: PhanTichCuoc[]): BangXuat
     cuoc.dong.push([
       c.ma, an ? '' : c.mst, ten, c.loai, (TEN_GIAI_DOAN as Record<string, string>)[pt.giaiDoan] ?? pt.giaiDoan, c.truongDoan,
       xongNgay(pt, 'P5'), xongNgay(pt, 'Q5'), xongNgay(pt, 'T7'), xongNgay(pt, 'X'),
+      c.soNgayTaiDN ?? '', c.buoc.T7?.xong ? '' : ngay(pt.kq.moc.K?.ngay), ngay(hanBuoc(pt, 'B1')), ngay(hanBuoc(pt, 'B4')), ngay(hanBuoc(pt, 'X')),
+      pt.checklist.filter((v) => v.hangNgay && !v.xong).length, Math.max(0, c.ketQua.truyThu + c.ketQua.phat + c.ketQua.chamNop - c.nopTien.reduce((a, l) => a + l.soTien, 0)),
       t ? tenBuoc(t) : '', ngay(t ? (t.noiBo ? t.hanMucTieu : t.hanPhapLy) : undefined), TEN_MUC_SLA[slaCuoc(pt)], pt.soBuocQuaHan, viecConThieu(pt.checklist.filter((v) => !v.hangNgay)).length,
     ]);
     for (const m of pt.kq.danhSach) {

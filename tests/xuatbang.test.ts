@@ -36,6 +36,19 @@ describe('Bảng xuất Excel', () => {
     expect(bm.dong.length).toBeGreaterThan(5);
     expect(bm.dong.some((r) => r[1] === 'Q5' && r[7] === '12/10/2026')).toBe(true);
   });
+  it('Danh sách cuộc có cột số ngày kiểm tra, kết thúc dự kiến, hạn biên bản/báo cáo/ban hành, nhật ký chưa nhập, còn phải nộp', () => {
+    const gon = cuoc({ soNgayTaiDN: 5, gon: true }, { P5: '2026-11-23', Q5: '2026-11-26' });
+    const dg = dl([gon], '2026-11-29');
+    const [bc2] = bangDanhSachCuoc(dg, dg.cuoc.map((x) => phanTichCuoc(x, dg)));
+    const cot = (t: string) => bc2.cot.findIndex((x) => x.tieuDe === t);
+    const r = bc2.dong[0];
+    expect(r[cot('Số ngày KT tại đơn vị')]).toBe(5);
+    expect(r[cot('Kết thúc dự kiến')]).toBe('02/12/2026');
+    expect(r[cot('Hạn lập biên bản')]).toBe('09/12/2026');
+    expect(r[cot('Nhật ký iTNK chưa nhập')]).toBe(2);
+    expect(r[cot('Còn phải nộp')]).toBe(0);
+    kiemTraHinhDang(bc2);
+  });
   it('Ẩn danh: không lộ MST và tên', () => {
     const da = dl([c], '2026-11-26', true);
     const [bc] = bangDanhSachCuoc(da, da.cuoc.map((x) => phanTichCuoc(x, da)));
