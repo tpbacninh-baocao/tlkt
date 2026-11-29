@@ -218,5 +218,10 @@
 - [ ] Chế độ ẩn danh chỉ che hiển thị, dữ liệu vẫn lưu đầy đủ trên thiết bị (để tính hạn); nếu cần lưu rút gọn thật sự, báo để đổi.
 - [ ] Kế hoạch năm “bản đơn vị” (nhiều cán bộ): hiện gộp bằng nhập Excel/sao lưu, chưa gộp tự động.
 
+## Yêu cầu điều chỉnh 29/11/2026 (sau khi dùng thử bản 1.0.0)
+Người dùng thấy app có quá nhiều thông tin không dùng tới; mô tả lại mục đích: kế hoạch (năm/đột xuất, nhập tay hoặc danh sách) → khi công bố nhập MST, tên DN, ngày QĐ, ngày công bố, số ngày kiểm tra tại đơn vị → nhắc nhập công bố trên TMS/TTR/iTNK ngay trong ngày → 16h hằng ngày nhắc nhật ký iTNK (chậm nhất 12h trưa hôm sau) → ngày kết thúc thực tế nhập vào app (nhắc nhật ký + kết thúc trên iTNK) → các mốc lập biên bản, báo cáo, tờ trình, kết luận/QĐ xử lý theo quy trình → nhập TTR/TMS/iTNK → theo dõi nộp tiền, điều chỉnh số khấu trừ; có báo cáo/kết xuất; nhắc trên điện thoại và qua email; chạy được iOS và Android; thời hạn đúng quy trình.
+Quyết định của người dùng: nhắc khi đóng app và email thực hiện qua **Gmail/Google Lịch của chính người dùng** (không dùng máy chủ riêng).
+Giả định đã chọn: (1) “số ngày kiểm tra tại đơn vị” đếm **ngày làm việc**, ngày công bố là ngày thứ nhất, bỏ ngày nghỉ/ngày đoàn không xuống DN; (2) nếu số ngày nhập vượt hạn luật định (20/40 ngày) thì cảnh báo và lấy hạn luật định làm trần; (3) “12h trưa hôm sau” = 12:00 ngày làm việc kế tiếp; (4) hạn lập biên bản, báo cáo, QĐ/KL giữ đúng các quy tắc trong `rules/` (không đổi).
+
 ## Góp ý của người dùng sau khi dùng thử
 <!-- Người dùng ghi vào đây; chạy /sua-loi hoặc /tiep-tuc để Claude xử lý -->
