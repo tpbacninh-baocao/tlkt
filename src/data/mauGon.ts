@@ -52,21 +52,21 @@ export function taoDuLieuMauGon(homNay: NgayISO, lich: Lich, bayGio: NgayGio, ca
   c3.checklist = { TMS_CB: C3, TTR_CB: C3, ITNK_CB: C3, ITNK_KT: K3, TTR_NLV: K3, TTR_BB: cong(K3, 4), ITNK_BCKQ: cong(K3, 6) };
 
   // 4. Đã ban hành QĐ xử phạt: nhập kết quả, nộp một phần, có giảm khấu trừ cần theo dõi điều chỉnh
-  const K4 = lui(30);
-  const C4 = lui(37);
-  const X4 = lui(8);
+  const K4 = lui(12);
+  const C4 = lui(17);
+  const X4 = lui(1);
   const c4 = co('mau-g4', 4, '0100000004', 'Công ty TNHH Mẫu Bốn', { soNgayTaiDN: 5, soQD: '104/QĐ-CT' });
   dat(c4, 'P5', cong(C4, -3), '104/QĐ-CT');
   dat(c4, 'Q5', C4);
   dat(c4, 'T7', K4);
   dat(c4, 'B1', cong(K4, 3));
-  dat(c4, 'B4', cong(K4, 6));
+  dat(c4, 'B4', cong(K4, 5));
   dat(c4, 'X', X4, '88/QĐ-XPVPHC');
-  dat(c4, 'S1', cong(X4, 2));
+  dat(c4, 'S1', X4);
   nhatKyDen(c4, C4, K4);
   c4.ketQua = { coXuLy: true, loaiVanBanXL: 'QD_XU_PHAT', soQDXL: '88/QĐ-XPVPHC', truyThu: 120_000_000, phat: 24_000_000, chamNop: 3_000_000, giamKhauTru: 50_000_000, giamLo: 0, thuHoiHoan: 0, hanhViViPham: 'Khai sai số thuế phải nộp' };
-  c4.nopTien = [{ id: 'mau-g4-n1', ngay: cong(X4, 4), soTien: 60_000_000, daNhapTTR: false }];
-  c4.checklist = { TMS_CB: C4, TTR_CB: C4, ITNK_CB: C4, ITNK_KT: K4, TTR_NLV: K4, TTR_BB: cong(K4, 4), ITNK_BCKQ: cong(K4, 7), TTR_QDXL: X4 };
+  c4.nopTien = [{ id: 'mau-g4-n1', ngay: X4, soTien: 60_000_000, daNhapTTR: false }];
+  c4.checklist = { TMS_CB: C4, TTR_CB: C4, ITNK_CB: C4, ITNK_KT: K4, TTR_NLV: K4, TTR_BB: cong(K4, 4), ITNK_BCKQ: cong(K4, 6), TTR_QDXL: X4 };
 
   // 5–6. Đang chờ công bố trong kế hoạch
   const thang = homNay.slice(0, 7);
