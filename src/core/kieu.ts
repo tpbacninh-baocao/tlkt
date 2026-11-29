@@ -396,6 +396,7 @@ export interface GhiChu {
   /** Nhắc vào thời điểm này (tùy chọn) */
   nhacLuc?: NgayGio;
   luuTru?: boolean;
+  laDuLieuMau?: boolean;
   taoLuc: NgayGio;
   suaLuc: NgayGio;
 }
@@ -413,6 +414,7 @@ export interface ThoiQuen {
   /** Các ngày đã làm */
   ngayLam: NgayISO[];
   luuTru?: boolean;
+  laDuLieuMau?: boolean;
   taoLuc: NgayGio;
   suaLuc: NgayGio;
 }
@@ -427,6 +429,7 @@ export interface NgayQuanTrong {
   lapNam: boolean;
   /** Nhắc trước bao nhiêu ngày (vd [7, 1, 0]) */
   nhacTruoc: number[];
+  laDuLieuMau?: boolean;
   taoLuc: NgayGio;
   suaLuc: NgayGio;
 }

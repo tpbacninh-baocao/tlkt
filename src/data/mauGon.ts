@@ -1,8 +1,9 @@
 // Dữ liệu mẫu cho giao diện gọn: 4 cuộc đã công bố ở các giai đoạn khác nhau + 2 doanh nghiệp đang chờ công bố trong kế hoạch.
 // Ngày tính tương đối theo hôm nay. MST giả 0100000xxx. Mọi bản ghi có cờ laDuLieuMau.
 import type { CaiDat, CuocKiemTra, NgayGio, NgayISO } from '../core/kieu';
-import { congNLV, tachNgay, type Lich } from '../core/lich';
+import { congNgayThuan as congNgay, congNLV, tachNgay, type Lich } from '../core/lich';
 import { ngayKetThucDuKien, taoCuocRong } from '../core/vuViec';
+import { taoGhiChu, taoNgayQuanTrong, taoThoiQuen } from '../core/soTay';
 import type { DuLieuMau } from './mau';
 
 export function taoDuLieuMauGon(homNay: NgayISO, lich: Lich, bayGio: NgayGio, caiDat?: Pick<CaiDat, 'canBo'>): DuLieuMau {
@@ -74,5 +75,19 @@ export function taoDuLieuMauGon(homNay: NgayISO, lich: Lich, bayGio: NgayGio, ca
   const c6 = co('mau-g6', 6, '0100000006', 'Công ty CP Mẫu Sáu (đột xuất)', { loai: 'CĐ' });
 
   void ngayKetThucDuKien;
-  return { keHoach: [], cuoc: [c1, c2, c3, c4, c5, c6], viec: [], khoiThoiGian: [] };
+  // Sổ tay trợ lý mẫu
+  const gc1 = { ...taoGhiChu({ id: 'mau-gc1', bayGio, tieuDe: 'Chuẩn bị họp giao ban', noiDung: 'Mang theo báo cáo tiến độ các cuộc đang kiểm tra.', mau: 'vang' }), ghim: true, laDuLieuMau: true, muc: [{ id: 'm1', chu: 'In báo cáo tiến độ', xong: true }, { id: 'm2', chu: 'Kiểm tra máy chiếu', xong: false }, { id: 'm3', chu: 'Gửi lịch cho đoàn', xong: false }] };
+  const gc2 = { ...taoGhiChu({ id: 'mau-gc2', bayGio, tieuDe: 'Mua quà sinh nhật mẹ', noiDung: 'Hoa và hộp bánh.', mau: 'hong' }), laDuLieuMau: true, nhacLuc: `${cong(homNay, 2)}T17:30` };
+  const gc3 = { ...taoGhiChu({ id: 'mau-gc3', bayGio, tieuDe: 'Ý tưởng cải tiến mẫu biên bản', noiDung: 'Thêm bảng tổng hợp số liệu ở trang cuối.', mau: 'xanh' }), laDuLieuMau: true };
+  const tq = (id: string, ten: string, bt: string, gio: string | undefined, soNgay: number, thu: number[] = []) => {
+    const t = { ...taoThoiQuen({ id, bayGio, ten, bieuTuong: bt, gioNhac: gio, thu }), laDuLieuMau: true, batDau: congNgay(homNay, -20) };
+    t.ngayLam = Array.from({ length: soNgay }, (_, i) => congNgay(homNay, -(i + 1)));
+    return t;
+  };
+  const nq1 = { ...taoNgayQuanTrong({ id: 'mau-nq1', bayGio, ten: 'Sinh nhật con', ngay: `${nam - 12}-${congNgay(homNay, 9).slice(5)}`, lapNam: true, bieuTuong: '🎂', nhacTruoc: [7, 1, 0] }), laDuLieuMau: true };
+  const nq2 = { ...taoNgayQuanTrong({ id: 'mau-nq2', bayGio, ten: 'Hạn nộp báo cáo quý', ngay: congNgay(homNay, 3), bieuTuong: '📝', nhacTruoc: [1, 0] }), laDuLieuMau: true };
+  return {
+    keHoach: [], cuoc: [c1, c2, c3, c4, c5, c6], viec: [], khoiThoiGian: [],
+    soTay: [gc1, gc2, gc3, tq('mau-tq1', 'Uống đủ nước', '💧', '10:00', 4), tq('mau-tq2', 'Đi bộ 30 phút', '🚶', '18:00', 2, [1, 2, 3, 4, 5]), tq('mau-tq3', 'Đọc sách 15 phút', '📖', undefined, 0), nq1, nq2],
+  };
 }

@@ -20,6 +20,7 @@ import { moFormCuoc } from './themCuoc';
 import { moNhapKeHoach } from './nhapExcel';
 import { themDuLieuMau } from '../../data/mau';
 import { tickViec } from '../hanhDongCuoc';
+import { DaiTuan, GhiNhanhVaThoiQuen, HeroHomNay, ThongKe } from './heroHomNay';
 
 function loiChao(gio: number): string {
   if (gio < 11) return 'Chào buổi sáng';
@@ -96,6 +97,9 @@ export function ManHomNay() {
 
   return (
     <div>
+      {g ? (
+        <HeroHomNay d={{ th, quaHan: dsQuaHan.length, homNay: dsHomNay.length, sapDen: dsBaNLV.length, nhatKyCho: nhatKyCho.length, nhapHeThong: nhapHeThong.reduce((t, x) => t + x.ds.length, 0) }} />
+      ) : (
       <header style={{ marginBottom: 12 }}>
         <h2>
           {loiChao(gio)}
@@ -106,6 +110,7 @@ export function ManHomNay() {
           {!lv && ` · ${tenNgayNghi(lich.value, homNay.value) ?? tenThu(homNay.value)} – không phải ngày làm việc`}
         </p>
       </header>
+      )}
 
       {chuaNghi.map((n) => (
         <div key={n} class="the canh-bao" role="alert">
@@ -128,12 +133,9 @@ export function ManHomNay() {
 
       <BannerGoogle />
       {theGoiY}
-      {g && (
-        <p class="the" aria-label="Tóm tắt" style={{ padding: 12 }}>
-          {tatCaKhong ? 'Không có việc gấp.' : `Cần làm: ${nhatKyCho.length} nhật ký iTNK · ${nhapHeThong.reduce((t, x) => t + x.ds.length, 0)} việc nhập hệ thống/theo dõi · ${dsQuaHan.length + dsHomNay.length} mốc đến hạn hoặc quá hạn.`}
-          {th.taiDN.length > 0 && <span style={{ display: 'block' }}>Đang kiểm tra tại đơn vị: {th.taiDN.map((t) => `${t.nhanCuoc}${t.ngayThu ? ` (ngày ${t.ngayThu.n}/${t.ngayThu.tong})` : ''}`).join(', ')}</span>}
-        </p>
-      )}
+      {g && !chuaCoCuoc && <ThongKe d={{ th, quaHan: dsQuaHan.length, homNay: dsHomNay.length, sapDen: dsBaNLV.length, nhatKyCho: nhatKyCho.length, nhapHeThong: nhapHeThong.reduce((t, x) => t + x.ds.length, 0) }} />}
+      {g && <DaiTuan th={th} />}
+      {g && <GhiNhanhVaThoiQuen />}
       {!g && <section class="the" aria-label="Tóm tắt">
         <h3>Tóm tắt</h3>
         {dongTomTat.length ? dongTomTat.map((d) => <p key={d} style={{ margin: '4px 0' }}>{d}</p>) : <p style={{ margin: 0 }}>Hôm nay chưa có việc đến hạn.</p>}

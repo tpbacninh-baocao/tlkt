@@ -267,3 +267,13 @@ Giả định đã chọn: (1) “số ngày kiểm tra tại đơn vị” đ�
 - Khi đã nhập số ngày kiểm tra tại đơn vị, **ngày kết thúc dự kiến** (vd công bố 30/11, 5 ngày → 04/12) là mốc chính ở mọi nơi (tóm tắt, bản tin sáng, báo cáo tiến độ, Hôm nay, việc tiếp theo, nhật ký). Hạn theo luật (E = 21/12) chỉ ghi là "hạn tối đa theo luật".
 - Trạng thái/số ngày còn lại của bước kết thúc tính theo ngày dự kiến; hạn pháp lý vẫn giữ để cảnh báo trần.
 - Test mới trong tests/luongmoi.test.ts (585 test).
+
+
+### Đợt 30/11/2026 (T49–T53): bỏ hạn luật khỏi giao diện, giao diện mới, Sổ tay trợ lý
+- **T49:** khi đã nhập số ngày kiểm tra tại đơn vị, giao diện/văn bản/báo cáo không còn nêu “hạn tối đa theo luật (E)”; mọi mốc tính từ ngày công bố + số ngày. Hạn luật chỉ còn trong lõi (cảnh báo khi số ngày vượt). Hàm dùng chung `hanHienThi`.
+- **T50:** thiết kế lại (tokens + `moi.css`): chữ to, thẻ bo tròn, thanh điều hướng nổi có biểu tượng nét (SVG), Hôm nay có vòng tiến độ + dải tuần + ghi nhanh + thói quen, chi tiết cuộc dạng “hành trình” có dải ngày tại đơn vị, lịch tháng tô ngày kiểm tra tại đơn vị, hiệu ứng nhẹ (tắt khi bật giảm chuyển động).
+- **T51:** màn **Sổ tay** (`#so-tay`): ghi chú, việc, thói quen (chuỗi ngày), ngày quan trọng (đếm ngược), tập trung 25 phút. Kho IndexedDB nâng lên schema 2 (kho `soTay`), có trong sao lưu/khôi phục/mã hóa. Dữ liệu mẫu có sổ tay.
+- **T52:** rung + biểu ngữ động khi có nhắc, số trên biểu tượng app (Badging API); nhắc từ Sổ tay vào luồng nhắc chung nên cũng lên Google Lịch. Việc cá nhân luôn được nhắc kể cả giao diện gọn.
+- **T53:** test lõi Sổ tay, nhắc, sao lưu; e2e `e2e/so-tay.cjs`; axe 0 lỗi.
+- **Giả định đã chọn:** thông báo đẩy khi app đóng không làm được nếu không có máy chủ (trái nguyên tắc không gửi dữ liệu ra mạng) → dùng Google Lịch. Ngày quan trọng lặp năm theo dương lịch (chưa hỗ trợ âm lịch).
+- **Cần người dùng xác nhận:** (1) ngưỡng/cảnh báo khi số ngày nhập vượt thời hạn luật vẫn giữ (chỉ hiện khi vượt); (2) có cần lịch âm cho ngày quan trọng (giỗ, Tết) không.

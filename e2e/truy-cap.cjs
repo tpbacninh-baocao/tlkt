@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const GOC = process.argv[2] || 'http://localhost:4173/';
 const AXE = fs.readFileSync(path.join(__dirname, '..', 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
-const MAN = ['#hom-nay', '#cuoc', '#ke-hoach', '#bao-cao', '#cai-dat/ho-so', '#cai-dat/nhac-viec', '#cai-dat/bao-mat', '#cai-dat/giao-dien', '#cai-dat/sao-luu', '#can-cu', '#tinh-huong', '#thung-rac', '#gioi-thieu', '#kiem-thu'];
+const MAN = ['#hom-nay', '#cuoc', '#ke-hoach', '#so-tay', '#so-tay/thoi-quen', '#so-tay/ngay-qt', '#so-tay/tap-trung', '#lich', '#bao-cao', '#cai-dat/ho-so', '#cai-dat/nhac-viec', '#cai-dat/bao-mat', '#cai-dat/giao-dien', '#cai-dat/sao-luu', '#can-cu', '#tinh-huong', '#thung-rac', '#gioi-thieu', '#kiem-thu'];
 const MAN_DAY_DU = ['#lich', '#viec', '#ke-hoach-ngay', '#ke-hoach-nam', '#nhap-lieu', '#cai-dat/quy-tac'];
 const loi = [];
 const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) loi.push(mo); };

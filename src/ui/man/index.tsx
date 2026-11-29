@@ -6,6 +6,7 @@ import { ManChiTietCuoc } from './chiTietCuoc';
 import { ManNhapLieu } from './nhapLieu';
 import { ManLich } from './lich';
 import { ManViec } from './viec';
+import { ManSoTay } from './soTay';
 import { ManKeHoachNgay } from './keHoachNgay';
 import { ManKeHoachNam } from './keHoachNam';
 import { ManKeHoachGon } from './keHoachGon';
@@ -32,6 +33,8 @@ export function ManHienTai() {
       return <ManLich />;
     case 'viec':
       return <ManViec />;
+    case 'so-tay':
+      return <ManSoTay muc={r.muc} />;
     case 'ke-hoach':
       return <ManKeHoachGon />;
     case 'ke-hoach-ngay':

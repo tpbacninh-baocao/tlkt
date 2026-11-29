@@ -14,7 +14,8 @@
     "e2e": "node e2e/luong-chinh.cjs",
     "chup-anh": "node e2e/chup-anh.cjs",
     "truy-cap": "node e2e/truy-cap.cjs",
-    "e2e-gon": "node e2e/luong-gon.cjs"
+    "e2e-gon": "node e2e/luong-gon.cjs",
+    "e2e-so-tay": "node e2e/so-tay.cjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",

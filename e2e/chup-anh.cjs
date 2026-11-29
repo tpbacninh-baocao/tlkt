@@ -12,6 +12,11 @@ for (const f of fs.readdirSync(RA)) if (f.endsWith('.png')) fs.unlinkSync(path.j
 const MAN_GON = [
   ['01-hom-nay', '#hom-nay'],
   ['02-cuoc', '#cuoc'],
+  ['02a-so-tay-ghi-chu', '#so-tay'],
+  ['02b-so-tay-thoi-quen', '#so-tay/thoi-quen'],
+  ['02c-so-tay-ngay-quan-trong', '#so-tay/ngay-qt'],
+  ['02d-so-tay-tap-trung', '#so-tay/tap-trung'],
+  ['02e-lich', '#lich'],
   ['03-ke-hoach', '#ke-hoach'],
   ['04-bao-cao-theo-doi', '#bao-cao'],
   ['05-cai-dat-ho-so', '#cai-dat/ho-so'],

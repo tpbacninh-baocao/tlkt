@@ -89,7 +89,7 @@ B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng
 
 ## Phase 7 – Yêu cầu 30/11/2026 (bỏ hạn luật khỏi giao diện, giao diện hiện đại, trợ lý cá nhân)
 - [x] **T49 Chỉ hiển thị mốc tính từ ngày công bố + số ngày tại đơn vị**: bỏ mọi chỗ ghi “hạn tối đa theo luật / hạn E” khi đã nhập số ngày; hạn luật chỉ giữ trong lõi để cảnh báo khi số ngày vượt.
-- [ ] **T50 Giao diện mới**: chữ to, thanh điều hướng nổi, màn Hôm nay trực quan (vòng tiến độ, dải tuần, thẻ theo màu), chi tiết cuộc dạng hành trình, lịch tháng, hiệu ứng động (tôn trọng giảm chuyển động).
-- [ ] **T51 Sổ tay trợ lý**: ghi chú nhanh (ghim, màu, danh sách việc con), việc cần làm có nhắc giờ, thói quen hằng ngày (chuỗi ngày), ngày quan trọng (đếm ngược), tập trung 25 phút.
-- [ ] **T52 Thông báo**: biểu ngữ nhắc động trong app, rung/âm, số trên biểu tượng app, nhắc cá nhân lên Google Lịch; nói rõ giới hạn thông báo đẩy khi app đóng.
-- [ ] **T53 Kiểm thử, ảnh chụp, tài liệu** cho các thay đổi trên.
+- [x] **T50 Giao diện mới**: chữ to, thanh điều hướng nổi, màn Hôm nay trực quan (vòng tiến độ, dải tuần, thẻ theo màu), chi tiết cuộc dạng hành trình, lịch tháng, hiệu ứng động (tôn trọng giảm chuyển động).
+- [x] **T51 Sổ tay trợ lý**: ghi chú nhanh (ghim, màu, danh sách việc con), việc cần làm có nhắc giờ, thói quen hằng ngày (chuỗi ngày), ngày quan trọng (đếm ngược), tập trung 25 phút.
+- [x] **T52 Thông báo**: biểu ngữ nhắc động trong app, rung/âm, số trên biểu tượng app, nhắc cá nhân lên Google Lịch; nói rõ giới hạn thông báo đẩy khi app đóng.
+- [x] **T53 Kiểm thử, ảnh chụp, tài liệu** cho các thay đổi trên.

@@ -136,6 +136,7 @@ export type Route =
   | { man: 'cuoc-chi-tiet'; id: string; tab?: string }
   | { man: 'lich' }
   | { man: 'viec' }
+  | { man: 'so-tay'; muc?: string }
   | { man: 'ke-hoach' }
   | { man: 'ke-hoach-ngay' }
   | { man: 'ke-hoach-nam' }
@@ -169,6 +170,8 @@ export function docRoute(hash: string): Route {
       return { man: phan };
     case 'cai-dat':
       return { man: 'cai-dat', muc: con[0] };
+    case 'so-tay':
+      return { man: 'so-tay', muc: con[0] };
     default:
       return { man: 'hom-nay' };
   }
