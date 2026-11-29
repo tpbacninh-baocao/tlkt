@@ -23,6 +23,8 @@ export interface MucViec {
   nlvConLai?: number;
   diem: number;
   canCu?: string;
+  /** Quy định thời hạn bằng chữ (chỉ bước của cuộc), ví dụ “5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị” */
+  quyDinh?: string;
   maBuoc?: string;
   /** Khóa việc nhập liệu (cuoc.checklist) */
   checklistKhoa?: string;
@@ -75,6 +77,7 @@ function mucTuMoc(p: PhanTichCuoc, m: MocTinh, d: DuLieuTomTat): MucViec {
     nlvConLai: m.nlvConLai,
     diem: diemUuTienMoc(m, c, d.lich, d.homNay),
     canCu: m.canCu,
+    quyDinh: m.thoiHanChu && m.thoiHanChu.length <= 90 ? m.thoiHanChu : undefined,
     maBuoc: m.ma,
     lienKet: `#cuoc-${c.id}`,
     quaHanChuaGiaiTrinh: m.quaHanChuaGiaiTrinh,

@@ -141,6 +141,7 @@ export type Route =
   | { man: 'bao-cao' }
   | { man: 'cai-dat'; muc?: string }
   | { man: 'can-cu' }
+  | { man: 'tinh-huong' }
   | { man: 'thung-rac' }
   | { man: 'gioi-thieu' }
   | { man: 'kiem-thu' };
@@ -159,6 +160,7 @@ export function docRoute(hash: string): Route {
     case 'nhap-lieu':
     case 'bao-cao':
     case 'can-cu':
+    case 'tinh-huong':
     case 'thung-rac':
     case 'gioi-thieu':
     case 'kiem-thu':

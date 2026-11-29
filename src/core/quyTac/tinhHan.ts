@@ -77,6 +77,14 @@ export function tinhE(dacTa: HanDacTa, C: NgayISO, nc: Pick<NguCanhHan, 'lich' |
     const donVi = dacTa.giaHan?.donVi ?? dacTa.donVi ?? 'N';
     g = donVi === 'NLV' ? congNLV(nc.lich, g, soNgay) : congNgayThuan(g, soNgay);
   }
+  // Đ17.2.b: cần thu thập, trao đổi thông tin với cơ quan thuế nước ngoài → hạn kết thúc kéo dài theo ngày người dùng nhập (tối đa 02 năm kể từ ngày công bố)
+  const nn = nc.suKien.filter((s) => s.loai === 'KEO_DAI_NUOC_NGOAI' && typeof s.denNgay === 'string').sort((a, b) => (a.taoLuc < b.taoLuc ? 1 : -1))[0];
+  if (nn) {
+    const toiDa = congThang(nc.lich, C, 24);
+    const den = nn.denNgay as NgayISO;
+    const dich = den > toiDa ? toiDa : den;
+    if (dich > g) g = dich;
+  }
   return lui(nc.lich, g);
 }
 

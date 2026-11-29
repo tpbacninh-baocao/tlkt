@@ -2,9 +2,12 @@
 import type { BoQuyTac, BuocQuyTac, CuocKiemTra, MocTinh, NgayISO, TrangThaiMoc } from '../kieu';
 import { demNLV, laNgayISO, type Lich } from '../lich';
 import { ngayKetThucDuKien } from './taiDN';
+import { coGDLKHieuLuc } from './khoiTao';
 import {
   chonBoQuyTac,
   chonCheDoX,
+  quyDinhBuoc,
+  moTaHan,
   tinhHan,
   tinhHanMucTieu,
   type BangMoc,
@@ -66,7 +69,7 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
   const bo = nc.bo ?? chonBoQuyTac(d0Thuc, homNay, cuoc.boQuyTacGhiDe, nc.va);
   const cheDoX = chonCheDoX(cuoc.suKien, cuoc.ketQua.coXuLy);
   const baiBo = cuoc.suKien.some((s) => s.loai === 'BAI_BO');
-  const ctx: NguCanhHan = { lich, bo, coGDLK: cuoc.coGDLK, suKien: cuoc.suKien, cheDoX };
+  const ctx: NguCanhHan = { lich, bo, coGDLK: coGDLKHieuLuc(cuoc), suKien: cuoc.suKien, cheDoX };
 
   const moc: BangMoc = {};
   const phatHien = ngayToiPham(cuoc);
@@ -84,6 +87,11 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
         moc[b.moc] = { ngay: thuc, duKien: false };
       } else {
         let ngay = kq.han;
+        if (b.moc === 'K' && cuoc.soNgayTaiDN && moc.C && !moc.C.duKien) {
+          // K dự kiến = ngày làm việc thứ N tại đơn vị kể từ ngày công bố, không vượt hạn luật định E
+          const n = ngayKetThucDuKien(cuoc, lich, moc.C.ngay);
+          if (n) ngay = moc.E && n > moc.E.ngay ? moc.E.ngay : n;
+        }
         if (b.moc === 'C') {
           // Ngày công bố dự kiến: hoãn > ngày người dùng nhập > hạn của bước Q5
           const hoan = cuoc.suKien.some((s) => s.loai === 'HOAN' && typeof s.denNgay === 'string');
@@ -100,15 +108,8 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
     }
   }
 
-  // Ngày kết thúc dự kiến theo số ngày kiểm tra tại đơn vị người dùng nhập (không vượt hạn luật định E).
-  let kDuKien: NgayISO | undefined;
-  if (!ngayThucTe(cuoc, 'T7') && moc.C && !moc.C.duKien) {
-    const n = ngayKetThucDuKien(cuoc, lich, moc.C.ngay);
-    if (n) {
-      kDuKien = moc.E && n > moc.E.ngay ? moc.E.ngay : n;
-      moc.K = { ngay: kDuKien, duKien: true };
-    }
-  }
+  // Ngày kết thúc dự kiến theo số ngày kiểm tra tại đơn vị người dùng nhập (đã áp ngay ở Lượt 1 để các mốc B, R, X… tính từ đúng K).
+  const kDuKien: NgayISO | undefined = !ngayThucTe(cuoc, 'T7') && cuoc.soNgayTaiDN && moc.K?.duKien ? moc.K.ngay : undefined;
 
   // Lượt 2: tính lại hạn từng bước với bảng mốc đầy đủ (B5 cần X, Q2 cần C…).
   const danhSach: MocTinh[] = [];
@@ -230,6 +231,8 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
       dieuKien: dieuKien || undefined,
       ghiChu,
       thieuMoc: kq.thieuMoc,
+      quyDinh: quyDinhBuoc(b, bo),
+      thoiHanChu: moTaHan(b.han, bo),
     };
     const hanDeDem = hanSoSanh ?? hanMucTieu;
     if (!xong && hanDeDem && trangThai !== 'KHONG_AP_DUNG') m.nlvConLai = demNLV(lich, homNay, hanDeDem);

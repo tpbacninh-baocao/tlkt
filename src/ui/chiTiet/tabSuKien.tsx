@@ -8,7 +8,7 @@ import { TrangThaiRong } from '../thanhPhan';
 import { FORM_SU_KIEN, THU_TU_SU_KIEN, moFormSuKien } from './formSuKien';
 
 const BIEU_TUONG: Record<string, string> = {
-  HOAN: '⏸', TAM_DUNG: '⏯', GIA_HAN: '⏩', DIEU_CHINH: '✏️', BAI_BO: '🚫', GIAI_TRINH: '🗣', PHUC_TAP: '🧩', TOI_PHAM: '⚖️', KHONG_NHAN_QD: '✋', TAM_GIU_TL: '📦', PHU_LUC_BB: '📎',
+  HOAN: '⏸', TAM_DUNG: '⏯', GIA_HAN: '⏩', DIEU_CHINH: '✏️', BAI_BO: '🚫', GIAI_TRINH: '🗣', PHUC_TAP: '🧩', TOI_PHAM: '⚖️', KHONG_NHAN_QD: '✋', TAM_GIU_TL: '📦', PHU_LUC_BB: '📎', KEO_DAI_NUOC_NGOAI: '🌐',
 };
 
 export function TabSuKien({ pt }: { pt: PhanTichCuoc }) {

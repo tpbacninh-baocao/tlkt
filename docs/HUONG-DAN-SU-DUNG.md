@@ -23,6 +23,8 @@ App nhắc việc cho cán bộ kiểm tra tại trụ sở doanh nghiệp: từ
    - **iTNK:** xác nhận **hoàn thành cuộc**.
 7. **Nộp tiền:** nhập số đã nộp ở “Kết quả, số tiền nộp” trong cuộc (nhắc nhập số nộp trên TTR); chưa nộp đủ thì app nhắc đôn đốc hằng tuần. Nếu quyết định có **giảm số khấu trừ/giảm lỗ**, app tạo 2 việc theo dõi: **yêu cầu doanh nghiệp điều chỉnh** → **xác nhận doanh nghiệp đã điều chỉnh**.
 
+**Quy định ghi ngay cạnh mốc.** Mỗi mốc ghi rõ thời hạn và điều khoản, ví dụ *Lập biên bản kiểm tra – 5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị (Đ17.3.c, g QĐ 1161)*. Bấm “Chi tiết quy định” để xem trích dẫn đầy đủ. Muốn tra một tình huống (hoãn, tạm dừng, gia hạn, không ký biên bản, giải trình, X1–X4, hộ kinh doanh, kiểm tra điện tử…): **Cài đặt → Sao lưu & dữ liệu → Quy định & tình huống (QĐ 1161)** hoặc menu ⋯ của cuộc. Đối chiếu từng điều khoản với app: `docs/DOI-CHIEU-QD1161.md`.
+
 ## 4. Báo cáo và xuất danh sách
 Mục **Báo cáo**: bảng **Theo dõi các cuộc** (giai đoạn, ngày công bố, kết thúc dự kiến/thực tế, hạn biên bản/báo cáo/ban hành, nhật ký chưa nhập, còn phải nộp), **Bản tin sáng**, **Báo cáo tiến độ đoàn** (sao chép dán Zalo/email). Nút **Xuất Excel**: danh sách cuộc, nhập liệu còn thiếu, theo dõi thu nộp.
 

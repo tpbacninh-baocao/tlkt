@@ -1,0 +1,408 @@
+{
+  "$schema_note": "Các tình huống và thời hạn trong Quy trình kiểm tra thuế ban hành kèm QĐ 1161/QĐ-CT ngày 14/8/2026, tổng hợp từ văn bản gốc để hiển thị trong app (màn Quy định & tình huống). Chỉ chứa nội dung quy định; không dùng để tính hạn (hạn tính từ rules/quy-tac-*.json).",
+  "nhom": [
+    {
+      "nhom": "1. Trước khi công bố quyết định",
+      "muc": [
+        {
+          "id": "QD-GUI",
+          "tinhHuong": "Đã ban hành quyết định kiểm tra",
+          "xuLy": "Gửi quyết định kiểm tra cho người nộp thuế. Nếu cơ quan thuế/bộ phận khác thực hiện kiểm tra thì gửi thêm 01 bản cho cơ quan thuế/bộ phận trực tiếp quản lý.",
+          "canCu": "Đ16.2 QĐ 1161",
+          "thoiHan": "Chậm nhất 3 ngày làm việc kể từ ngày ban hành quyết định",
+          "bieuMau": [
+            "06/KTT"
+          ],
+          "trongApp": "Bước Q1 (bản đầy đủ)"
+        },
+        {
+          "id": "PHAN-CONG",
+          "tinhHuong": "Chuẩn bị công bố",
+          "xuLy": "Trưởng đoàn phân công thành viên thực hiện từng phần việc theo nội dung quyết định.",
+          "canCu": "Đ16.3 QĐ 1161",
+          "thoiHan": "Trước khi công bố quyết định",
+          "bieuMau": [
+            "09/QTKT-TC"
+          ],
+          "trongApp": "Bước Q3 (bản đầy đủ)"
+        },
+        {
+          "id": "CONG-BO",
+          "tinhHuong": "Công bố quyết định kiểm tra",
+          "xuLy": "Trưởng đoàn công bố, giải thích nội dung quyết định; lập biên bản công bố quyết định. Việc kiểm tra phải được tiến hành đúng hạn, trừ khi bãi bỏ hoặc hoãn.",
+          "canCu": "Đ17.1 QĐ 1161",
+          "thoiHan": "Chậm nhất 10 ngày làm việc kể từ ngày ban hành quyết định",
+          "bieuMau": [
+            "08/KTT"
+          ],
+          "trongApp": "Form Công bố; ngay trong ngày nhắc nhập TMS, TTR, iTNK"
+        },
+        {
+          "id": "HOAN",
+          "tinhHuong": "Người nộp thuế có văn bản đề nghị hoãn (lý do chính đáng), hoặc cơ quan thuế bất khả kháng/đoàn phải làm nhiệm vụ quan trọng, cấp thiết",
+          "xuLy": "Cơ quan thuế thông báo hoãn thời gian tiến hành kiểm tra cho người nộp thuế trước khi công bố quyết định; văn bản nêu rõ lý do và thời gian hoãn.",
+          "canCu": "Đ16.4.b QĐ 1161",
+          "thoiHan": "Hạn công bố = ngày hết hoãn",
+          "bieuMau": [
+            "10/KTT"
+          ],
+          "trongApp": "Sự kiện “Hoãn” (bản đầy đủ → Sự kiện)"
+        },
+        {
+          "id": "BAI-BO",
+          "tinhHuong": "Có căn cứ bãi bỏ quyết định kiểm tra",
+          "xuLy": "Trưởng đoàn báo cáo Lãnh đạo bộ phận trình Thủ trưởng ban hành quyết định bãi bỏ; hồ sơ gồm tờ trình nêu lý do, dự thảo quyết định bãi bỏ, tài liệu kèm theo.",
+          "canCu": "Đ16.4.a QĐ 1161 (các trường hợp theo điểm c khoản 7 Điều 88 Thông tư 89/2026/TT-BTC)",
+          "bieuMau": [
+            "09/KTT"
+          ],
+          "trongApp": "Sự kiện “Bãi bỏ”: đóng cuộc, giữ lịch sử"
+        },
+        {
+          "id": "KHONG-NHAN",
+          "tinhHuong": "Người nộp thuế không nhận quyết định, không ký biên bản công bố hoặc cố tình trốn tránh",
+          "xuLy": "Lập biên bản vi phạm hành chính và xử phạt theo Điều 15 NĐ 125/2020 (sửa đổi bởi NĐ 310/2025); báo cáo người ban hành quyết định kiểm tra. Nếu vẫn không chấp hành: xem xét cưỡng chế, ấn định thuế (Điều 36, 37 NĐ 252/2026). Biên bản không có người vi phạm ký thì có chữ ký Trưởng đoàn + đại diện chính quyền cấp xã hoặc ít nhất 01 người chứng kiến.",
+          "canCu": "Đ16.5; Đ17.1 QĐ 1161",
+          "trongApp": "Sự kiện “NNT không chấp hành” (ghi nhận)"
+        }
+      ]
+    },
+    {
+      "nhom": "2. Trong khi kiểm tra tại đơn vị",
+      "muc": [
+        {
+          "id": "THOI-HAN",
+          "tinhHuong": "Thời hạn kiểm tra tại trụ sở người nộp thuế",
+          "xuLy": "Không quá 20 ngày kể từ ngày công bố quyết định; người nộp thuế có giao dịch liên kết không quá 40 ngày. Hộ, cá nhân kinh doanh: không quá 20 ngày. Thời gian tạm dừng không tính vào thời hạn.",
+          "canCu": "Đ17.2.b (tổ chức); Đ27 (hộ, cá nhân kinh doanh) QĐ 1161",
+          "thoiHan": "20 ngày (tổ chức), 40 ngày (có giao dịch liên kết), 20 ngày (hộ, cá nhân kinh doanh)",
+          "trongApp": "Hạn luật định (E) ở form Công bố; số ngày dự kiến do bạn nhập, không vượt hạn luật định"
+        },
+        {
+          "id": "GIA-HAN",
+          "tinhHuong": "Cần gia hạn (phạm vi lớn, nội dung phức tạp, cần xử lý vướng mắc có khả năng khiếu nại)",
+          "xuLy": "Trưởng đoàn báo cáo Lãnh đạo phụ trách để trình người ban hành quyết định kiểm tra ban hành quyết định gia hạn. Gia hạn không quá 01 lần.",
+          "canCu": "Đ17.2.g QĐ 1161",
+          "thoiHan": "Báo cáo chậm nhất 3 ngày làm việc trước khi kết thúc thời gian kiểm tra; gia hạn không quá 20 ngày (40 ngày nếu có giao dịch liên kết)",
+          "bieuMau": [
+            "07/KTT"
+          ],
+          "trongApp": "Sự kiện “Gia hạn”: kiểm tra điều kiện, đổi hạn kết thúc"
+        },
+        {
+          "id": "TAM-DUNG",
+          "tinhHuong": "Lý do bất khả kháng ảnh hưởng tiến độ; đoàn phải làm nhiệm vụ quan trọng, cấp thiết theo yêu cầu của Thủ trưởng; hoặc người nộp thuế đề nghị tạm dừng có lý do chính đáng",
+          "xuLy": "Trưởng đoàn báo cáo người ban hành quyết định kiểm tra ban hành thông báo tạm dừng kiểm tra.",
+          "canCu": "Đ16.4.c; Đ17.2.b QĐ 1161",
+          "thoiHan": "Thời gian tạm dừng không tính vào thời hạn kiểm tra",
+          "bieuMau": [
+            "10/QTKT-TC"
+          ],
+          "trongApp": "Sự kiện “Tạm dừng”: hạn kết thúc cộng thêm số ngày tạm dừng, ngày tạm dừng không tính là ngày kiểm tra"
+        },
+        {
+          "id": "NUOC-NGOAI",
+          "tinhHuong": "Cần thu thập, trao đổi thông tin với cơ quan thuế nước ngoài",
+          "xuLy": "Thời hạn kiểm tra có thể kéo dài.",
+          "canCu": "Đ17.2.b QĐ 1161",
+          "thoiHan": "Không quá 02 năm",
+          "trongApp": "Sự kiện “Kéo dài (thông tin nước ngoài)”"
+        },
+        {
+          "id": "DIEU-CHINH",
+          "tinhHuong": "Phải thay đổi trưởng đoàn, thành viên, nội dung hoặc thời kỳ kiểm tra",
+          "xuLy": "Trưởng đoàn báo cáo người có thẩm quyền ban hành quyết định điều chỉnh; hồ sơ gồm tờ trình, dự thảo quyết định, phiếu phân tích rủi ro (nếu bổ sung nội dung).",
+          "canCu": "Đ16.4.d QĐ 1161",
+          "bieuMau": [
+            "11/KTT",
+            "12/KTT",
+            "13/KTT"
+          ],
+          "trongApp": "Sự kiện “Điều chỉnh QĐ”"
+        },
+        {
+          "id": "YC-TAI-LIEU",
+          "tinhHuong": "Yêu cầu người nộp thuế cung cấp hồ sơ, tài liệu, hóa đơn, chứng từ, sổ kế toán",
+          "xuLy": "Người nộp thuế cung cấp đúng, đủ. Quá hạn hoặc cung cấp không đầy đủ, chính xác thì đoàn lập biên bản vi phạm hành chính và xử phạt theo Điều 15 NĐ 125/2020 (sửa đổi bởi NĐ 310/2025).",
+          "canCu": "Đ17.2.d QĐ 1161",
+          "thoiHan": "06 giờ làm việc kể từ khi nhận được yêu cầu",
+          "trongApp": "Tài liệu & vướng mắc: đồng hồ 06 giờ làm việc, nhắc khi còn 1 giờ và khi hết"
+        },
+        {
+          "id": "TAM-GIU",
+          "tinhHuong": "Cần tạm giữ tài liệu liên quan hành vi trốn thuế",
+          "xuLy": "Trưởng đoàn quyết định tạm giữ, hoặc báo cáo Lãnh đạo bộ phận trình Thủ trưởng ra quyết định áp dụng biện pháp tạm giữ.",
+          "canCu": "Đ17.2.d QĐ 1161; Điều 23 Luật Quản lý thuế",
+          "trongApp": "Sự kiện “Tạm giữ tài liệu”"
+        },
+        {
+          "id": "VUONG-MAC",
+          "tinhHuong": "Vướng mắc có thể dẫn đến khiếu nại về kết quả xử lý",
+          "xuLy": "Trưởng đoàn tập hợp hồ sơ báo cáo Lãnh đạo bộ phận → Lãnh đạo chỉ đạo bằng văn bản; nếu còn vướng mắc thì xin ý kiến người ra quyết định; nếu cần lấy ý kiến bộ phận khác/cấp trên thì người ra quyết định có văn bản lấy ý kiến; đoàn tổng hợp báo cáo khi có ý kiến.",
+          "canCu": "Đ17.2.đ QĐ 1161",
+          "thoiHan": "Mỗi chặng 02 ngày làm việc: (1) Lãnh đạo xin ý kiến người ra quyết định; (2) gửi văn bản lấy ý kiến; (3) đoàn tổng hợp báo cáo sau khi nhận ý kiến",
+          "trongApp": "Tài liệu & vướng mắc: 3 đồng hồ 02 ngày làm việc"
+        },
+        {
+          "id": "XAC-NHAN-SO-LIEU",
+          "tinhHuong": "Thành viên kết thúc phần việc được giao",
+          "xuLy": "Lập biên bản xác nhận số liệu với đại diện người nộp thuế; chịu trách nhiệm về tính chính xác, trung thực, khách quan.",
+          "canCu": "Đ17.2.h QĐ 1161",
+          "bieuMau": [
+            "11/QTKT-TC"
+          ],
+          "trongApp": "Bước T5 (bản đầy đủ)"
+        },
+        {
+          "id": "TOI-PHAM",
+          "tinhHuong": "Phát hiện hành vi trốn thuế có dấu hiệu tội phạm (trong khi kiểm tra hoặc khi kết thúc)",
+          "xuLy": "Trưởng đoàn báo cáo Lãnh đạo bộ phận trình Thủ trưởng xem xét chuyển hồ sơ sang cơ quan điều tra.",
+          "canCu": "Đ17.4.h QĐ 1161",
+          "thoiHan": "Trong 05 ngày làm việc kể từ ngày phát hiện",
+          "trongApp": "Sự kiện “Dấu hiệu tội phạm”: sinh bước S7"
+        },
+        {
+          "id": "NHAT-KY",
+          "tinhHuong": "Mỗi ngày làm việc tại đơn vị",
+          "xuLy": "Trưởng đoàn và thành viên ghi nhật ký kiểm tra bằng hình thức điện tử trên iTNK.",
+          "canCu": "Đ17.5 QĐ 1161",
+          "thoiHan": "Quy trình không nêu hạn trong ngày. Đơn vị đặt: nhắc 16:00; chậm nhất 12:00 ngày làm việc hôm sau",
+          "trongApp": "Nhắc 16:00, hạn 12:00 hôm sau (quy định nội bộ)"
+        },
+        {
+          "id": "DIEN-TU",
+          "tinhHuong": "Kiểm tra bằng phương thức điện tử (trực tuyến, từ xa)",
+          "xuLy": "Đoàn và người nộp thuế thống nhất giao dịch điện tử. Công bố quyết định bằng phương thức điện tử thì lập biên bản xác nhận đã nhận, hiểu và chấp hành quyết định; ngày bắt đầu kiểm tra tính từ ngày ghi trên biên bản đó. Biên bản công khai dự thảo, biên bản kiểm tra ký số.",
+          "canCu": "Đ32.5, 32.6 QĐ 1161",
+          "thoiHan": "Sự cố hạ tầng phía người nộp thuế sau 06 giờ làm việc chưa khắc phục: chuyển phương thức khác; thời gian khắc phục là thời gian tạm dừng",
+          "bieuMau": [
+            "01/QTKT-MC",
+            "02/QTKT-MC",
+            "10/QTKT-TC (tạm dừng)"
+          ],
+          "trongApp": "Form Công bố: tích “Kiểm tra bằng phương thức điện tử”; sự cố → sự kiện “Tạm dừng”"
+        }
+      ]
+    },
+    {
+      "nhom": "3. Kết thúc kiểm tra và biên bản",
+      "muc": [
+        {
+          "id": "KET-THUC",
+          "tinhHuong": "Kết thúc kiểm tra tại đơn vị",
+          "xuLy": "Thống nhất kết quả trong đoàn trước khi công khai. Công khai dự thảo biên bản kiểm tra trước đoàn và người nộp thuế, bàn giao dự thảo cho người nộp thuế để có ý kiến, giải trình, ký.",
+          "canCu": "Đ17.3.a, c QĐ 1161",
+          "bieuMau": [
+            "14/KTT",
+            "15/KTT"
+          ],
+          "trongApp": "Nút “Kết thúc kiểm tra”: ngày kết thúc thực tế, các hạn sau tính từ ngày này"
+        },
+        {
+          "id": "BB-KY",
+          "tinhHuong": "Người nộp thuế có ý kiến giải trình với đoàn",
+          "xuLy": "Giải trình, hoàn thiện và ký biên bản kiểm tra (ký từng trang, đóng dấu người nộp thuế nếu có). Biên bản lập tối thiểu 04 bản.",
+          "canCu": "Đ17.3.c, g QĐ 1161",
+          "thoiHan": "5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị",
+          "bieuMau": [
+            "14/KTT"
+          ],
+          "trongApp": "Bước B1 “Lập biên bản kiểm tra”"
+        },
+        {
+          "id": "BB-KHONG-KY",
+          "tinhHuong": "Hết 5 ngày làm việc kể từ ngày công khai dự thảo mà người nộp thuế không ký biên bản",
+          "xuLy": "Trưởng đoàn lập biên bản vi phạm hành chính về việc không ký biên bản kiểm tra, báo cáo Lãnh đạo bộ phận để báo cáo người có thẩm quyền xử phạt. Biên bản kiểm tra có chữ ký Trưởng đoàn và đại diện chính quyền cấp xã hoặc ít nhất 01 người chứng kiến (điện tử: Trưởng đoàn ký số).",
+          "canCu": "Đ17.3.đ; Đ32.5.c.2 QĐ 1161",
+          "thoiHan": "Sau khi hết 5 ngày làm việc kể từ ngày công khai dự thảo",
+          "trongApp": "Bước B2 (hiện khi quá hạn chưa ký)"
+        },
+        {
+          "id": "GIAI-TRINH",
+          "tinhHuong": "Sau khi lập biên bản, người nộp thuế giải trình hoặc đề nghị gia hạn giải trình bằng văn bản; hoặc yêu cầu giải trình trực tiếp",
+          "xuLy": "Xem xét ý kiến giải trình theo Điều 61 Luật Xử lý vi phạm hành chính. Nếu kết quả thay đổi so với biên bản đã lập thì đoàn báo cáo Lãnh đạo bộ phận trình Thủ trưởng xử lý.",
+          "canCu": "Đ17.3.e QĐ 1161",
+          "thoiHan": "Văn bản: 5 ngày làm việc kể từ ngày lập biên bản. Giải trình trực tiếp: 2 ngày làm việc",
+          "trongApp": "Bước B3a, B3b; sự kiện “NNT giải trình” chuyển hạn ban hành sang 1 tháng"
+        },
+        {
+          "id": "PHU-LUC",
+          "tinhHuong": "Biên bản có nội dung vướng mắc chờ xin ý kiến",
+          "xuLy": "Ghi thành mục riêng, tách khỏi kết quả kiểm tra. Khi có trả lời thì lập phụ lục biên bản. Báo cáo/Kết luận nêu rõ chưa xử lý nội dung còn vướng mắc.",
+          "canCu": "Đ17.3.d; Đ17.4.b QĐ 1161",
+          "bieuMau": [
+            "16/KTT"
+          ],
+          "trongApp": "Sự kiện “Phụ lục biên bản”"
+        }
+      ]
+    },
+    {
+      "nhom": "4. Xử lý kết quả kiểm tra",
+      "muc": [
+        {
+          "id": "BAO-CAO",
+          "tinhHuong": "Đã ký biên bản kiểm tra",
+          "xuLy": "Trưởng đoàn báo cáo Lãnh đạo bộ phận trình Thủ trưởng về kết quả kiểm tra, kèm dự thảo quyết định xử phạt hoặc dự thảo Kết luận.",
+          "canCu": "Đ17.4.a QĐ 1161",
+          "thoiHan": "Chậm nhất 3 ngày làm việc kể từ ngày ký biên bản",
+          "bieuMau": [
+            "12/QTKT-TC (hộ, cá nhân kinh doanh: 12/QTKT-HKD,CNKD)",
+            "MQĐ02",
+            "17/KTT"
+          ],
+          "trongApp": "Bước B4 “Báo cáo kết quả, tờ trình xử lý”"
+        },
+        {
+          "id": "X1",
+          "tinhHuong": "Có truy thu, xử phạt; người nộp thuế không giải trình (hoặc ghi rõ trong biên bản là không giải trình)",
+          "xuLy": "Thủ trưởng ban hành quyết định xử phạt vi phạm hành chính về thuế.",
+          "canCu": "Đ17.4.c.1 QĐ 1161",
+          "thoiHan": "Không quá 7 ngày làm việc kể từ ngày ký biên bản",
+          "bieuMau": [
+            "MQĐ02"
+          ],
+          "trongApp": "Bước X, chế độ X1"
+        },
+        {
+          "id": "X2",
+          "tinhHuong": "Có truy thu, xử phạt; người nộp thuế yêu cầu giải trình đúng hạn hoặc cơ quan thuế phải xác minh tình tiết",
+          "xuLy": "Thủ trưởng ban hành quyết định xử phạt.",
+          "canCu": "Đ17.4.c.2 QĐ 1161",
+          "thoiHan": "Trong vòng 1 tháng kể từ ngày ký biên bản",
+          "bieuMau": [
+            "MQĐ02"
+          ],
+          "trongApp": "Bước X, chế độ X2 (khi ghi sự kiện “NNT giải trình”)"
+        },
+        {
+          "id": "X3",
+          "tinhHuong": "Vụ việc có tình tiết đặc biệt nghiêm trọng hoặc nhiều tình tiết phức tạp",
+          "xuLy": "Thủ trưởng ban hành quyết định xử phạt sau khi xác minh, thu thập chứng cứ.",
+          "canCu": "Đ17.4.c.3 QĐ 1161",
+          "thoiHan": "Trong vòng 2 tháng kể từ ngày ký biên bản",
+          "bieuMau": [
+            "MQĐ02"
+          ],
+          "trongApp": "Bước X, chế độ X3 (khi ghi sự kiện “Vụ việc phức tạp”)"
+        },
+        {
+          "id": "X4",
+          "tinhHuong": "Không truy thu thuế, không xử phạt vi phạm hành chính",
+          "xuLy": "Thủ trưởng ký Kết luận kiểm tra thuế.",
+          "canCu": "Đ17.4.d QĐ 1161",
+          "thoiHan": "Không quá 7 ngày làm việc kể từ ngày ký biên bản",
+          "bieuMau": [
+            "17/KTT"
+          ],
+          "trongApp": "Bước X, chế độ X4. Kết luận: nhập TTR kết quả và TMS ngày kết luận, không nhập quyết định xử lý trên TMS"
+        },
+        {
+          "id": "GIAO-QD",
+          "tinhHuong": "Đã ban hành quyết định xử phạt",
+          "xuLy": "Giao trực tiếp (lập biên bản giao) hoặc gửi bưu điện bảo đảm. Người vi phạm cố tình không nhận: lập biên bản có xác nhận của chính quyền địa phương, coi như đã giao. Gửi qua bưu điện bị trả lại lần thứ ba sau 10 ngày, hoặc đã niêm yết: coi như đã giao.",
+          "canCu": "Đ17.4.g QĐ 1161",
+          "thoiHan": "Trong 03 ngày làm việc kể từ ngày ra quyết định",
+          "trongApp": "Bước S1 (Kết luận: quy trình không nêu hạn riêng, app dùng 3 ngày làm việc làm mục tiêu)"
+        },
+        {
+          "id": "GUI-BAN",
+          "tinhHuong": "Đã ban hành quyết định xử phạt hoặc kết luận",
+          "xuLy": "Gửi: 01 bản người nộp thuế; 01 bản lưu hồ sơ; 01 bản Trưởng đoàn; 01 bản Bộ phận quản lý, hỗ trợ doanh nghiệp; 01 bản lưu tại bộ phận kiểm tra cùng quyết định kiểm tra và biên bản. Cơ quan thuế không trực tiếp quản lý: gửi thêm 01 bản cho cơ quan thuế quản lý trực tiếp.",
+          "canCu": "Đ17.4.e QĐ 1161"
+        }
+      ]
+    },
+    {
+      "nhom": "5. Sau khi ban hành",
+      "muc": [
+        {
+          "id": "NOP-TIEN",
+          "tinhHuong": "Người nộp thuế phải nộp truy thu, tiền phạt, tiền chậm nộp (hoặc thu hồi hoàn)",
+          "xuLy": "Bộ phận kiểm tra phối hợp Bộ phận quản lý, hỗ trợ doanh nghiệp theo dõi và đôn đốc nộp vào ngân sách nhà nước.",
+          "canCu": "Đ17.7 QĐ 1161",
+          "thoiHan": "Theo hạn ghi trong quyết định xử phạt (app mặc định 10 ngày kể từ ngày nhận QĐ – đối chiếu văn bản hiện hành)",
+          "trongApp": "Bước S4 + nhập số nộp TTR từng lần nộp; đôn đốc hằng tuần"
+        },
+        {
+          "id": "DIEU-CHINH-KHAU-TRU",
+          "tinhHuong": "Quyết định yêu cầu tăng, giảm số thuế GTGT chưa khấu trừ hoặc số lỗ",
+          "xuLy": "Yêu cầu doanh nghiệp điều chỉnh hồ sơ khai thuế rồi xác nhận doanh nghiệp đã điều chỉnh.",
+          "canCu": "Không có điều khoản riêng trong QĐ 1161 – việc theo dõi do đơn vị đặt, căn cứ nội dung quyết định xử lý/kết luận",
+          "thoiHan": "App đặt hạn xác nhận 10 ngày làm việc (nội bộ)",
+          "trongApp": "Hai việc theo dõi: “Yêu cầu DN điều chỉnh” → “Xác nhận DN đã điều chỉnh”"
+        },
+        {
+          "id": "NHAP-HE-THONG",
+          "tinhHuong": "Ban hành quyết định xử phạt / Kết luận",
+          "xuLy": "Nhập kịp thời, đầy đủ vào hệ thống hỗ trợ kiểm tra: TTR (kết quả), TMS (quyết định xử lý – chỉ với quyết định xử phạt; ngày kết luận), iTNK (hoàn thành cuộc). Trưởng đoàn chịu trách nhiệm về tính kịp thời, đầy đủ, chính xác.",
+          "canCu": "Đ5; Đ33 QĐ 1161",
+          "thoiHan": "Quy trình không nêu số ngày. Đơn vị đặt: trong ngày phát sinh nhắc, hạn 1 ngày làm việc",
+          "trongApp": "Việc nhập TMS/TTR/iTNK, có nút Sao chép thông tin"
+        },
+        {
+          "id": "BAO-CAO-DINH-KY",
+          "tinhHuong": "Chế độ báo cáo",
+          "xuLy": "Ngày 15 và ngày cuối cùng của tháng: rà soát, chốt số liệu trên hệ thống. Nhập báo cáo mẫu 03, 04, 05/QTKT-MC.",
+          "canCu": "Đ34 QĐ 1161",
+          "thoiHan": "Báo cáo tháng: trước ngày 01 tháng sau. Báo cáo năm: trước ngày 05 tháng đầu năm sau",
+          "bieuMau": [
+            "03/QTKT-MC",
+            "04/QTKT-MC",
+            "05/QTKT-MC"
+          ],
+          "trongApp": "Việc thường xuyên (bản đầy đủ → Việc → Mẫu)"
+        },
+        {
+          "id": "LUU-TRU",
+          "tinhHuong": "Sau khi ký quyết định xử phạt hoặc Kết luận",
+          "xuLy": "Trưởng đoàn bàn giao hồ sơ cuộc kiểm tra cho bộ phận/người lưu trữ, lập biên bản bàn giao.",
+          "canCu": "Đ35.2.e QĐ 1161",
+          "thoiHan": "Trong 01 năm kể từ ngày ký",
+          "bieuMau": [
+            "06/QTKT-MC"
+          ],
+          "trongApp": "Bước S6"
+        }
+      ]
+    },
+    {
+      "nhom": "6. Trường hợp đặc biệt",
+      "muc": [
+        {
+          "id": "KIEM-TRA-LAI",
+          "tinhHuong": "Kiểm tra lại",
+          "xuLy": "Cục Thuế kiểm tra lại vụ việc của Chi cục Thuế doanh nghiệp lớn, Chi cục Thuế thương mại điện tử, Thuế tỉnh/thành phố; Thuế tỉnh/thành phố kiểm tra lại vụ việc của Thuế cơ sở. Thực hiện đầy đủ các bước như cuộc kiểm tra thông thường.",
+          "canCu": "Đ18 QĐ 1161",
+          "thoiHan": "Thời hiệu 02 năm kể từ ngày ký kết luận hoặc quyết định xử lý",
+          "trongApp": "Loại cuộc KL + ngày kết luận bị kiểm tra lại (bản đầy đủ)"
+        },
+        {
+          "id": "HKD",
+          "tinhHuong": "Người nộp thuế là hộ kinh doanh, cá nhân kinh doanh",
+          "xuLy": "Trình tự như tổ chức (Điều 17) với thời hạn kiểm tra không quá 20 ngày, gia hạn 01 lần không quá 20 ngày; không có mức 40 ngày.",
+          "canCu": "Đ27 QĐ 1161",
+          "thoiHan": "20 ngày; gia hạn không quá 20 ngày",
+          "bieuMau": [
+            "12/QTKT-HKD,CNKD",
+            "10/QTKT-HKD,CNKD"
+          ],
+          "trongApp": "Form Công bố → Đối tượng: Hộ kinh doanh, cá nhân kinh doanh"
+        },
+        {
+          "id": "KHONG-CO-TRU-SO",
+          "tinhHuong": "Kiểm tra trước/sau hoàn thuế hoặc miễn, giảm thuế mà người nộp thuế không có trụ sở hoặc không thể kiểm tra tại trụ sở",
+          "xuLy": "Địa điểm kiểm tra là trụ sở cơ quan thuế.",
+          "canCu": "Đ17.8 QĐ 1161"
+        },
+        {
+          "id": "CHUYEN-TIEP",
+          "tinhHuong": "Cuộc kiểm tra có quyết định ban hành trước ngày QĐ 1161 có hiệu lực (14/8/2026)",
+          "xuLy": "Trước 01/7/2026 mà chưa ban hành kết luận/quyết định xử lý: tiếp tục theo Luật Quản lý thuế 38/2019, các văn bản hướng dẫn và QĐ 970/QĐ-TCT. Từ 01/7/2026 đến trước 14/8/2026: theo Luật 108/2025, các bước chưa làm theo QĐ 1161. Từ 14/8/2026: theo QĐ 1161.",
+          "canCu": "Điều 2 khoản 2 QĐ 1161",
+          "trongApp": "App tự chọn bộ quy tắc theo ngày ban hành quyết định (QTKT-970 là bộ chuyển tiếp, cần đơn vị đối chiếu)"
+        }
+      ]
+    }
+  ]
+}

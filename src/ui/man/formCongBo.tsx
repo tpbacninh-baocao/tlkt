@@ -26,6 +26,8 @@ function nhapTuCuoc(cuocId: string | undefined): NhapCongBo {
     ngayQD: c.buoc.P5?.xong ? (c.buoc.P5.ngay ?? '') : '',
     ngayCongBo: c.buoc.Q5?.xong ? (c.buoc.Q5.ngay ?? homNay.value) : homNay.value,
     soNgayTaiDN: c.soNgayTaiDN ?? '',
+    doiTuong: c.doiTuong,
+    dienTu: c.kiemTraDienTu,
   };
 }
 
@@ -68,10 +70,16 @@ function FormCongBo({ cuocId }: { cuocId?: string }) {
       </Truong>
       <div class="luoi-2">
         <ChonNgay id="cb-qd" nhan="Ngày ban hành quyết định" gia={n.ngayQD} doi={(v) => dat({ ngayQD: v })} batBuoc loi={loiHien('ban hành')} canhBaoNghi={false} />
-        <ChonNgay id="cb-cb" nhan="Ngày công bố quyết định" gia={n.ngayCongBo} doi={(v) => dat({ ngayCongBo: v })} batBuoc loi={loiHien('công bố')} />
+        <ChonNgay id="cb-cb" nhan={n.dienTu ? 'Ngày ghi trên biên bản xác nhận đã nhận, hiểu và chấp hành QĐ (01/QTKT-MC)' : 'Ngày công bố quyết định'} gia={n.ngayCongBo} doi={(v) => dat({ ngayCongBo: v })} batBuoc loi={loiHien('công bố')} />
       </div>
       <Truong nhan="Số ngày kiểm tra tại đơn vị (ngày làm việc)" id="cb-so" batBuoc loi={loiHien('số ngày')} goiY="Ngày công bố là ngày thứ nhất. Ví dụ 10 ngày: đến ngày thứ 5 xong thì bấm “Kết thúc kiểm tra” trong cuộc.">
         <input id="cb-so" type="number" min={1} max={90} inputMode="numeric" value={n.soNgayTaiDN} onInput={(e) => { const v = (e.target as HTMLInputElement).value; dat({ soNgayTaiDN: v === '' ? '' : Math.trunc(Number(v)) }); }} />
+      </Truong>
+      <Truong nhan="Đối tượng được kiểm tra" id="cb-dt" goiY={n.doiTuong === 'HKD' ? 'Hộ, cá nhân kinh doanh: thời hạn kiểm tra không quá 20 ngày, gia hạn 01 lần không quá 20 ngày (Đ27 QĐ 1161).' : undefined}>
+        <select id="cb-dt" value={n.doiTuong} onChange={(e) => dat({ doiTuong: (e.target as HTMLSelectElement).value as 'TO_CHUC' | 'HKD' })}>
+          <option value="TO_CHUC">Tổ chức</option>
+          <option value="HKD">Hộ kinh doanh, cá nhân kinh doanh</option>
+        </select>
       </Truong>
       <Truong nhan="Loại" id="cb-loai">
         <select id="cb-loai" value={n.loai} onChange={(e) => dat({ loai: (e.target as HTMLSelectElement).value as LoaiKeHoachGon })}>
@@ -83,7 +91,11 @@ function FormCongBo({ cuocId }: { cuocId?: string }) {
         <Truong nhan="Số quyết định" id="cb-soqd"><input id="cb-soqd" type="text" value={n.soQD} onInput={(e) => dat({ soQD: (e.target as HTMLInputElement).value })} /></Truong>
         <Truong nhan="Trưởng đoàn" id="cb-td"><input id="cb-td" type="text" value={n.truongDoan} onInput={(e) => dat({ truongDoan: (e.target as HTMLInputElement).value })} /></Truong>
         <label class="o-tich" style={{ display: 'flex', gap: 8 }}>
-          <input type="checkbox" checked={n.coGDLK} onChange={(e) => dat({ coGDLK: (e.target as HTMLInputElement).checked })} />
+          <input type="checkbox" checked={n.dienTu} onChange={(e) => dat({ dienTu: (e.target as HTMLInputElement).checked })} />
+          <span>Kiểm tra bằng phương thức điện tử (Điều 32): ngày bắt đầu là ngày ghi trên biên bản xác nhận 01/QTKT-MC</span>
+        </label>
+        <label class="o-tich" style={{ display: 'flex', gap: 8 }}>
+          <input type="checkbox" disabled={n.doiTuong === 'HKD'} checked={n.doiTuong !== 'HKD' && n.coGDLK} onChange={(e) => dat({ coGDLK: (e.target as HTMLInputElement).checked })} />
           <span>Có giao dịch liên kết (hạn luật định kiểm tra tại đơn vị 40 ngày thay vì 20)</span>
         </label>
       </details>
@@ -93,11 +105,11 @@ function FormCongBo({ cuocId }: { cuocId?: string }) {
         <section class="the" aria-label="Các mốc dự kiến">
           <b>Các mốc dự kiến</b>
           <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-            {xt.ketThucDuKien && <li>Kết thúc kiểm tra tại đơn vị: <b>{dinhDangNgayThu(xt.ketThucDuKien)}</b></li>}
-            {xt.hanBienBan && <li>Hạn lập biên bản kiểm tra: {dinhDangNgay(xt.hanBienBan)}</li>}
-            {xt.hanBaoCao && <li>Hạn báo cáo kết quả kiểm tra: {dinhDangNgay(xt.hanBaoCao)}</li>}
-            {xt.hanBanHanh && <li>Hạn ban hành kết luận/quyết định xử lý: {dinhDangNgay(xt.hanBanHanh)}</li>}
-            {xt.hanLuatDinh && <li class="phu">Hạn tối đa theo luật kiểm tra tại đơn vị: {dinhDangNgay(xt.hanLuatDinh)}</li>}
+            {xt.ketThucDuKien && <li>Kết thúc kiểm tra tại đơn vị: <b>{dinhDangNgayThu(xt.ketThucDuKien)}</b><div class="phu">{xt.canCu?.ketThuc}</div></li>}
+            {xt.hanBienBan && <li>Hạn lập biên bản kiểm tra: <b>{dinhDangNgay(xt.hanBienBan)}</b><div class="phu">{xt.canCu?.bienBan}</div></li>}
+            {xt.hanBaoCao && <li>Hạn báo cáo kết quả kiểm tra: <b>{dinhDangNgay(xt.hanBaoCao)}</b><div class="phu">{xt.canCu?.baoCao}</div></li>}
+            {xt.hanBanHanh && <li>Hạn ban hành kết luận/quyết định xử lý: <b>{dinhDangNgay(xt.hanBanHanh)}</b><div class="phu">{xt.canCu?.banHanh}</div></li>}
+            {xt.hanLuatDinh && <li class="phu">Hạn tối đa theo luật kiểm tra tại đơn vị: {dinhDangNgay(xt.hanLuatDinh)} – {xt.canCu?.luatDinh}</li>}
           </ul>
           <p class="phu" style={{ margin: '4px 0 0' }}>Hôm nay app nhắc nhập công bố trên TMS, TTR, iTNK; mỗi ngày 16:00 nhắc nhật ký iTNK (hạn chót 12:00 hôm sau).</p>
         </section>

@@ -82,7 +82,8 @@ export type LoaiSuKien =
   | 'TOI_PHAM'
   | 'KHONG_NHAN_QD'
   | 'TAM_GIU_TL'
-  | 'PHU_LUC_BB';
+  | 'PHU_LUC_BB'
+  | 'KEO_DAI_NUOC_NGOAI';
 
 export interface SuKien {
   id: Id;
@@ -278,6 +279,10 @@ export interface MocTinh {
   nlvConLai?: number;
   quaHanChuaGiaiTrinh?: boolean;
   soNgayTre?: number;
+  /** Quy định thời hạn bằng chữ, ví dụ “5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị” */
+  quyDinh?: string;
+  /** Chỉ phần thời hạn, ví dụ “5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị” */
+  thoiHanChu?: string;
 }
 
 // ---------- Bộ quy tắc (rules/*.json) ----------
@@ -315,6 +320,8 @@ export interface BuocQuyTac {
   canhBaoKeHoach?: string;
   hoanThanhKhi?: string;
   nhacTruocNgay?: number;
+  /** Ghi chú nghiệp vụ về quy định (điều kiện áp dụng, lưu ý) – hiển thị cạnh thời hạn */
+  ghiChuQuyDinh?: string;
 }
 
 export interface CheDoX {

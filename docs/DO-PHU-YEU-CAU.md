@@ -15,8 +15,9 @@
 | 2 | Mục báo cáo để theo dõi, kết xuất danh sách | Đã làm | **Báo cáo → Theo dõi các cuộc** + Xuất Excel (`src/core/nhapXuat/xuatBang.ts`) |
 | 3a | Nhắc nhở thông báo trên điện thoại | Đã làm (qua Google Lịch) | `src/core/nhacViec/googleLich.ts`, `src/data/google.ts`; app đang mở có thẻ nhắc + thông báo |
 | 3b | Tự động nhắc qua email | Đã làm (qua Google Lịch) | Mỗi sự kiện có nhắc email; **chưa thử với tài khoản Google thật** (đã kiểm thử bằng lịch giả) |
-| 4 | Thời gian thực hiện đúng quy trình | Đã làm | Không đổi `rules/`; `tests/kich-ban-han.json` vẫn đạt 100%; số ngày vượt hạn luật định được chặn bằng trần luật định |
+| 4 | Thời gian thực hiện đúng quy trình (đối chiếu văn bản QĐ 1161 gốc ngày 29/11) | Đã làm – xem `docs/DOI-CHIEU-QD1161.md` | Không đổi `rules/`; `tests/kich-ban-han.json` vẫn đạt 100%; số ngày vượt hạn luật định được chặn bằng trần luật định |
 | 5 | Chạy trên iOS và Android | Đã làm (PWA) | Cài từ Safari/Chrome; kiểm tra bố cục ở iPhone SE/14, Pixel 7 (không tràn ngang, ô nhập ≥ 16px). **Chưa thử trên thiết bị thật** (không có trong môi trường phát triển) |
+| 6 | Ghi chú quy định thời hạn cạnh từng mốc (ví dụ “Lập biên bản – 5 ngày làm việc kể từ ngày kết thúc”) và đủ các tình huống theo QĐ 1161 | Đã làm | `src/core/quyTac/moTa.ts`, màn Quy định & tình huống `src/ui/man/tinhHuong.tsx`, `rules/tinh-huong-1161.json`; `tests/quydinh.test.ts` |
 | – | Bớt thông tin không dùng tới | Đã làm | Giao diện gọn mặc định (5 mục); tính năng cũ vẫn có ở Cài đặt → Giao diện → “Hiện đầy đủ” |
 
 Phần dưới là bảng độ phủ của bản 1.0 (vẫn đúng cho chế độ đầy đủ).

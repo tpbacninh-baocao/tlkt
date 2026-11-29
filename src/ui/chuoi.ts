@@ -50,6 +50,7 @@ export const TIEU_DE_MAN: Record<string, string> = {
   'bao-cao': 'Báo cáo & tóm tắt',
   'cai-dat': 'Cài đặt',
   'can-cu': 'Căn cứ & hướng dẫn',
+  'tinh-huong': 'Quy định & tình huống',
   'thung-rac': 'Thùng rác',
   'gioi-thieu': 'Giới thiệu',
   'kiem-thu': 'Kiểm thử quy tắc',

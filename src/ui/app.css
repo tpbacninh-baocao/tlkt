@@ -459,3 +459,9 @@ tr.da-sua td { background: var(--nen-canh-bao); }
 .tien-do-gon .bieu-tuong { width: 24px; text-align: center; font-weight: 700; }
 
 a.dam[href^='#cuoc-'] { display: inline-block; padding: 8px 0; min-height: 36px; }
+
+.quy-dinh { font-size: var(--co-phu); color: var(--chu-phu); margin-top: 2px; }
+.tinh-huong { border-top: 1px solid var(--vien); padding: var(--k3) 0; }
+.tinh-huong h4 { margin: 0 0 4px; }
+.tinh-huong p { margin: 4px 0; }
+.thoi-han { background: var(--chinh-nhat); padding: 4px 8px; border-radius: 8px; }

@@ -41,6 +41,7 @@ const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) lo
   await p.fill('#cb-cb', dd(ngayLV)); await p.locator('#cb-cb').blur();
   await p.fill('#cb-so', '5'); await p.waitForTimeout(300);
   kiem(await p.getByText('Các mốc dự kiến').count() > 0, 'Xem trước các mốc dự kiến');
+  kiem(await p.getByText(/5 ngày làm việc kể từ ngày kết thúc kiểm tra tại đơn vị/).count() > 0, 'Xem trước ghi rõ quy định: 5 ngày làm việc kể từ ngày kết thúc');
   await p.getByRole('button', { name: 'Công bố', exact: true }).last().click(); await p.waitForTimeout(1500);
   kiem(/#cuoc-/.test(await p.evaluate(() => location.hash)), 'Công bố xong → mở chi tiết cuộc');
   await an();
@@ -51,6 +52,10 @@ const kiem = (dk, mo) => { console.log((dk ? '✓ ' : '✗ ') + mo); if (!dk) lo
   const dd1 = await p.locator('.hang-ke-hoach').count();
   await di('#ke-hoach'); kiem(await p.locator('.hang-ke-hoach').count() === 1, 'Doanh nghiệp đã công bố rời khỏi kế hoạch');
 
+  await di('#' + idCuoc);
+  kiem(await p.getByText(/Quy định: 5 ngày làm việc kể từ ngày kết thúc/).count() > 0, 'Tiến độ ghi quy định cạnh bước Lập biên bản');
+  await di('#tinh-huong'); kiem(await p.getByText('Công bố quyết định kiểm tra').count() > 0 && await p.locator('article.tinh-huong').count() > 3, 'Màn Quy định & tình huống có nội dung');
+  await di('#' + idCuoc);
   // Hôm nay
   await di('#hom-nay'); await an();
   kiem(await p.getByText('NHẬT KÝ iTNK CHƯA NHẬP').count() > 0 || await p.getByText(/Nhật ký ngày/).count() > 0, 'Hôm nay có nhật ký iTNK cần nhập');

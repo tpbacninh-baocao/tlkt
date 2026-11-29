@@ -369,6 +369,7 @@ export function TheViec(p: { m: MucViec; onXong?: (m: MucViec) => void; menu?: H
           {m.noiBo && m.loai === 'BUOC' && <span>· hạn nội bộ</span>}
           {m.quaHanChuaGiaiTrinh && <span class="sla sla-do-dam">⚠ chưa ghi lý do</span>}
         </div>
+        {m.quyDinh && <div class="phu-dong quy-dinh"><span>Quy định: {m.quyDinh}</span></div>}
       </div>
       <div class="hanh-dong">
         {p.onXong && (
