@@ -28,12 +28,12 @@ describe('Mở kho & schema', () => {
     const k = await moMoi();
     const chay: number[] = [];
     const buoc = [
-      { den: 3, chay: async () => void chay.push(3) },
-      { den: 2, chay: async () => void chay.push(2) },
+      { den: PHIEN_BAN_SCHEMA + 2, chay: async () => void chay.push(3) },
+      { den: PHIEN_BAN_SCHEMA + 1, chay: async () => void chay.push(2) },
     ];
-    expect(await k.migrate(buoc)).toBe(3);
+    expect(await k.migrate(buoc)).toBe(PHIEN_BAN_SCHEMA + 2);
     expect(chay).toEqual([2, 3]);
-    expect(await k.docMeta<number>('phienBan')).toBe(3);
+    expect(await k.docMeta<number>('phienBan')).toBe(PHIEN_BAN_SCHEMA + 2);
     await k.migrate(buoc);
     expect(chay).toEqual([2, 3]);
   });

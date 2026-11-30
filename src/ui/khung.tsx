@@ -8,6 +8,11 @@ import { moThuNhanh } from './thuNhanh';
 import { menuMuc } from './muc';
 import { moChuongNhac } from './chuongNhac';
 import { CotPhaiChiTiet } from './chiTiet/cotPhai';
+import { BieuTuong, type TenBieuTuong } from './bieuTuong';
+
+function Hinh({ m, co = 24 }: { m: { icon?: string; bieuTuong: string }; co?: number }) {
+  return m.icon ? <BieuTuong ten={m.icon as TenBieuTuong} co={co} /> : <span aria-hidden="true">{m.bieuTuong}</span>;
+}
 
 function HuyHieu({ so }: { so: number }) {
   return so > 0 ? (
@@ -30,7 +35,7 @@ export function CotTrai() {
       <nav aria-label="Điều hướng">
         {(gon.value ? DIEU_HUONG_GON : DIEU_HUONG).map((m) => (
           <a key={m.hash} href={m.hash} aria-current={hienTai === m.hash ? 'page' : undefined} title={m.ten}>
-            <span aria-hidden="true">{m.bieuTuong}</span>
+            <Hinh m={m} />
             <span class="ten">{m.ten}</span>
             {m.hash === '#hom-nay' && <HuyHieu so={quaHan} />}
           </a>
@@ -65,7 +70,7 @@ function MenuThem({ dong }: { dong: () => void }) {
       <div>
         {phu.map((m) => (
           <a key={m.hash} href={m.hash} aria-current={hienTai === m.hash ? 'page' : undefined} onClick={dong}>
-            <span aria-hidden="true">{m.bieuTuong}</span>
+            <Hinh m={m} />
             {m.ten}
           </a>
         ))}
@@ -93,7 +98,7 @@ export function KhungUngDung({ children }: { children: ComponentChildren }) {
           </button>
           <h1>{tieuDe}</h1>
           <button type="button" class="nut-bieu-tuong" aria-label={`Nhắc việc${soNhacChuaXem.value ? ` – ${soNhacChuaXem.value} chưa xem` : ''}`} onClick={moChuongNhac}>
-            🔔
+            <BieuTuong ten="chuong" co={22} />
             <HuyHieu so={soNhacChuaXem.value} />
           </button>
           <button
@@ -103,7 +108,7 @@ export function KhungUngDung({ children }: { children: ComponentChildren }) {
             title={daMaHoa ? 'Khóa ngay' : 'Chưa đặt mật mã'}
             onClick={() => (daMaHoa ? khoaApp() : diDen('#cai-dat/bao-mat'))}
           >
-            {daMaHoa ? '🔒' : '🔓'}
+            <BieuTuong ten="khoa" co={22} />
           </button>
         </header>
         <main class="noi-dung" id="noi-dung" tabIndex={-1}>
@@ -112,22 +117,22 @@ export function KhungUngDung({ children }: { children: ComponentChildren }) {
         <nav class="thanh-duoi" aria-label="Điều hướng chính">
           {chinh.map((m) => (
             <a key={m.hash} href={m.hash} aria-current={hienTai === m.hash ? 'page' : undefined}>
-              <span class="bt" aria-hidden="true">{m.bieuTuong}</span>
-              {m.ten === 'Cuộc kiểm tra' ? 'Cuộc' : m.ten}
+              <span class="bt"><Hinh m={m} /></span>
+              <span class="nhan-nav">{m.ten === 'Cuộc kiểm tra' ? 'Cuộc' : m.ten}</span>
               {m.hash === '#hom-nay' && <HuyHieu so={quaHan} />}
             </a>
           ))}
           {(gon.value ? DIEU_HUONG_GON : DIEU_HUONG).some((m) => !m.chinh) && (
           <button type="button" class={chinh.every((m) => m.hash !== hienTai) ? 'dang-chon' : ''} onClick={() => setMoThem(true)} aria-haspopup="dialog">
-              <span class="bt" aria-hidden="true">⋯</span>
-              Thêm
+              <span class="bt"><BieuTuong ten="them" /></span>
+              <span class="nhan-nav">Thêm</span>
             </button>
           )}
         </nav>
       </div>
       <CotPhai />
       <button type="button" class="nut-noi" aria-label="Thu nhanh: thêm việc hoặc cuộc" title="Thu nhanh" onClick={moThuNhanh}>
-        ＋
+        <BieuTuong ten="cong" co={28} dam={2.4} />
       </button>
       {moThem && <MenuThem dong={() => setMoThem(false)} />}
     </div>

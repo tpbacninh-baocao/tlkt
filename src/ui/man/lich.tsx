@@ -4,6 +4,7 @@ import { useState } from 'preact/hooks';
 import type { KhoiThoiGian, NgayISO } from '../../core/kieu';
 import { congNgayThuan, congThangThuan, dinhDangNgay, dinhDangNgayNgan, dinhDangNgayThu, gioSangPhut, laNgayLamViec, ngayDauTuan, tachNgay, tenNgayNghi, tenThu, thuNgan } from '../../core/lich';
 import { goiYKhoiThoiGian, gomMucTheoNgay, luoiThang, trangThaiNangNhat, xepLanKhoi, type GoiYKhoi } from '../../core/tomTat';
+import { laNgayTaiDN } from '../../core/vuViec';
 import { luuKhoiThoiGian, xoaKhoiThoiGian } from '../hanhDong';
 import { menuMuc, xongMuc } from '../muc';
 import { bayGio, caiDat, dongBang, dsCuoc, dsKhoiThoiGian, homNay, lich, moBang, phanTichMap, toast, tongHop } from '../store';
@@ -131,6 +132,19 @@ function DanhSachNgay({ ngay, theoNgay }: { ngay: NgayISO; theoNgay: Map<NgayISO
   );
 }
 
+/** Ngày có cuộc đang kiểm tra tại đơn vị (tô nền xanh nõn như viên thuốc). */
+function coTaiDN(ngay: NgayISO): boolean {
+  for (const pt of phanTichMap.value.values()) {
+    if (pt.cuoc.xoaLuc) continue;
+    try {
+      if (laNgayTaiDN(pt.cuoc, pt.kq, lich.value, ngay)) return true;
+    } catch {
+      /* bỏ qua */
+    }
+  }
+  return false;
+}
+
 function LuoiThang({ theoNgay }: { theoNgay: Map<NgayISO, ReturnType<typeof tongHop.peek>['tatCa']> }) {
   const { nam, thang } = tachNgay(ngayLich.value);
   const tuan = luoiThang(nam, thang, lich.value);
@@ -151,7 +165,7 @@ function LuoiThang({ theoNgay }: { theoNgay: Map<NgayISO, ReturnType<typeof tong
               <button
                 key={o.ngay}
                 type="button"
-                class={`o-lich ${o.thuocThang ? '' : 'ngoai'} ${o.nghi ? 'nghi' : ''} ${o.ngay === homNay.value ? 'hom-nay' : ''} ${o.ngay === ngayChon.value ? 'chon' : ''}`}
+                class={`o-lich ${o.thuocThang ? '' : 'ngoai'} ${o.nghi ? 'nghi' : ''} ${o.ngay === homNay.value ? 'hom-nay' : ''} ${o.ngay === ngayChon.value ? 'chon' : ''} ${coTaiDN(o.ngay) ? 'tai-dn' : ''}`}
                 aria-label={`${tachNgay(o.ngay).ngay}, ${dinhDangNgayThu(o.ngay)}${o.tenNghi ? ', ' + o.tenNghi : ''}${o.lamBu ? ', Làm bù' : ''}${ds.length ? `, ${ds.length} hạn` : ''}`}
                 aria-pressed={o.ngay === ngayChon.value}
                 onClick={() => (ngayChon.value = o.ngay)}
@@ -303,6 +317,7 @@ export function ManLich() {
       {cheDo.value === 'THANG' ? (
         <>
           <LuoiThang theoNgay={theoNgay} />
+          <p class="chu-giai-lich"><span><i />Có cuộc kiểm tra tại đơn vị</span></p>
           <p class="phu">● màu theo mức khẩn của hạn · ▪ có khối thời gian · nhấn đúp một ngày để xem theo giờ</p>
           <DanhSachNgay ngay={ngayChon.value} theoNgay={theoNgay} />
         </>

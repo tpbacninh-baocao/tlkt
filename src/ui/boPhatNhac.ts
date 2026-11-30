@@ -2,7 +2,7 @@
 import { gioHoan, nhacDenGio, TIEN_TO_BO, type KieuHoan, type NhacDenGio } from '../core/nhacViec';
 import { congPhutNgayGio } from '../core/lich';
 import { signal } from '@preact/signals';
-import { bayGio, capNhatDongHo, caiDat, daPhat, diDen, kho, lich, nhacHoan, soNhacChuaXem, trangThaiApp } from './store';
+import { bayGio, capNhatDongHo, caiDat, daPhat, diDen, kho, lich, nhacHoan, soNhacChuaXem, tongHop, trangThaiApp } from './store';
 import { duLieuNhacHienTai } from './xuat';
 
 /** Nhắc đến giờ, chưa bị bỏ (hiện ở chuông 🔔). */
@@ -13,7 +13,7 @@ export const theNoi = signal<NhacDenGio[]>([]);
 const TOI_DA_THE_NOI = 3;
 let dangChay = false;
 
-function hienNotification(tieuDe: string, noiDung: string, khoa: string, khan: boolean): void {
+export function hienNotification(tieuDe: string, noiDung: string, khoa: string, khan: boolean): void {
   try {
     if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
     const tuyChon: NotificationOptions & { renotify?: boolean } = { body: noiDung, tag: khoa, icon: 'icons/icon-192.png', requireInteraction: khan };
@@ -57,6 +57,30 @@ async function luuHoan(): Promise<void> {
   await kho.value?.ghiMeta('nhacHoan', nhacHoan.value);
 }
 
+/** Số việc quá hạn + đến hạn hôm nay hiện trên biểu tượng app (Android/iOS khi đã cài ra màn hình chính, nếu máy hỗ trợ). */
+export function capNhatHuyHieuApp(): void {
+  try {
+    const nav = navigator as Navigator & { setAppBadge?: (n?: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
+    const k = tongHop.value.kpi;
+    const so = k.quaHan + k.homNay;
+    if (so > 0) void nav.setAppBadge?.(so)?.catch(() => undefined);
+    else void nav.clearAppBadge?.()?.catch(() => undefined);
+  } catch {
+    /* không hỗ trợ – bỏ qua */
+  }
+}
+
+/** Rung ngắn khi có nhắc mới (điện thoại). Mức khẩn rung dài hơn. */
+function rungBao(khan: boolean): void {
+  try {
+    // Trình duyệt chỉ cho rung sau khi người dùng đã chạm vào trang ít nhất một lần
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    navigator.vibrate?.(khan ? [250, 120, 250, 120, 400] : [120]);
+  } catch {
+    /* bỏ qua */
+  }
+}
+
 /** Tính lại danh sách nhắc và phát những nhắc mới đến giờ. An toàn khi gọi chồng chéo. */
 export async function chayBoPhat(): Promise<void> {
   if (dangChay || trangThaiApp.value !== 'SAN_SANG' || !kho.value) return;
@@ -65,6 +89,7 @@ export async function chayBoPhat(): Promise<void> {
     capNhatDongHo();
     const ds = nhacDenGio(duLieuNhacHienTai(), bayGio.value, daPhat.value, nhacHoan.value);
     dsChuong.value = ds;
+    capNhatHuyHieuApp();
     const moi = ds.filter((n) => n.canThongBao);
     if (!moi.length) return;
 
@@ -98,6 +123,7 @@ export async function chayBoPhat(): Promise<void> {
       for (const n of moi) hienNotification(n.tieuDe, n.noiDung, n.khoa, n.mucDo === 'BAO_THUC' || n.mucDo === 'QUA_HAN');
     }
     if (caiDat.value.nhac.amThanh) phatAmBao(moi.some((n) => n.mucDo === 'BAO_THUC') ? 3 : 1);
+    rungBao(moi.some((n) => n.mucDo === 'BAO_THUC' || n.mucDo === 'QUA_HAN' || n.mucDo === 'KHAN'));
   } finally {
     dangChay = false;
   }

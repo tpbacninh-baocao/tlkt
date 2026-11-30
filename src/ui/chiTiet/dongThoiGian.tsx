@@ -73,13 +73,14 @@ function DongBuoc({ pt, m }: { pt: PhanTichCuoc; m: MocTinh }) {
           {m.dieuKien && <span class="nhan nhan-vang">Có điều kiện</span>}
         </div>
         <div class="phu-dong">
-          {m.hanPhapLy && (
+          {m.hanKeHoach && <span>Dự kiến kết thúc {chuNgay(m.hanKeHoach)}</span>}
+          {!m.hanKeHoach && m.hanPhapLy && (
             <span>
               Hạn pháp lý {chuNgay(m.hanPhapLy)}
               {m.duKien ? ' (dự kiến)' : ''}
             </span>
           )}
-          {m.hanMucTieu && m.hanMucTieu !== m.hanPhapLy && (
+          {!m.hanKeHoach && m.hanMucTieu && m.hanMucTieu !== m.hanPhapLy && (
             <span>
               · {m.noiBo ? 'Hạn nội bộ' : 'hạn mục tiêu'} {chuNgay(m.hanMucTieu)}
             </span>

@@ -6,7 +6,7 @@ import { dinhDangNgayNgan, thuNgan } from '../../core/lich';
 import { nhanCuoc } from '../../core/nhacViec';
 import { locCuocDS, sapXepCuocDS, taoDongCuoc, type BoLocCuoc, type DongCuoc, type KieuSapXep } from '../../core/tomTat';
 import { namCuaCuoc } from '../../core/keHoach';
-import { TEN_GIAI_DOAN, THU_TU_GIAI_DOAN, tienDoGiaiDoan, type MucSLA } from '../../core/vuViec';
+import { hanHienThi, TEN_GIAI_DOAN, THU_TU_GIAI_DOAN, tienDoGiaiDoan, type MucSLA } from '../../core/vuViec';
 import { TEN_LOAI_CUOC } from '../chuoi';
 import { gon, caiDat, cuocConHieuLuc, dsKeHoach, duLieuTomTat, moBang, phanTichMap } from '../store';
 import { NhanGiaiDoan, NhanLoai, NhanSLA, TrangThaiRong, conLaiNLVChu } from '../thanhPhan';
@@ -125,7 +125,7 @@ function BangLoc() {
 function DongCuocUI({ r }: { r: DongCuoc }) {
   const c = r.cuoc;
   const t = r.pt.tiepTheo;
-  const han = t ? (t.noiBo ? t.hanMucTieu : t.hanPhapLy) : undefined;
+  const han = t ? hanHienThi(t) : undefined;
   const { daQua, tong } = tienDoGiaiDoan(r.pt.giaiDoan);
   const moc = r.pt.kq.moc;
   return (

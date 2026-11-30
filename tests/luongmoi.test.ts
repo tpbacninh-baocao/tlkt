@@ -143,7 +143,7 @@ describe('Nhập liệu sau khi ban hành và điều chỉnh khấu trừ', () 
 });
 
 import { dungCuocCongBo, nhapCongBoRong, xemTruocCongBo, laBuocNoiBoDaQua, BUOC_THEO_DOI_GON } from '../src/core/vuViec';
-import { cacMucViecDangMo, phanTichCuoc, tomTatMotCuoc } from '../src/core/tomTat';
+import { banTinSang, baoCaoTienDoDoan, cacMucViecDangMo, phanTichCuoc, tomTatMotCuoc } from '../src/core/tomTat';
 
 describe('Form Công bố', () => {
   const nhap = { ...nhapCongBoRong('Nguyễn A'), mst: '0100000001', tenNNT: 'Công ty A', ngayQD: '2026-10-05', ngayCongBo: '2026-10-12', soNgayTaiDN: 10 as number | '' };
@@ -211,12 +211,12 @@ describe('Cuộc theo luồng gọn chỉ theo dõi các mốc chính', () => {
 });
 
 describe('Nhắc ở giao diện gọn', () => {
-  it('cheDoDayDu = false: bỏ việc ngoài cuộc và nhịp tuần/ngày, giữ nhắc của cuộc; undefined/true: như cũ', () => {
+  it('cheDoDayDu = false: bỏ nhịp tuần/ngày, giữ nhắc của cuộc và việc cá nhân; undefined/true: như cũ', () => {
     const c = cuoc({ P5: '2026-10-05', Q5: '2026-10-12' }, { soNgayTaiDN: 5 });
     const v = { id: 'v1', tieuDe: 'Việc', nguon: 'TU_DAT' as const, han: '2026-10-14', viecCon: [], taoLuc: '2026-10-01T08:00', suaLuc: '2026-10-01T08:00' };
     const tao = (cheDoDayDu?: boolean) => sinhLichNhac({ homNay: '2026-10-12', lich, caiDat: { ...caiDatMacDinh(), cheDoDayDu }, cuoc: [c], viec: [v], keHoach: [] }, '2026-10-12', '2026-10-16');
     const gon = tao(false);
-    expect(gon.some((n) => n.khoa.startsWith('viec:'))).toBe(false);
+    expect(gon.some((n) => n.khoa.startsWith('viec:'))).toBe(true); // việc cá nhân luôn được nhắc
     expect(gon.some((n) => n.khoa.startsWith('nhip:BANTIN') || n.khoa.startsWith('nhip:TKNGAY') || n.khoa.startsWith('nhip:RSTUAN'))).toBe(false);
     expect(gon.some((n) => n.khoa.includes(':NK|16|'))).toBe(true);
     expect(gon.some((n) => n.khoa.includes(':HT|'))).toBe(true);
@@ -255,7 +255,7 @@ describe('Hạn kết thúc: ngày dự kiến theo số ngày nhập là mốc 
   );
   const d = { homNay, lich, caiDat: caiDatMacDinh(), cuoc: [c], viec: [], keHoach: [] };
   const pt = phanTichCuoc(c, d);
-  it('công bố 30/11/2026, 5 ngày: dự kiến kết thúc 04/12, hạn tối đa theo luật 21/12', () => {
+  it('công bố 30/11/2026, 5 ngày: kết thúc 04/12; hạn luật 21/12 chỉ giữ trong lõi, không hiển thị', () => {
     expect(pt.kq.moc.K?.ngay).toBe('2026-12-04');
     expect(pt.kq.moc.E?.ngay).toBe('2026-12-21');
   });
@@ -266,10 +266,18 @@ describe('Hạn kết thúc: ngày dự kiến theo số ngày nhập là mốc 
     const mv = cacMucViecDangMo(d, [pt]).find((m) => m.khoa === 'cuoc:k5:T7');
     expect(mv?.han).toBe('2026-12-04');
   });
-  it('văn bản tóm tắt: nêu dự kiến 04/12 trước, 21/12 chỉ là hạn tối đa theo luật', () => {
+  it('văn bản tóm tắt, bản tin, báo cáo tiến độ: chỉ nêu 04/12, không nêu hạn luật 21/12', () => {
     const s = tomTatMotCuoc(c, d, pt);
     expect(s).toContain('dự kiến kết thúc tại trụ sở 04/12/2026');
-    expect(s).toContain('hạn tối đa theo luật 21/12/2026');
-    expect(s).not.toContain('hạn kết thúc tại trụ sở 21/12');
+    expect(s).not.toContain('21/12');
+    expect(s).not.toContain('theo luật');
+    const b = banTinSang(d);
+    expect(b).toContain('04/12');
+    expect(b).not.toContain('21/12');
+    const t = baoCaoTienDoDoan(c, d, pt);
+    expect(t).toContain('04/12');
+    expect(t).not.toContain('21/12');
+    expect(t).not.toContain('Hạn tối đa');
+    expect(pt.kq.danhSach.find((x) => x.ma === 'T7')!.quyDinh).not.toContain('luật');
   });
 });

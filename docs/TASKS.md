@@ -86,3 +86,10 @@ B01 monorepo dùng chung `src/core` · B02 Expo + SQLite/SQLCipher · B03 dựng
 - [x] **T46 iOS/Android**: rà soát PWA cho iPhone (Safari) và Android (Chrome), hướng dẫn cài.
 - [x] **T47 Kiểm thử, ảnh, tài liệu**: cập nhật test, E2E, ảnh chụp, hướng dẫn sử dụng, bảng độ phủ.
 - [x] **T48 Đối chiếu QĐ 1161 gốc**: ghi chú quy định cạnh mọi mốc, màn Quy định & tình huống (39 tình huống), hộ/cá nhân kinh doanh 20 ngày, kiểm tra điện tử, kéo dài vì thông tin nước ngoài, `docs/DOI-CHIEU-QD1161.md`.
+
+## Phase 7 – Yêu cầu 30/11/2026 (bỏ hạn luật khỏi giao diện, giao diện hiện đại, trợ lý cá nhân)
+- [x] **T49 Chỉ hiển thị mốc tính từ ngày công bố + số ngày tại đơn vị**: bỏ mọi chỗ ghi “hạn tối đa theo luật / hạn E” khi đã nhập số ngày; hạn luật chỉ giữ trong lõi để cảnh báo khi số ngày vượt.
+- [x] **T50 Giao diện mới**: chữ to, thanh điều hướng nổi, màn Hôm nay trực quan (vòng tiến độ, dải tuần, thẻ theo màu), chi tiết cuộc dạng hành trình, lịch tháng, hiệu ứng động (tôn trọng giảm chuyển động).
+- [x] **T51 Sổ tay trợ lý**: ghi chú nhanh (ghim, màu, danh sách việc con), việc cần làm có nhắc giờ, thói quen hằng ngày (chuỗi ngày), ngày quan trọng (đếm ngược), tập trung 25 phút.
+- [x] **T52 Thông báo**: biểu ngữ nhắc động trong app, rung/âm, số trên biểu tượng app, nhắc cá nhân lên Google Lịch; nói rõ giới hạn thông báo đẩy khi app đóng.
+- [x] **T53 Kiểm thử, ảnh chụp, tài liệu** cho các thay đổi trên.

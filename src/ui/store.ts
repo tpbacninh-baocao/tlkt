@@ -1,6 +1,6 @@
 // Trạng thái toàn cục của ứng dụng (signals): kho dữ liệu, dữ liệu trong bộ nhớ, ngày giờ, định tuyến, toast, hộp thoại.
 import { computed, signal } from '@preact/signals';
-import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KeHoachNgay, KhoiThoiGian, NgayGio, NgayISO } from '../core/kieu';
+import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KeHoachNgay, KhoiThoiGian, MucSoTay, NgayGio, NgayISO } from '../core/kieu';
 import { bayGioTuDate, homNayTuDate, lichTuCaiDat, type Lich } from '../core/lich';
 import { phanTichCuoc, tongHopHomNay, type DuLieuTomTat, type PhanTichCuoc, type TongHopHomNay } from '../core/tomTat';
 import { caiDatMacDinh } from '../core/caiDat';
@@ -20,6 +20,7 @@ export const dsViec = signal<CongViec[]>([]);
 export const dsKeHoach = signal<KeHoach[]>([]);
 export const dsKhoiThoiGian = signal<KhoiThoiGian[]>([]);
 export const dsKeHoachNgay = signal<KeHoachNgay[]>([]);
+export const dsSoTay = signal<MucSoTay[]>([]);
 export const daPhat = signal<Set<string>>(new Set());
 export const saoLuuCuoi = signal<NgayISO | null>(null);
 /** Nhắc đã hoãn: khóa → giờ nhắc lại (lưu ở meta 'nhacHoan'). */
@@ -70,6 +71,7 @@ export function ganDuLieu(du: DuLieuApp): void {
   dsKeHoach.value = du.keHoach;
   dsKhoiThoiGian.value = du.khoiThoiGian;
   dsKeHoachNgay.value = du.keHoachNgay;
+  dsSoTay.value = du.soTay;
   daPhat.value = du.daPhat;
 }
 
@@ -121,7 +123,7 @@ export function khoaApp(): void {
   const k = kho.value;
   if (!k?.daMaHoa()) return;
   k.khoaLai();
-  ganDuLieu({ caiDat: caiDatMacDinh(), keHoach: [], cuoc: [], viec: [], khoiThoiGian: [], keHoachNgay: [], daPhat: new Set() });
+  ganDuLieu({ caiDat: caiDatMacDinh(), keHoach: [], cuoc: [], viec: [], khoiThoiGian: [], keHoachNgay: [], soTay: [], daPhat: new Set() });
   trangThaiApp.value = 'KHOA';
 }
 
@@ -134,6 +136,7 @@ export type Route =
   | { man: 'cuoc-chi-tiet'; id: string; tab?: string }
   | { man: 'lich' }
   | { man: 'viec' }
+  | { man: 'so-tay'; muc?: string }
   | { man: 'ke-hoach' }
   | { man: 'ke-hoach-ngay' }
   | { man: 'ke-hoach-nam' }
@@ -167,6 +170,8 @@ export function docRoute(hash: string): Route {
       return { man: phan };
     case 'cai-dat':
       return { man: 'cai-dat', muc: con[0] };
+    case 'so-tay':
+      return { man: 'so-tay', muc: con[0] };
     default:
       return { man: 'hom-nay' };
   }

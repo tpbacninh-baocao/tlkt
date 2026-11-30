@@ -2,10 +2,9 @@
 import { useState } from 'preact/hooks';
 import { dinhDangNgay, dinhDangNgayThu } from '../../core/lich';
 import { nhanCuoc, linkGoogleLich } from '../../core/nhacViec';
-import { mucSLA, TEN_GIAI_DOAN, hanNhatKy } from '../../core/vuViec';
+import { hanHienThi, mucSLA, TEN_GIAI_DOAN, hanNhatKy } from '../../core/vuViec';
 import type { PhanTichCuoc } from '../../core/tomTat';
 import type { CuocKiemTra, MocTinh } from '../../core/kieu';
-import { KIEU_SLA } from '../chuoi';
 import { HangNhapLieu } from '../chiTiet/hangNhapLieu';
 import { lyDoChuaDanhDau } from '../chiTiet/dongThoiGian';
 import { moFormXongBuoc } from '../chiTiet/formXong';
@@ -16,6 +15,7 @@ import { luuCuoc, xoaMem } from '../hanhDong';
 import { xuatIcs } from '../xuat';
 import { caiDat, diDen, dongBang, homNay, lich, moBang, toast, xacNhan } from '../store';
 import { MenuNoi, NhanSLA, Truong, chuNgay, conLaiNLVChu } from '../thanhPhan';
+import { VongTienDo } from '../bieuTuong';
 import { moFormCongBo } from './formCongBo';
 
 const BUOC_TIEN_DO: { ma: string; ten: string; nutXong: string }[] = [
@@ -68,6 +68,10 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
   const dk = ketThucDuKien(pt);
   const buoc = BUOC_TIEN_DO.map((b) => ({ b, m: pt.kq.danhSach.find((x) => x.ma === b.ma) })).filter((x): x is { b: (typeof BUOC_TIEN_DO)[number]; m: MocTinh } => !!x.m && x.m.trangThai !== 'KHONG_AP_DUNG');
 
+  const tongBuoc = buoc.length + 1;
+  const soXong = 1 + buoc.filter(({ b }) => !!c.buoc[b.ma]?.xong).length;
+  const tiLeHoanThanh = tongBuoc ? soXong / tongBuoc : 0;
+
   const xoa = async () => {
     if (!(await xacNhan({ tieuDe: `Xóa ${c.tenNNT}?`, moTa: 'Cuộc được chuyển vào Thùng rác và khôi phục được trong 30 ngày.', nutChinh: 'Xóa', nguyHiem: true }))) return;
     await xoaMem('cuoc', c.id, c.tenNNT);
@@ -92,41 +96,63 @@ export function ChiTietGon({ c, pt }: { c: CuocKiemTra; pt: PhanTichCuoc }) {
             ]}
           />
         </div>
-        <p style={{ margin: '4px 0' }}>
-          {!an && c.mst ? <span>MST {c.mst} · </span> : null}
-          <b>{gd}</b>
-          {c.soNgayTaiDN ? <span> · kiểm tra tại đơn vị {c.soNgayTaiDN} ngày</span> : null}
-        </p>
       </header>
 
+      <section class="hero-cuoc" aria-label="Tổng quan cuộc kiểm tra">
+        <div class="hang-trong">
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <span class="the-pill">{gd}</span>
+            <p class="phu" style={{ margin: 0 }}>
+              {!an && c.mst ? <span>MST {c.mst}</span> : null}
+              {c.soNgayTaiDN ? <span>{!an && c.mst ? ' · ' : ''}kiểm tra tại đơn vị {c.soNgayTaiDN} ngày làm việc</span> : null}
+            </p>
+            {dk && !c.buoc.T7?.xong && <p style={{ margin: '6px 0 0', fontWeight: 700 }}>Kết thúc dự kiến: {dinhDangNgayThu(dk)}</p>}
+          </div>
+          <VongTienDo ti={tiLeHoanThanh} nhan={`Hoàn thành ${soXong} trên ${tongBuoc} bước`}><b>{soXong}/{tongBuoc}</b><small>bước</small></VongTienDo>
+        </div>
+        {c.soNgayTaiDN && pt.ngayThu && (
+          <>
+            <div class="dai-ngay-dn" role="img" aria-label={`Ngày ${pt.ngayThu.n} trên ${pt.ngayThu.tong} tại đơn vị`}>
+              {Array.from({ length: Math.min(pt.ngayThu.tong, 31) }, (_, i) => {
+                const so = i + 1;
+                const cls = c.buoc.T7?.xong || so < pt.ngayThu!.n ? 'qua' : so === pt.ngayThu!.n && dangKT ? 'nay' : '';
+                return <span key={so} class={`o-ngay-dn ${cls}`}>{so}</span>;
+              })}
+            </div>
+            <p class="nhan-dai">Ngày công bố là ngày thứ nhất · chỉ tính ngày làm việc</p>
+          </>
+        )}
+      </section>
+
       <section class="the" aria-label="Tiến độ">
-        <h3>Tiến độ</h3>
-        <ol class="tien-do-gon" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        <h3 style={{ marginBottom: 14 }}>Tiến độ</h3>
+        <ol class="tien-do-gon hanh-trinh" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           <li class="buoc-gon da-xong">
-            <span class="bieu-tuong sla-xong" aria-hidden="true">✓</span>
+            <span class="nut-so" aria-hidden="true">✓</span>
             <div style={{ flex: 1 }}>
-              <div class="dam">Công bố quyết định kiểm tra</div>
+              <div class="ten-moc">Công bố quyết định kiểm tra</div>
               <div class="phu">{cB && !cB.duKien ? `Ngày ${dinhDangNgay(cB.ngay)}` : 'Chưa công bố'}{c.buoc.P5?.ngay ? ` · QĐ ngày ${dinhDangNgay(c.buoc.P5.ngay)}` : ''}</div>
             </div>
           </li>
-          {buoc.map(({ b, m }) => {
+          {buoc.map(({ b, m }, thuTu) => {
             const hoanTat = !!c.buoc[b.ma]?.xong;
-            const k = KIEU_SLA[hoanTat ? (m.trangThai === 'XONG_TRE' ? 'XONG_TRE' : 'XONG_DUNG_HAN') : mucSLA(m)];
+            const dangLam = !hoanTat && buoc.findIndex((x) => !c.buoc[x.b.ma]?.xong) === thuTu;
+            const tre = !hoanTat && (m.trangThai === 'QUA_HAN' || m.trangThai === 'QUA_HAN_CHUA_GIAI_TRINH' as never);
             const lyDo = hoanTat ? undefined : lyDoChuaDanhDau(c, pt.kq, m);
-            const han = m.noiBo ? m.hanMucTieu : m.hanPhapLy;
+            const han = hanHienThi(m);
             return (
-              <li key={b.ma} class={`buoc-gon ${hoanTat ? 'da-xong' : ''}`}>
-                <span class={`bieu-tuong ${k.lop}`} aria-hidden="true">{k.bieuTuong}</span>
+              <li key={b.ma} class={`buoc-gon ${hoanTat ? 'da-xong' : ''} ${dangLam ? 'dang-lam' : ''} ${tre ? 'tre' : ''}`}>
+                <span class="nut-so" aria-hidden="true">{hoanTat ? '✓' : thuTu + 2}</span>
                 <div style={{ flex: 1 }}>
-                  <div class="dam">{b.ten}</div>
+                  <div class="ten-moc">{b.ten}</div>
                   {m.thoiHanChu && <div class="quy-dinh">Quy định: {m.thoiHanChu.length > 90 ? 'tùy từng trường hợp (xem chi tiết)' : m.thoiHanChu} · {m.canCu}</div>}
                   <div class="phu">
                     {hoanTat ? (
                       <>Xong {chuNgay(c.buoc[b.ma].ngay)}{m.trangThai === 'XONG_TRE' ? ' (trễ hạn)' : ''}</>
                     ) : b.ma === 'T7' && dk ? (
-                      <>Dự kiến kết thúc <b>{dinhDangNgayThu(dk)}</b>{han && han !== dk ? ` · hạn tối đa theo luật ${dinhDangNgay(han)}` : ''}</>
+                      <><span class="ngay-moc" style={{ display: 'block' }}>{dinhDangNgayThu(dk)}</span>Dự kiến kết thúc{m.nlvConLai !== undefined ? <> <span class="con-lai">{conLaiNLVChu(m.nlvConLai)}</span></> : null}</>
                     ) : han ? (
-                      <>Hạn {chuNgay(han)}{m.duKien ? ' (dự kiến)' : ''}{!m.duKien && m.nlvConLai !== undefined ? ` · ${conLaiNLVChu(m.nlvConLai)}` : ''}</>
+                      <><span class="ngay-moc" style={{ display: 'block' }}>{chuNgay(han)}</span>{m.duKien ? 'Hạn dự kiến' : 'Hạn'}{!m.duKien && m.nlvConLai !== undefined ? <> <span class="con-lai">{conLaiNLVChu(m.nlvConLai)}</span></> : null}</>
                     ) : (
                       <>Chưa tính được hạn</>
                     )}

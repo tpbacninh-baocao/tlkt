@@ -1,7 +1,7 @@
 // Kho dữ liệu IndexedDB (ARCHITECTURE §9): CRUD, xóa mềm/khôi phục/xóa hẳn sau 30 ngày, audit log, migrate,
 // storage.persist(), mã hóa tùy chọn bằng mật mã (mỗi bản ghi lưu { id, iv, ct }; `meta` không mã hóa).
 import { openDB, type IDBPDatabase } from 'idb';
-import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KeHoachNgay, KhoiThoiGian, NgayGio, NgayISO, NhatKyHeThong } from '../core/kieu';
+import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KeHoachNgay, KhoiThoiGian, MucSoTay, NgayGio, NgayISO, NhatKyHeThong } from '../core/kieu';
 import { caiDatMacDinh } from '../core/caiDat';
 import { soNgayGiua } from '../core/lich';
 import { chuanHoaCuoc, chuanHoaKeHoach, chuanHoaViec } from './chuanHoa';
@@ -15,12 +15,12 @@ import {
   type GoiMaHoa,
 } from './mat';
 
-export const PHIEN_BAN_SCHEMA = 1;
+export const PHIEN_BAN_SCHEMA = 2; // v2: thêm kho 'soTay' (ghi chú, thói quen, ngày quan trọng)
 export const TEN_KHO_MAC_DINH = 'tlkt';
 export const SO_NGAY_THUNG_RAC = 30;
 export const SO_DONG_NHAT_KY_TOI_DA = 2000;
 
-export const CAC_KHO = ['caiDat', 'keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'keHoachNgay', 'nhacDaPhat', 'nhatKyHeThong', 'meta'] as const;
+export const CAC_KHO = ['caiDat', 'keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'keHoachNgay', 'soTay', 'nhacDaPhat', 'nhatKyHeThong', 'meta'] as const;
 export type TenKho = (typeof CAC_KHO)[number];
 /** Các kho dữ liệu người dùng (được mã hóa khi bật mật mã). */
 const KHO_DU_LIEU = CAC_KHO.filter((k) => k !== 'meta') as Exclude<TenKho, 'meta'>[];
@@ -46,6 +46,7 @@ export interface DuLieuApp {
   viec: CongViec[];
   khoiThoiGian: KhoiThoiGian[];
   keHoachNgay: KeHoachNgay[];
+  soTay: MucSoTay[];
   /** Khóa các nhắc đã phát */
   daPhat: Set<string>;
 }
@@ -275,6 +276,17 @@ export class Kho {
     await this.xoaVinhVien('khoiThoiGian', id);
   }
 
+  async luuSoTay<T extends MucSoTay>(m: T): Promise<T> {
+    const cu = await this.lay<MucSoTay>('soTay', m.id);
+    const moi = { ...m, suaLuc: this.dongHo() } as T;
+    await this.ghiTho('soTay', moi as unknown as BanGhi);
+    if (!cu) await this.ghiThaoTac('THEM', 'soTay', m.id);
+    return moi;
+  }
+  async xoaSoTay(id: string): Promise<void> {
+    await this.xoaVinhVien('soTay', id);
+  }
+
   async docCaiDat(): Promise<CaiDat> {
     const r = await this.lay<CaiDat & { id: string }>('caiDat', 'caiDat');
     const mac = caiDatMacDinh();
@@ -326,13 +338,14 @@ export class Kho {
 
   // ---------- Đọc toàn bộ ----------
   async docTatCa(): Promise<DuLieuApp> {
-    const [caiDat, keHoach, cuoc, viec, khoi, khn, daPhat] = await Promise.all([
+    const [caiDat, keHoach, cuoc, viec, khoi, khn, soTay, daPhat] = await Promise.all([
       this.docCaiDat(),
       this.tatCa<KeHoach>('keHoach'),
       this.tatCa<CuocKiemTra>('cuoc'),
       this.tatCa<CongViec>('viec'),
       this.tatCa<KhoiThoiGian>('khoiThoiGian'),
       this.tatCa<KeHoachNgay & { id: string }>('keHoachNgay'),
+      this.tatCa<MucSoTay>('soTay'),
       this.tatCa<{ id: string }>('nhacDaPhat'),
     ]);
     return {
@@ -342,6 +355,7 @@ export class Kho {
       viec: viec.map(chuanHoaViec),
       khoiThoiGian: khoi,
       keHoachNgay: khn.map(({ id: _id, ...con }) => (void _id, con)),
+      soTay,
       daPhat: new Set(daPhat.map((d) => d.id)),
     };
   }
@@ -514,10 +528,10 @@ export class Kho {
   }
 
   /** Thay thế TOÀN BỘ dữ liệu người dùng (caiDat, keHoach, cuoc, viec, khoiThoiGian, keHoachNgay); giữ nhắc đã phát và nhật ký. */
-  async thayTheDuLieu(du: Partial<Record<'caiDat' | 'keHoach' | 'cuoc' | 'viec' | 'khoiThoiGian' | 'keHoachNgay', BanGhi[]>>): Promise<void> {
+  async thayTheDuLieu(du: Partial<Record<'caiDat' | 'keHoach' | 'cuoc' | 'viec' | 'khoiThoiGian' | 'keHoachNgay' | 'soTay', BanGhi[]>>): Promise<void> {
     this.baoVe();
     const tatCa = await this.docThoTatCa();
-    for (const k of ['caiDat', 'keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'keHoachNgay'] as const) tatCa.set(k, du[k] ?? []);
+    for (const k of ['caiDat', 'keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'keHoachNgay', 'soTay'] as const) tatCa.set(k, du[k] ?? []);
     await this.ghiThoTatCa(tatCa);
   }
 }

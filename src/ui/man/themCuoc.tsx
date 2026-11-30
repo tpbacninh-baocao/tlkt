@@ -4,7 +4,7 @@ import type { CuocKiemTra, LoaiCuoc, NgayISO } from '../../core/kieu';
 import { chonBoQuyTac } from '../../core/quyTac';
 import { thoiHieuKiemTraLai } from '../../core/keHoach';
 import { dinhDangNgay } from '../../core/lich';
-import { kiemTraMST, taoCuocRong, taoMaCuoc, timCuocTrung, tinhMoc } from '../../core/vuViec';
+import { hanHienThi, kiemTraMST, taoCuocRong, taoMaCuoc, timCuocTrung, tinhMoc } from '../../core/vuViec';
 import { tenNgan } from '../../core/tomTat';
 import { luuCuoc } from '../hanhDong';
 import { GOI_Y_LOAI, TEN_LOAI_CUOC } from '../chuoi';
@@ -146,7 +146,7 @@ function XemTruoc({ n, cu }: { n: Nhap; cu?: CuocKiemTra }) {
           {ds.map((m) => (
             <tr key={m.ma} class={m.duKien ? 'mo-dan' : ''}>
               <td>{tenNgan(m.ten)}</td>
-              <td class="so">{chuNgay(m.noiBo ? m.hanMucTieu : m.hanPhapLy)}</td>
+              <td class="so">{chuNgay(hanHienThi(m))}</td>
               <td class="phu">{m.noiBo ? 'nội bộ' : m.duKien ? 'dự kiến' : 'pháp lý'}</td>
             </tr>
           ))}

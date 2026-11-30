@@ -42,6 +42,11 @@ function ngayThucTe(cuoc: CuocKiemTra, ma: string): NgayISO | undefined {
 }
 
 /** Trạng thái của một mốc chưa xong, theo hạn dùng để so sánh. */
+/** Hạn hiển thị cho người dùng: ngày dự kiến theo số ngày đã nhập (nếu có) → hạn nội bộ → hạn pháp lý. */
+export function hanHienThi(m: Pick<MocTinh, 'hanKeHoach' | 'noiBo' | 'hanMucTieu' | 'hanPhapLy'>): NgayISO | undefined {
+  return m.hanKeHoach ?? (m.noiBo ? m.hanMucTieu : m.hanPhapLy);
+}
+
 export function trangThaiTheoHan(lich: Lich, homNay: NgayISO, han: NgayISO | undefined, duKien: boolean): TrangThaiMoc {
   if (!han) return 'CHUA_DEN';
   if (duKien) return demNLV(lich, homNay, han) <= NLV_SAP_DEN && han >= homNay ? 'SAP_DEN' : 'CHUA_DEN';
@@ -233,8 +238,8 @@ export function tinhMoc(cuoc: CuocKiemTra, nc: NguCanhTinhMoc): KetQuaTinhMoc {
       dieuKien: dieuKien || undefined,
       ghiChu,
       thieuMoc: kq.thieuMoc,
-      quyDinh: quyDinhBuoc(b, bo),
-      thoiHanChu: moTaHan(b.han, bo),
+      quyDinh: duKienT7 ? [`Ngày thứ ${cuoc.soNgayTaiDN} tại đơn vị (số ngày ghi trên quyết định kiểm tra)`, b.ghiChuQuyDinh].filter(Boolean).join('. ') : quyDinhBuoc(b, bo),
+      thoiHanChu: duKienT7 ? `${cuoc.soNgayTaiDN} ngày làm việc tại đơn vị kể từ ngày công bố (theo quyết định kiểm tra)` : moTaHan(b.han, bo),
       hanKeHoach: duKienT7,
     };
     const hanDeDem = hanSoSanh ?? hanMucTieu;

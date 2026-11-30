@@ -11,13 +11,16 @@ export interface MucDieuHuong {
   bieuTuong: string;
   /** Hiện ở thanh dưới điện thoại */
   chinh?: boolean;
+  /** Tên biểu tượng nét (bieuTuong.tsx) cho thanh điều hướng */
+  icon?: string;
 }
 
 export const DIEU_HUONG: MucDieuHuong[] = [
-  { hash: '#hom-nay', ten: 'Hôm nay', bieuTuong: '🏠', chinh: true },
-  { hash: '#cuoc', ten: 'Cuộc kiểm tra', bieuTuong: '📁', chinh: true },
-  { hash: '#lich', ten: 'Lịch', bieuTuong: '📅', chinh: true },
-  { hash: '#viec', ten: 'Việc', bieuTuong: '✅', chinh: true },
+  { hash: '#hom-nay', ten: 'Hôm nay', bieuTuong: '🏠', chinh: true, icon: 'nha' },
+  { hash: '#cuoc', ten: 'Cuộc kiểm tra', bieuTuong: '📁', chinh: true, icon: 'thuMuc' },
+  { hash: '#lich', ten: 'Lịch', bieuTuong: '📅', chinh: true, icon: 'lich' },
+  { hash: '#viec', ten: 'Việc', bieuTuong: '✅', chinh: true, icon: 'kehoach' },
+  { hash: '#so-tay', ten: 'Sổ tay', bieuTuong: '📓', icon: 'soTay' },
   { hash: '#ke-hoach-ngay', ten: 'Kế hoạch ngày', bieuTuong: '📝' },
   { hash: '#ke-hoach-nam', ten: 'Kế hoạch năm', bieuTuong: '📊' },
   { hash: '#nhap-lieu', ten: 'Nhập liệu còn thiếu', bieuTuong: '⌨️' },
@@ -30,11 +33,15 @@ export const DIEU_HUONG: MucDieuHuong[] = [
 
 /** Điều hướng của giao diện gọn. */
 export const DIEU_HUONG_GON: MucDieuHuong[] = [
-  { hash: '#hom-nay', ten: 'Hôm nay', bieuTuong: '🏠', chinh: true },
-  { hash: '#cuoc', ten: 'Cuộc', bieuTuong: '📁', chinh: true },
-  { hash: '#ke-hoach', ten: 'Kế hoạch', bieuTuong: '🗓️', chinh: true },
-  { hash: '#bao-cao', ten: 'Báo cáo', bieuTuong: '📄', chinh: true },
-  { hash: '#cai-dat', ten: 'Cài đặt', bieuTuong: '⚙️', chinh: true },
+  { hash: '#hom-nay', ten: 'Hôm nay', bieuTuong: '🏠', chinh: true, icon: 'nha' },
+  { hash: '#cuoc', ten: 'Cuộc', bieuTuong: '📁', chinh: true, icon: 'thuMuc' },
+  { hash: '#ke-hoach', ten: 'Kế hoạch', bieuTuong: '🗓️', chinh: true, icon: 'kehoach' },
+  { hash: '#so-tay', ten: 'Sổ tay', bieuTuong: '📓', chinh: true, icon: 'soTay' },
+  { hash: '#lich', ten: 'Lịch', bieuTuong: '📅', icon: 'lich' },
+  { hash: '#bao-cao', ten: 'Báo cáo', bieuTuong: '📄', icon: 'bieuDo' },
+  { hash: '#cai-dat', ten: 'Cài đặt', bieuTuong: '⚙️', icon: 'banh' },
+  { hash: '#tinh-huong', ten: 'Quy định & tình huống', bieuTuong: '📚' },
+  { hash: '#thung-rac', ten: 'Thùng rác', bieuTuong: '🗑️' },
 ];
 
 export const TIEU_DE_MAN: Record<string, string> = {
@@ -46,6 +53,7 @@ export const TIEU_DE_MAN: Record<string, string> = {
   'ke-hoach': 'Kế hoạch',
   'ke-hoach-ngay': 'Kế hoạch ngày',
   'ke-hoach-nam': 'Kế hoạch năm',
+  'so-tay': 'Sổ tay trợ lý',
   'nhap-lieu': 'Nhập liệu còn thiếu',
   'bao-cao': 'Báo cáo & tóm tắt',
   'cai-dat': 'Cài đặt',

@@ -1,6 +1,6 @@
 // Dữ liệu mẫu: 6 cuộc ở các giai đoạn khác nhau (TÍNH TƯƠNG ĐỐI theo ngày hôm nay), 1 kế hoạch năm,
 // 10 việc khác, vài khối thời gian. MST giả `0100000xxx`. Mọi bản ghi có cờ `laDuLieuMau` để xóa riêng.
-import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KhoiThoiGian, NgayGio, NgayISO, SuKien } from '../core/kieu';
+import type { CaiDat, CongViec, CuocKiemTra, KeHoach, KhoiThoiGian, MucSoTay, NgayGio, NgayISO, SuKien } from '../core/kieu';
 import { sinhChecklist } from '../core/checklist';
 import { congNLV, tachNgay, type Lich } from '../core/lich';
 import { chonBoQuyTac } from '../core/quyTac';
@@ -14,6 +14,7 @@ export interface DuLieuMau {
   cuoc: CuocKiemTra[];
   viec: CongViec[];
   khoiThoiGian: KhoiThoiGian[];
+  soTay?: MucSoTay[];
 }
 
 type Dat = (c: CuocKiemTra, ma: string, ngay: NgayISO, them?: { soVB?: string; ghiChu?: string }) => void;
@@ -198,11 +199,12 @@ export async function themDuLieuMau(
   for (const c of m.cuoc) await kho.ghiTho('cuoc', c as unknown as BanGhiTho);
   for (const x of viecMoi) await kho.ghiTho('viec', x as unknown as BanGhiTho);
   for (const b of m.khoiThoiGian) await kho.ghiTho('khoiThoiGian', b as unknown as BanGhiTho);
+  for (const b of m.soTay ?? []) await kho.ghiTho('soTay', b as unknown as BanGhiTho);
   await kho.ghiNhatKy({ luc: bayGio, hanhDong: 'THEM', doiTuong: 'duLieuMau', sau: { cuoc: m.cuoc.length, viec: viecMoi.length } });
   return { soCuoc: m.cuoc.length, soViec: viecMoi.length };
 }
 
-const KHO_CO_CO_MAU = ['keHoach', 'cuoc', 'viec', 'khoiThoiGian'] as const;
+const KHO_CO_CO_MAU = ['keHoach', 'cuoc', 'viec', 'khoiThoiGian', 'soTay'] as const;
 
 /** Xóa riêng dữ liệu mẫu (xóa hẳn các bản ghi có cờ laDuLieuMau); dữ liệu thật giữ nguyên. */
 export async function xoaDuLieuMau(kho: Kho, bayGio: NgayGio): Promise<number> {
