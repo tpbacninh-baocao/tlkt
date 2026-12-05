@@ -277,3 +277,9 @@ Giả định đã chọn: (1) “số ngày kiểm tra tại đơn vị” đ�
 - **T53:** test lõi Sổ tay, nhắc, sao lưu; e2e `e2e/so-tay.cjs`; axe 0 lỗi.
 - **Giả định đã chọn:** thông báo đẩy khi app đóng không làm được nếu không có máy chủ (trái nguyên tắc không gửi dữ liệu ra mạng) → dùng Google Lịch. Ngày quan trọng lặp năm theo dương lịch (chưa hỗ trợ âm lịch).
 - **Cần người dùng xác nhận:** (1) ngưỡng/cảnh báo khi số ngày nhập vượt thời hạn luật vẫn giữ (chỉ hiện khi vượt); (2) có cần lịch âm cho ngày quan trọng (giỗ, Tết) không.
+
+
+### 05/12/2026 – Đóng gói skill mốc thời hạn (`skill/tlkt-moc-han/SKILL.md`)
+- **Đã làm:** gói toàn bộ mốc thời hạn, việc phải làm, việc nhập TTR/iTNK/TMS của một cuộc kiểm tra (nguồn: `rules/*.json`) thành một file skill `.md` để nhập thử trên các ứng dụng Claude: nhập ngày quyết định, ngày công bố, số ngày tại đơn vị, hôm nay → ra bảng mốc, trạng thái quá hạn, việc cần làm. Có sẵn hàm Python tính ngày, ví dụ chạy từ chính app và bảng kiểm tra nhanh.
+- **Test:** hàm Python trong skill đối chiếu 26 ca (tests/kich-ban-han.json, ví dụ công bố 30/11 + 5 ngày → 04/12) đều đạt; ví dụ mục 13 lấy từ kết quả `tinhMoc`.
+- **Giả định:** skill nêu đúng cách app xử lý hiện tại (không hiện hạn tối đa theo luật khi đã nhập số ngày; mốc còn dự kiến thì không báo quá hạn). Khi `rules/*.json` đổi, cần cập nhật lại skill.
